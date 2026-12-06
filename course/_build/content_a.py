@@ -664,3 +664,69 @@ def DBTOOL(sid, title, h, question, steps, blocks, result, setup='', side=(), ta
             f'<div class="qgrid dbg" style="grid-template-columns:{grid}"><div class="qcode prose"><div class="st qhd" data-n="10">מה קורה, צעד אחר צעד:</div>{ql}'
             + ST(n + 2, f'<b>השורה התחתונה:</b> {TX(result)}', cls='band ans') + (BAND('dg', note, n + 3) if note else '') + f'</div>{win}</div></div>')
     S(sid, title, h, body, kick=KICK(kick), cls='qsl dbsl')
+
+
+
+# ---------------------------------------------------------------- lesson 3: drag and complete
+
+_CHEER = ['יפה מאוד.', 'בדיוק.', 'נכון, ממשיכים.', 'מצוין.', 'כל הכבוד.', 'נכון. אתם בכיוון.']
+
+
+def DRAG(aid, title, h, task, code, slots, extra=(), story=None, result=None, setup=None, expect='ok', rows=None, kind='sql', kick='גוררים ומשלימים', side=None, lab=None, grid='minmax(0,1.6fr) minmax(0,1fr)'):
+    """Complete a statement (or a table) by dragging chips into the blanks, with hints that grow and encouragement.
+    code: lines (kind 'sql') or one html string (kind 'html'), with blanks written ⟦a⟧, ⟦b⟧ ... in the order of slots.
+    slots: (answer, hint 1, hint 2, why). extra: chips that do not belong. result: html shown when the statement is complete.
+    setup + expect (+ rows): the completed statement really runs in SQLite at build time, after setup, and must give expect."""
+    keys = [chr(97 + i) for i in range(len(slots))]
+    if kind == 'sql':
+        full = '\n'.join(code)
+        for k, s in zip(keys, slots): full = full.replace(f'⟦{k}⟧', s[0])
+        if setup is not None:
+            _sqlcheck(aid, setup, [dict(lines=[(1, x) for x in full.split('\n')], expect=expect, rows=rows)])
+    if MODE == 'pdf':
+        if kind == 'sql':
+            q = '<br>'.join(_sqlhl(l) for l in code)
+            a = q
+            for i, (k, s) in enumerate(zip(keys, slots)):
+                q = q.replace(f'⟦{k}⟧', f'<span class="dblank">{i + 1}</span>')
+                a = a.replace(f'⟦{k}⟧', f'<span class="dfill">{_html.escape(s[0])}</span>')
+            q, a = f'<code dir="ltr" class="dcode">{q}</code>', f'<code dir="ltr" class="dcode">{a}</code>'
+        else:
+            q, a = code, code
+            for i, (k, s) in enumerate(zip(keys, slots)):
+                q = q.replace(f'⟦{k}⟧', f'<span class="dblank">{i + 1}</span>')
+                a = a.replace(f'⟦{k}⟧', f'<span class="dfill">{TX(s[0])}</span>')
+        st = (f'<p>{TX(story)}</p>' if story else '') + f'<p>{TX(task)}</p>'
+        chips = '<p class="opts"><b>הקוביות:</b> ' + ' · '.join(f'<bdi dir="ltr">{_html.escape(c)}</bdi>' for c in sorted({s[0] for s in slots} | set(extra))) + '</p>'
+        why = '<ol class="steps">' + ''.join(f'<li><b><bdi dir="ltr">{_html.escape(s[0])}</bdi></b>: {TX(s[3])}</li>' for s in slots) + '</ol>'
+        S(aid, title, h, f'<!--QV-->{st}{q}{chips}<!--/QV--><!--AV-->{st}{a}{why}' + (result or '') + '<!--/AV-->')
+        return
+    MAN.append(dict(kind='drag', id=aid + '-w', n=len(slots)))
+    NACT[0] += 1
+    esc = lambda x: _html.escape(TX(x), quote=True)
+
+    def slot(i, s):
+        return (f'<span class="dslot{" act" if i == 0 else ""}" data-k="{i}" data-a="{_html.escape(s[0], quote=True)}" data-h1="{esc(s[1])}" data-h2="{esc(s[2])}" data-w="{esc(s[3])}">'
+                f'<i>{i + 1}</i></span>')
+    if kind == 'sql':
+        pane = ''.join(f'<div class="dl"><code>{_sqlhl(l) or "&nbsp;"}</code></div>' for l in code)
+        for i, (k, s) in enumerate(zip(keys, slots)): pane = pane.replace(f'⟦{k}⟧', slot(i, s))
+        pane = f'<div class="dcodew" dir="ltr">{pane}</div>'
+    else:
+        pane = code
+        for i, (k, s) in enumerate(zip(keys, slots)): pane = pane.replace(f'⟦{k}⟧', slot(i, s))
+        pane = f'<div class="dhtml">{pane}</div>'
+    bank = [s[0] for s in slots] + list(extra)
+    r = sum(map(ord, aid)) % 5 + 2
+    order = sorted(range(len(bank)), key=lambda i: ((i * r + 3) % (len(bank) + 1), i))
+    if order == list(range(len(bank))): order = order[::-1]
+    chips = ''.join(f'<button class="dchip{" he" if re.search("[א-ת]", bank[i]) else ""}" draggable="true" data-v="{_html.escape(bank[i], quote=True)}">{_html.escape(bank[i])}</button>' for i in order)
+    st = f'<div class="card qstem sm"><p>{TX(story)}</p></div>' if story else ''
+    res = f'<div class="dres"><div class="drun">▶ המסד מריץ את הפקודה</div>{result}</div>' if result else '<div class="dres"></div>'
+    sidehtml = f'<div class="dside">{side}</div>' if side else ''
+    labb = f'<a class="abtn ghost dlab" href="{lab}" target="_blank" rel="noopener">🧪 במעבדה</a>' if lab else ''
+    body = (f'{st}<div class="act drag" id="{aid}-w" data-cheer="{esc("|".join(_CHEER))}"><div class="dgrid" style="grid-template-columns:{grid}"><div class="dleft">{sidehtml}{pane}</div>'
+            f'<div class="dright"><div class="tasktxt"><b>המשימה:</b> {TX(task)}</div><div class="dbank">{chips}</div>{res}'
+            f'<div class="fbbar">גררו קובייה אל משבצת 1, או לחצו על קובייה.</div>'
+            f'<div class="actbar">{RST}<button class="abtn ghost dhint">💡 רמז</button><button class="abtn ghost dgive">✋ השלימו לי</button>{labb}<span class="score">0 / {len(slots)}</span></div></div></div></div>')
+    S(aid, title, h, body, kick=KICK(kick))

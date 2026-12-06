@@ -144,8 +144,8 @@ for s in SL:
     if s['id'] in SKIP or s in PRACTICE: continue
     parts.setdefault(s['part'], []).append(s)
 TOTAL = max(k for k in parts if k)
-front = ''.join(f'<h3>{TX(s["h"])}</h3>{FIG(s["id"])}{AV(s["body"])}' for s in parts[None])
-body = f'<section class="part"><h1>לפני שמתחילים</h1>{front}</section>'
+front = ''.join(f'<h3>{TX(s["h"])}</h3>{FIG(s["id"])}{AV(s["body"])}' for s in parts.get(None, []))
+body = f'<section class="part"><h1>לפני שמתחילים</h1>{front}</section>' if front else ''
 for nn in range(1, TOTAL + 1):
     op = next(s for s in parts[nn] if s['kind'] == 'opener')
     inner = f'<p class="pq">{TX(op["q"])}</p><p>{TX(op.get("note") or "")}</p><ul class="pl">' + ''.join(f'<li>{TX(x)}</li>' for x in op['learn']) + '</ul>'

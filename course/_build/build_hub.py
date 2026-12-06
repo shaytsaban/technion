@@ -4,11 +4,11 @@ import os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 exec(open(os.path.join(H, 'plan.py'), encoding='utf8').read())
 n = lambda s: f'<span class="n">{s}</span>'
-DK = {i: open(os.path.join(H, '..', 'lectures', f'lecture-{i}', 'presentation.html'), encoding='utf8').read().count('<section class="slide') for i in (1, 2)}
-AK = {i: len(__import__('json').load(open(os.path.join(H, 'tests', f'manifest-{i}.json'), encoding='utf8'))) for i in (1, 2)}
+DK = {i: open(os.path.join(H, '..', 'lectures', f'lecture-{i}', 'presentation.html'), encoding='utf8').read().count('<section class="slide') for i in (1, 2, 3)}
+AK = {i: len(__import__('json').load(open(os.path.join(H, 'tests', f'manifest-{i}.json'), encoding='utf8'))) for i in (1, 2, 3)}
 NS, NA = DK[1], AK[1]
-BUILT = {1, 2}
-DRAFT = {2}   # built, not yet taught: marked as a draft
+BUILT = {1, 2, 3}
+DRAFT = {3}   # built, not yet taught: marked as a draft
 REC = {1: 'ArdtFDfc7O8', 2: 'GZYMzYwv_EY'}     # meeting -> YouTube id
 css = open(os.path.join(H, 'shell', 'hub.css'), encoding='utf8').read() + '''
 .hero h1{font-size:clamp(38px,7vw,64px)}.hero .h1s{font-size:clamp(20px,3vw,28px);font-weight:700;color:#7fe3d6;margin-top:6px;line-height:1.25}
@@ -44,7 +44,7 @@ css = open(os.path.join(H, 'shell', 'hub.css'), encoding='utf8').read() + '''
 lk = lambda k, href, e, b, d: f'<a class="lk {k}" href="{href}" target="_blank" rel="noopener"><span class="e">{e}</span><span><b>{b}</b><span class="d">{d}</span></span></a>'
 plan = ''.join(f'<a class="pc {k}{" on" if i in BUILT else ""}" href="#lesson-{i}"><span class="pn">{n(i)}</span><b>{t}</b><small>התוצר: {p}</small><em>{"טיוטה" if i in DRAFT else ("באתר" if i in BUILT else "בקרוב")}</em></a>' for i, t, d, k, p in PLAN)
 FUN = ['תהליך עסקי', 'החלטה', 'דרישות', 'נתונים', 'שאילתות', 'מערכת', 'לוח מחוונים', 'בקרה ותקשורת']
-funnel = '<i>←</i>'.join(f'<span class="{"now" if j < 3 else ""}">{x}</span>' for j, x in enumerate(FUN))
+funnel = '<i>←</i>'.join(f'<span class="{"now" if j < 4 else ""}">{x}</span>' for j, x in enumerate(FUN))
 
 
 def rec(i, big=False):
@@ -86,7 +86,7 @@ html = f"""<!doctype html>
 <section class="block" id="plan">
 <h2 class="sec">תוכנית המפגשים</h2>
 <div class="funnel">{funnel}</div>
-<p class="cnote">שלוש התחנות המסומנות נלמדות במפגש {n(1)}.</p>
+<p class="cnote">שלוש התחנות הראשונות נלמדו במפגש {n(1)}. תחנת הנתונים נלמדת במפגשים {n(2)} ו-{n(3)}.</p>
 <div class="halves"><span class="a">מפגש {n(1)}: להבין לפני שבונים</span><span class="b">מפגשים {n(2)} עד {n(4)}: נתונים ושאילתות</span><span class="c">מפגשים {n(5)} עד {n(8)}: מערכת ובינה מלאכותית</span><span class="d">מפגשים {n(9)} עד {n(12)}: לראות, לבקר, להציג</span></div>
 <div class="plan">{plan}</div>
 <p class="cnote">ייתכנו שינויים בסדר הנושאים, במספר המפגשים ובקצב ההתקדמות. החומרים של כל מפגש עולים לאתר לקראת המפגש.</p>
@@ -127,32 +127,58 @@ html = f"""<!doctype html>
 </ol></div>
 </article>
 <article class="lec" id="lesson-2">
-<div class="lec-head"><div class="lec-n">2</div><div><h3>מישויות לטבלאות <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(2)} · {n(5)} שעות · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
+<div class="lec-head"><div class="lec-n">2</div><div><h3>מישויות לטבלאות</h3><div class="sub">מפגש {n(2)} · {n(DATES[2])} · {n(5)} שעות</div></div></div>
 <div class="lec-body">
-<div><h4>מה עושים במפגש</h4><ul class="learn">
+<div><h4>מה עשינו במפגש</h4><ul class="learn">
 <li>מהתהליך לנתונים: כל שורה בטבלה היא עקבה של אירוע, ומתחילים מהשאלות של המנהל</li>
 <li>הגיליון של אתי: תקלות עדכון, הוספה ומחיקה, ונרמול שנבנה צעד אחר צעד</li>
 <li>מה מותר לכתוב בכל עמודה: סוגי נתונים ואילוצים, קודם בתמונה ואחר כך ב-SQL</li>
 <li>מזהה ראשי ומפתח זר, עם ניסיונות לשבור אותם במסד</li>
-<li>קשרים: שלושה סוגים על שורות אמיתיות, רגל העורב, ואיך יוצרים קשר בפועל</li>
-<li>הזמנה עם כמה מנות: טבלת שורות ההזמנה, בצעדים קטנים, עד חשבונית שנבנית בשאילתה</li>
-<li>כל פקודת SQL לפי חלקים ובסדר שבו המסד עובד, ושלוש שגיאות נפוצות: בלי WHERE, וערכים בסדר הפוך</li>
-<li>התרשים המלא, ובדיקה מול ההחלטה והדרישות של מפגש 1; הרשאות ופרטיות</li>
-<li>פקודות SQL והתוצר: סקריפט שרץ, מילון נתונים, ניקוי נתוני הגיליון ותוכנית העבודה של הפרויקט</li>
+<li>קשרים: שלושה סוגים על שורות אמיתיות, ורגל העורב</li>
+<li>שורות ההזמנה, התרשים המלא ופקודות ה-SQL עברו למפגש {n(3)}</li>
 </ul>
 <div class="rec1" id="rec-2"><h4>הקלטת המפגש</h4>{rec(2, True)}</div>
 </div>
 <div><h4>חומרי המפגש</h4>
 <div class="grp"><h5>1. במפגש</h5><div class="links">
-<a class="lk p" href="lectures/lecture-2/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[2])} שקפים ו-{n(AK[2])} פעילויות: תרשים זרימה מונפש, גיליון שנשבר מול העיניים, הדמיה של כלי מסד נתונים שבה כל פקודת SQL רצה באמת, מיון, פאזלים ושאלות קצרות לכיתה.</span></span></a>
-<a class="lk s" href="lectures/lecture-2/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד: הגדרות, דוגמאות, כל פקודת SQL עם התוצאה שלה, הפעילויות עם התשובות והנימוקים, התרגילים המסכמים, ומילון של 22 מושגים.</span></span></a>
-<a class="lk p" href="lectures/lecture-2/bistro.sql" download><span class="e">🛢️</span><span><b>הסקריפט של הביסטרו, bistro.sql</b><span class="d">שש הטבלאות של המפגש ונתונים לדוגמה. פותחים בכל כלי SQLite חינמי ומריצים כמו שהוא.</span></span></a>
+<a class="lk p" href="lectures/lecture-2/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש</b><span class="d">{n(DK[2])} שקפים ו-{n(AK[2])} פעילויות, עד הקשרים: תרשים זרימה מונפש, גיליון שנשבר מול העיניים, הדמיה של כלי מסד נתונים שבה כל פקודת SQL רצה באמת, מיון, פאזלים ושאלות קצרות לכיתה.</span></span></a>
+</div></div>
+<div class="grp"><h5>2. אחרי המפגש, לחזרה</h5><div class="links">
+<a class="lk s" href="lectures/lecture-2/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד: הגדרות, דוגמאות, כל פקודת SQL עם התוצאה שלה, והפעילויות עם התשובות והנימוקים.</span></span></a>
+</div></div>
+</div>
+</div>
+<div class="todo"><h4>📝 עד מפגש {n(3)}</h4><ol>
+<li><b>לחזור</b> על המצגת ועל הסיכום הכתוב של מפגש {n(2)}, עד המפתח הזר והקשרים.</li>
+<li><b>מה שהיה מהיר מדי ב-SQL</b> נפתח מחדש בתחילת מפגש {n(3)}, בחזרה איטית, צעד אחר צעד.</li>
+<li><b>רשות:</b> לפתוח את <a href="lab/" target="_blank" rel="noopener">מעבדת ה-SQL</a> ולעבור על מסלול א, ״הכירו את הכלי״.</li>
+</ol></div>
+</article>
+<article class="lec" id="lesson-3">
+<div class="lec-head"><div class="lec-n">3</div><div><h3>מהתרשים למסד עובד <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(3)} · {n(5)} שעות · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
+<div class="lec-body">
+<div><h4>מה עושים במפגש</h4><ul class="learn">
+<li>חוזרים לאט, מדרגה אחר מדרגה: סוגי נתונים, CREATE TABLE מילה אחר מילה, כללים, INSERT, מזהה ראשי, מפתח זר וקשרים</li>
+<li>בכל מדרגה: קודם מסבירים ומראים, ואחר כך גוררים בעצמכם שדות, ערכים ומילות SQL, עם רמזים הדרגתיים</li>
+<li>מעבדת SQL בדפדפן: מסד אמיתי, משימות עם סיפור עסקי, רמז, ״בנו לי״ ו״דלגו״</li>
+<li>איך מכניסים SQL למסד: כפתור טעינה, העתקה והדבקה, ופתיחת קובץ SQL</li>
+<li>הזמנה עם כמה מנות: טבלת שורות ההזמנה, עד חשבונית שנבנית בשאילתה</li>
+<li>התרשים המלא, ובדיקה מול ההחלטה והדרישות של מפגש {n(1)}</li>
+<li>פקודות שמשנות: UPDATE, DELETE ו-ALTER, והשגיאות שהמסד מחזיר</li>
+<li>התוצר: תיק מודל הנתונים, ומסד שרץ במעבדה</li>
+</ul>
+<div class="rec1" id="rec-3"><h4>הקלטת המפגש</h4>{rec(3, True)}</div>
+</div>
+<div><h4>חומרי המפגש</h4>
+<div class="grp"><h5>1. במפגש</h5><div class="links">
+<a class="lk p" href="lectures/lecture-3/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[3])} שקפים ו-{n(AK[3])} פעילויות: חזרה איטית עם פעילויות גרירה, סיור במעבדה, וכל פקודת SQL רצה באמת.</span></span></a>
+<a class="lk p" href="lab/" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>מעבדת SQL</b><span class="d">מסד נתונים אמיתי בדפדפן, בלי התקנה. חמישה מסלולים של משימות עם סיפור עסקי, רמזים, ״בנו לי״ ו״דלגו״. ההתקדמות נשמרת בדפדפן.</span></span></a>
+<a class="lk s" href="lectures/lecture-3/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד: הגדרות, דוגמאות, כל פקודה עם התוצאה שלה, מדריך למעבדה, הפעילויות עם התשובות, ומילון מושגים.</span></span></a>
 </div></div>
 <div class="grp"><h5>2. תרגול</h5><div class="links">
-<a class="lk p" href="lectures/lecture-2/presentation.html#q-open"><span class="e">✍️</span><span><b>תרגילים מסכמים, בתוך המצגת</b><span class="d">שתים עשרה משימות על עמותת ״יד שנייה״, מהקל אל הקשה: בחירה, מיון, סידור, איתור טעויות ופאזל, עם הסבר לכל תשובה.</span></span></a>
-<a class="lk p" href="lectures/lecture-2/homework.html" target="_blank" rel="noopener"><span class="e">🏠</span><span><b>עבודת בית: תיק מודל הנתונים של העמותה</b><span class="d">דף עבודה מקוון בשבעה חלקים: ממלאים בדפדפן, התשובות נשמרות, ושומרים כ-PDF להגשה. 100 נקודות ובונוס.</span></span></a>
-<a class="lk s" href="lectures/lecture-2/homework.pdf" target="_blank" rel="noopener"><span class="e">🖨️</span><span><b>עבודת הבית להדפסה (PDF)</b><span class="d">אותו דף עבודה, למי שמעדיף לכתוב על נייר.</span></span></a>
-<a class="lk p" href="lectures/lecture-2/amuta_starter.sql" download><span class="e">🛢️</span><span><b>קובץ ההתחלה לחלק ו, amuta_starter.sql</b><span class="d">המסד של העמותה עם שש מילים חסרות. משלימים, ומריצים בכל כלי SQLite חינמי כדי לבדוק את עצמכם.</span></span></a>
+<a class="lk p" href="lectures/lecture-3/presentation.html#q-open"><span class="e">✍️</span><span><b>תרגילים מסכמים, בתוך המצגת</b><span class="d">משימות על עמותת ״יד שנייה״, מהקל אל הקשה, עם הסבר לכל תשובה.</span></span></a>
+<a class="lk p" href="lectures/lecture-3/homework.html" target="_blank" rel="noopener"><span class="e">🏠</span><span><b>עבודת בית: תיק מודל הנתונים של העמותה</b><span class="d">דף עבודה מקוון בשבעה חלקים: ממלאים בדפדפן, התשובות נשמרות, ושומרים כ-PDF להגשה. את חלק ו עושים במעבדה, במסלול ״העמותה: עבודת הבית״.</span></span></a>
+<a class="lk s" href="lectures/lecture-3/homework.pdf" target="_blank" rel="noopener"><span class="e">🖨️</span><span><b>עבודת הבית להדפסה (PDF)</b><span class="d">אותו דף עבודה, למי שמעדיף לכתוב על נייר.</span></span></a>
 </div></div>
 </div>
 </div>

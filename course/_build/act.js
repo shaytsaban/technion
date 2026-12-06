@@ -93,3 +93,29 @@ function fitSlides(){const k=()=>stage.getBoundingClientRect().width/1280||1;
   const wide=()=>s.scrollWidth>s.clientWidth+1||[...s.querySelectorAll('.mock .mi')].some(m=>m.scrollWidth>m.clientWidth+1);let z=Math.min(1.7,room/h);for(let i=0;i<20&&z>1.03;i++){kids.forEach(c=>c.style.zoom=z);if(bottom()<=LIM&&!wide())break;z-=0.035;}
   if(z<=1.03||bottom()>LIM||wide())kids.forEach(c=>c.style.zoom='');});}
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fitSlides);window.__fitSlides=fitSlides;
+
+
+/* drag: complete a statement by dragging chips into blanks; hints grow with each miss */
+$$('.drag').forEach(b=>{const slots=$$('.dslot',b),chips=$$('.dchip',b),fb=$('.fbbar',b),sc=$('.score',b),res=$('.dres',b);const cheer=(b.dataset.cheer||'').split('|');let nc=0,tries={},lvl={};
+ const act=()=>slots.find(s=>s.classList.contains('act'));
+ const setAct=s=>{slots.forEach(x=>x.classList.toggle('act',x===s));};
+ const next=()=>slots.find(s=>!s.classList.contains('ok'));
+ const left=()=>slots.filter(s=>!s.classList.contains('ok')).length;
+ const done=()=>{sc.textContent=(slots.length-left())+' / '+slots.length;if(!left()){b.classList.add('solved');res.classList.add('on');say(fb,true,'<b>🎉 כל הכבוד, הפקודה שלמה.</b>'+(res.textContent.trim()?' ראו מה המסד עשה איתה.':''));}};
+ const place=(s,c,given)=>{s.classList.add('ok');s.classList.toggle('given',!!given);s.innerHTML='<b>'+c.innerHTML+'</b>';c.classList.add('used');setAct(next());
+  if(left())say(fb,true,(given?'<b>הנה התשובה.</b> ':'<b>'+cheer[nc++%cheer.length]+'</b> ')+s.dataset.w+' <span class="dcnt">נשארו '+left()+'.</span>');done();};
+ const flash=(e)=>{e.classList.add('bad');setTimeout(()=>e.classList.toggle('bad',false),600);};
+ const tryPut=(s,c)=>{if(!s||!c||s.classList.contains('ok')||c.classList.contains('used'))return;const k=s.dataset.k;
+  if(c.dataset.v===s.dataset.a){place(s,c,false);return;}
+  tries[k]=(tries[k]||0)+1;flash(s);flash(c);
+  const t=tries[k];say(fb,false,t===1?'<b>עדיין לא, וזה בסדר.</b> '+s.dataset.h1:t===2?'<b>עוד רמז:</b> '+s.dataset.h2:'<b>כמעט.</b> '+s.dataset.h2+' אפשר גם ללחוץ ״השלימו לי״.');};
+ chips.forEach(c=>{c.addEventListener('click',()=>tryPut(act()||next(),c));
+  c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',c.dataset.v);b.__drag=c;c.classList.add('lift');});
+  c.addEventListener('dragend',()=>c.classList.toggle('lift',false));});
+ slots.forEach(s=>{s.addEventListener('click',()=>{if(!s.classList.contains('ok')){setAct(s);say(fb,null,'משבצת '+(+s.dataset.k+1)+' נבחרה. גררו אליה קובייה, או לחצו על קובייה.');}});
+  s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over');});
+  s.addEventListener('dragleave',()=>s.classList.toggle('over',false));
+  s.addEventListener('drop',e=>{e.preventDefault();s.classList.toggle('over',false);if(!s.classList.contains('ok'))setAct(s);tryPut(s,b.__drag);});});
+ $('.dhint',b).addEventListener('click',()=>{const s=act()||next();if(!s)return;const k=s.dataset.k;lvl[k]=(lvl[k]||0)+1;say(fb,'half',lvl[k]===1?'<b>💡 רמז:</b> '+s.dataset.h1:'<b>💡 רמז נוסף:</b> '+s.dataset.h2);});
+ $('.dgive',b).addEventListener('click',()=>{const s=act()||next();if(!s)return;const c=chips.find(c=>!c.classList.contains('used')&&c.dataset.v===s.dataset.a);if(c)place(s,c,true);});
+ $('.rst',b).addEventListener('click',()=>{slots.forEach((s,i)=>{['ok','given','bad'].forEach(x=>s.classList.toggle(x,false));s.innerHTML='<i>'+(i+1)+'</i>';});chips.forEach(c=>{c.classList.toggle('used',false);});tries={};lvl={};nc=0;setAct(slots[0]);b.classList.toggle('solved',false);res.classList.toggle('on',false);sc.textContent='0 / '+slots.length;say(fb,null,'גררו קובייה אל משבצת 1, או לחצו על קובייה.');});});

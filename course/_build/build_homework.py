@@ -1,13 +1,15 @@
 # Take-home for meeting 2: the data-model dossier of the charity. Run: python3 build_homework.py
-#  -> ../lectures/lecture-2/homework.html (worksheet to fill in and save as PDF), homework.pdf (print), amuta_starter.sql (with blanks)
-#  -> ~/Downloads/technion-course-site/private/lesson2-homework-solution.html, amuta_solution.sql (NOT in the public repo)
+#  -> ../lectures/lecture-3/homework.html (worksheet to fill in and save as PDF), homework.pdf (print); ../lab/amuta_starter.sql (with blanks, opened in the SQL lab)
+#  -> ~/Downloads/technion-course-site/private/lesson3-homework-solution.html, amuta_solution.sql (NOT in the public repo)
 # Every SQL outcome that the solution states is checked in SQLite at build time.
 import os, re, sys, json, sqlite3, subprocess, tempfile, html as _h
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 R = lambda f: open(os.path.join(H, f), encoding='utf8').read()
 MODE = 'deck'
 exec(R('content_a.py'))
-OUT = os.path.join(H, '..', 'lectures', 'lecture-2')
+OUT = os.path.join(H, '..', 'lectures', 'lecture-3')
+LABD = os.path.join(H, '..', 'lab')
+os.makedirs(OUT, exist_ok=True)
 PRIV = os.path.expanduser('~/Downloads/technion-course-site/private')
 os.makedirs(PRIV, exist_ok=True)
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
@@ -235,7 +237,7 @@ def build(sol):
                 [['ה1. צרפו את התרשים: שמונה טבלאות, מפתחות וסימני רגל עורב.', A('e7', 'donors, requests, pickups, items, families, family_needs, volunteers, pickup_team. רגלי העורב בצד של הפניות, הרהיטים, האיסופים ושתי טבלאות הקישור.', 2)],
                  ['ה2. לכל טבלת קישור: איזו עובדה על הצירוף היא מחזיקה?', A('e8', 'pickup_team: התפקיד באיסוף, נהג או סבל. family_needs: מתי הצורך התבקש, והאם מולא.', 2)],
                  ['ה3. בדוח של מבקר המדינה מתואר מאגר שאפשר להזין בו ״עד שתי קביעות של סוג הנזקקות״. מה הייתה הטעות במבנה, ואיך המודל שלכם נמנע ממנה?', A('e9', 'עמודות קבועות לקשר של רבים לרבים. אצלנו כל צורך הוא שורה ב-family_needs, ואין מגבלה על מספר הצרכים.', 3)]]))
-    pf = PART('ו', 'SQL: קריאה, השלמה וחיזוי', 15, 'לא כותבים פקודות מאפס. משלימים מילים חסרות, וחוזים מה המסד יענה. אפשר לבדוק את עצמכם: הקובץ amuta_starter.sql רץ בכל כלי SQLite חינמי אחרי ההשלמה.',
+    pf = PART('ו', 'SQL: קריאה, השלמה וחיזוי', 15, 'לא כותבים פקודות מאפס. משלימים מילים חסרות, וחוזים מה המסד יענה. אפשר לבדוק את עצמכם במעבדת ה-SQL של הקורס: המסלול ״העמותה: עבודת הבית״ טוען את קובץ הפתיחה, ואחרי ההשלמה הוא רץ.',
               '<h3>ו1. השלימו את שש המילים החסרות</h3>' + CODE(SCHEMA['items'] + '\n\n' + SCHEMA['pickup_team']) +
               T(['מספר', 'המילה החסרה'], [[n, A(f'f1{n}', '`' + w + '`')] for n, w in BLANKS.items()], cls='blanks') +
               '<h3>ו2. חזו: מה המסד יענה על כל פקודה?</h3><p class="note">' + TX('המסד כבר מכיל את הנתונים לדוגמה מהקובץ: פניות 1 עד 4, איסופים 1 ו-2, ובאיסוף 1 משתתפים אבי (1) ומירב (2).') + '</p>' +
@@ -245,7 +247,7 @@ def build(sol):
               T(['המשימה', 'התשובה'], [['המילים 7 ו-8', A('f3a', '`UPDATE`, `WHERE`')], ['אם החלק השני יישכח', A('f3b', 'כל שלוש המשפחות יסומנו כלא פעילות: בלי WHERE, הפקודה חלה על כל השורות.', 2)]]) +
               '<h3>ו4. קראו את השאילתה, ותארו במשפט אחד מה היא מחזירה</h3><p class="note">' + TX('רמז: קראו לפי הסדר שבו המסד עובד: FROM, JOIN, WHERE, ורק בסוף SELECT.') + '</p>' + CODE(F4) +
               BOX('f4', 'לכל רהיט שרונית לוי (תורמת 1) תרמה: מה הוא, ומתי נמסר. רהיט שעוד לא נמסר מופיע עם תאריך ריק. זה הדוח החודשי לתורמת: ספה שנמסרה ב-10.11, שולחן וארון שעוד לא נמסרו.', 2) +
-              '<p class="bonus">' + TX('**בונוס, 5 נקודות:** השלימו את הקובץ amuta_starter.sql, הריצו אותו בכלי SQLite חינמי, הריצו את השאילתה של ו4, וצרפו צילום מסך של התוצאה.') + '</p>')
+              '<p class="bonus">' + TX('**בונוס, 5 נקודות:** פתחו את מעבדת ה-SQL של הקורס, במסלול ״העמותה: עבודת הבית״. השלימו בעורך את שש המילים, הריצו, הריצו את השאילתה של ו4, וצרפו צילום מסך של התוצאה.') + '</p>')
     pg = PART('ז', 'הנחות והחלטות ניהוליות', 10, 'מודל טוב מתעד גם את מה שאינו מכסה, ומוכן לשינויים.',
               T(['המשימה', 'התשובה'],
                 [['ז1. כתבו שתי הנחות מודל, במשפט כל אחת.', A('g1', 'כל פנייה שייכת לתורם אחד. רהיט נמסר למשפחה אחת בלבד, ואם הוחזר, נרשם כרהיט חדש.', 3)],
@@ -258,8 +260,8 @@ def build(sol):
     rub = T(['חלק', 'נקודות', 'מה בודקים'], [['א. מהשאלות אחורה', '10', 'לכל שאלה: מה נרשם ובאיזו ישות'], ['ב. מהראיון לטבלאות', '15', 'סיווג נכון ונימוק'], ['ג. הגיליון', '15', 'שלוש התקלות מזוהות בשורות, ופירוק נכון'],
                               ['ד. מילון הנתונים', '20', 'סוג, כלל ומפתח נכונים, ו״למה״ שמפנה לצורך'], ['ה. קשרים ותרשים', '15', 'שתי השאלות, מיקום המפתח הזר, טבלאות הקישור'],
                               ['ו. SQL', '15', 'מילים חסרות, חיזוי נכון ונימוק, קריאת השאילתה'], ['ז. הנחות והחלטות', '10', 'הנחות מנוסחות, שינוי שמבוסס על ״על מה העובדה?״, פרטיות'], ['בונוס', '5', 'צילום מסך של הרצה']], cls='rub')
-    head = (f'<header class="hd"><div class="k">{TX(COURSE)} · {TX(INST)} · מפגש 2</div><h1>{"פתרון לדוגמה: " if sol else ""}עבודת בית: תיק מודל הנתונים של עמותת ״יד שנייה״</h1>'
-            '<div class="s">' + TX('את התיק של הביסטרו בנינו יחד במפגש. עכשיו אתם בונים תיק כזה לבד, לעמותה, באותם שלבים.') + '</div></header>'
+    head = (f'<header class="hd"><div class="k">{TX(COURSE)} · {TX(INST)} · מפגשים 2 ו-3</div><h1>{"פתרון לדוגמה: " if sol else ""}עבודת בית: תיק מודל הנתונים של עמותת ״יד שנייה״</h1>'
+            '<div class="s">' + TX('את התיק של הביסטרו בנינו יחד במפגשים 2 ו-3. עכשיו אתם בונים תיק כזה לבד, לעמותה, באותם שלבים.') + '</div></header>'
             '<div class="meta"><table class="wt id"><tr><th>שם</th>' + ('<td></td>' if sol else '<td class="ans" contenteditable="true" data-k="name"></td>') + '<th>מספר סטודנט</th>' + ('<td></td>' if sol else '<td class="ans" contenteditable="true" data-k="sid"></td>') + '</tr></table>'
             + ('' if sol else '<div class="tools"><button onclick="window.print()">🖨️ הדפסה, או שמירה כ-PDF</button><button class="ghost" id="clr">ניקוי כל התשובות</button><span class="saved" id="saved">התשובות נשמרות אוטומטית בדפדפן הזה</span></div>') + '</div>'
             '<section class="part intro"><h2>איך עובדים</h2><ul>' + ''.join(f'<li>{TX(x)}</li>' for x in [
@@ -268,7 +270,7 @@ def build(sol):
             f'<section class="part case"><h2>המקרה</h2><p>{TX(CASE)}</p></section>')
     css = R('shell/fonts.css') + CSS
     js = '' if sol else JS
-    title = ('פתרון לדוגמה, ' if sol else '') + 'עבודת בית למפגש 2: תיק מודל הנתונים של העמותה'
+    title = ('פתרון לדוגמה, ' if sol else '') + 'עבודת בית למפגשים 2 ו-3: תיק מודל הנתונים של העמותה'
     return (f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{css}</style></head>'
             f'<body class="{"solv" if sol else ""}"><main>{head}{pa}{pb}{pc}{pd}{pe}{pf}{pg}{selfc}<footer>ד״ר שי צבאן · {TX(INST)}</footer></main><script>{js}</script></body></html>')
 
@@ -324,13 +326,14 @@ solution = build(True)
 for bad in ('—', '־', '–', '…'):
     assert bad not in student.replace(R('shell/fonts.css'), '') and bad not in solution.replace(R('shell/fonts.css'), ''), bad
 open(os.path.join(OUT, 'homework.html'), 'w', encoding='utf8').write(student)
-open(os.path.join(PRIV, 'lesson2-homework-solution.html'), 'w', encoding='utf8').write(solution)
-STARTER = ('-- עבודת בית למפגש 2: מסד הנתונים של עמותת ״יד שנייה״\n-- ' + COURSE + ', ' + INST + '\n'
-           '-- השלימו את שש המילים המסומנות ___1___ עד ___6___ (חלק ו1 בדף העבודה), ורק אז הריצו את הקובץ בכלי SQLite.\n\n'
+open(os.path.join(PRIV, 'lesson3-homework-solution.html'), 'w', encoding='utf8').write(solution)
+STARTER = ('-- עבודת בית למפגשים 2 ו-3: מסד הנתונים של עמותת ״יד שנייה״\n-- ' + COURSE + ', ' + INST + '\n'
+           '-- השלימו את שש המילים המסומנות ___1___ עד ___6___ (חלק ו1 בדף העבודה), ורק אז לחצו על ״הרצה״.\n\n'
            'PRAGMA foreign_keys = ON;\n\n' + '\n\n'.join(SCHEMA[t] for t in ORDER_T) + '\n\n' + DATA + '\n\n'
            '-- חלק ו2: הסירו את שני המקפים מתחילת שורה אחת בכל פעם, הריצו, והשוו לחיזוי שלכם.\n' + ''.join('-- ' + s + '\n' for s, _, _ in PRED) +
            '\n-- חלק ו4: הדוח לתורמת 1\n' + F4 + '\n')
-open(os.path.join(OUT, 'amuta_starter.sql'), 'w', encoding='utf8').write(STARTER)
+os.makedirs(LABD, exist_ok=True)
+open(os.path.join(LABD, 'amuta_starter.sql'), 'w', encoding='utf8').write(STARTER)
 open(os.path.join(PRIV, 'amuta_solution.sql'), 'w', encoding='utf8').write(SOL_SQL)
 # the starter must fail until it is completed, and run once it is
 try:
@@ -343,8 +346,8 @@ d = tempfile.mkdtemp(dir=os.environ.get('TMPDIR'))
 p = os.path.join(d, 'h.html'); open(p, 'w', encoding='utf8').write(student.replace('<script>', '<script>/*', 1).replace('</script>', '*/</script>', 1))
 subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', f'--user-data-dir={d}/p', '--no-pdf-header-footer', '--virtual-time-budget=6000', f'--print-to-pdf={os.path.join(OUT, "homework.pdf")}', 'file://' + p], capture_output=True, timeout=180)
 q = os.path.join(d, 's.html'); open(q, 'w', encoding='utf8').write(solution)
-subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', f'--user-data-dir={d}/q', '--no-pdf-header-footer', '--virtual-time-budget=6000', f'--print-to-pdf={os.path.join(PRIV, "lesson2-homework-solution.pdf")}', 'file://' + q], capture_output=True, timeout=180)
+subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', f'--user-data-dir={d}/q', '--no-pdf-header-footer', '--virtual-time-budget=6000', f'--print-to-pdf={os.path.join(PRIV, "lesson3-homework-solution.pdf")}', 'file://' + q], capture_output=True, timeout=180)
 import fitz
-for f in (os.path.join(OUT, 'homework.pdf'), os.path.join(PRIV, 'lesson2-homework-solution.pdf')):
+for f in (os.path.join(OUT, 'homework.pdf'), os.path.join(PRIV, 'lesson3-homework-solution.pdf')):
     print(os.path.basename(f), 'pages', len(fitz.open(f)))
 print('homework built; SQL checked')

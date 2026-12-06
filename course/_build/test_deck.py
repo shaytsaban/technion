@@ -27,6 +27,8 @@ function solve(s){
  s.querySelectorAll('.checker').forEach(b=>{let ok=true;const ta=b.querySelector('.ckin');ta.value='המערכת תהיה מהירה ונוחה';b.querySelector('.chk').click();if(b.classList.contains('solved'))ok=false;b.querySelector('.exb').click();A(b.id,'checker',ok&&b.classList.contains('solved'),{found:b.querySelectorAll('.cklist li.g').length,of:b.querySelectorAll('.cklist li').length});});
  s.querySelectorAll('.mc').forEach(q=>{const a=+q.dataset.a,os=[...q.querySelectorAll('.o')];const w=(a+1)%os.length;os[w].click();const ok=os[w].classList.contains('bad')&&os[a].classList.contains('ok')&&getComputedStyle(q.querySelector('.w')).display!=='none';A(q.id,'mc',ok);});
  s.querySelectorAll('.hands').forEach(b=>{const m=b.querySelector('.morebtn');m.click();const pop=document.getElementById('moreov');const ok=pop.classList.contains('open')&&pop.textContent.includes('תשובה לדוגמה');const r=pop.querySelector('.more-box').getBoundingClientRect();pop.classList.remove('open');A(b.id,'hands',ok&&r.bottom<=innerHeight&&r.top>=0,{h:Math.round(r.height)});});
+ s.querySelectorAll('.drag').forEach(b=>{let ok=true;const sl=[...b.querySelectorAll('.dslot')],cs=[...b.querySelectorAll('.dchip')];const w=cs.find(c=>c.dataset.v!==sl[0].dataset.a);if(w){w.click();if(sl[0].classList.contains('ok')||!b.querySelector('.fbbar').classList.contains('wrong'))ok=false;}
+  sl.forEach(s=>{const c=cs.find(c=>!c.classList.contains('used')&&c.dataset.v===s.dataset.a);if(!c){ok=false;return;}c.click();if(!s.classList.contains('ok'))ok=false;});A(b.id,'drag',ok&&b.classList.contains('solved'),{n:sl.length});});
  s.querySelectorAll('.qviz').forEach(v=>{A(s.id,'query',v.querySelectorAll('.qstep').length>1);});
 }
 if(window.__fitSlides)window.__fitSlides();
