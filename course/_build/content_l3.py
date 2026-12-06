@@ -1,6 +1,6 @@
 # Meeting 3. Part 1: a slow review of the technical end of meeting 2, with drag activities. Part 2: the SQL lab.
 # Parts 3 to 5: the order lines table, the full diagram, SQL and the deliverable (moved from meeting 2, not reached in class on 30.11.2026).
-LMETA = dict(date='', draft=True, title='מהתרשים למסד עובד',
+LMETA = dict(date='7.12.2026', draft=True, title='מהתרשים למסד עובד',
              h1=('מהתרשים', 'למסד עובד'),
              sub='חוזרים לאט על סוגי הנתונים, הכללים, המפתחות והקשרים, ומתרגלים אותם בגרירה. פותחים מעבדת SQL אמיתית בדפדפן, בונים את טבלת שורות ההזמנה ואת התרשים המלא, ומריצים את הפקודות בעצמנו.',
              cover='חזרה הדרגתית על סוגי נתונים, CREATE TABLE, אילוצים, INSERT, מזהה ראשי, מפתח זר וקשרים; מעבדת SQL: טעינה, הדבקה וקבצים; טבלת שורות ההזמנה; התרשים המלא; פקודות SQL ותיק מודל הנתונים.',

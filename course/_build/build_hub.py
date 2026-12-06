@@ -155,7 +155,7 @@ html = f"""<!doctype html>
 </ol></div>
 </article>
 <article class="lec" id="lesson-3">
-<div class="lec-head"><div class="lec-n">3</div><div><h3>מהתרשים למסד עובד <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(3)} · {n(5)} שעות · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
+<div class="lec-head"><div class="lec-n">3</div><div><h3>מהתרשים למסד עובד <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(3)} · {n(DATES[3])} · {n(5)} שעות · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
 <div class="lec-body">
 <div><h4>מה עושים במפגש</h4><ul class="learn">
 <li>חוזרים לאט, מדרגה אחר מדרגה: סוגי נתונים, CREATE TABLE מילה אחר מילה, כללים, INSERT, מזהה ראשי, מפתח זר וקשרים</li>
