@@ -274,6 +274,125 @@ TRACKS = [
           ['קראו כל שורה שיש בה ___, ושאלו: איזה כלל העמודה הזאת צריכה?', 'השוו לפקודות של הביסטרו, למשל בהגדרה של `orders` ושל `order_items`.', 'בעבודת הבית אין ״בנו לי״. אפשר לחזור לשקפים של מפגשים 2 ו-3.'],
           'הקובץ רץ, ושמונה הטבלאות של העמותה נבנו. **עכשיו הריצו את השאילתה של ו4, וצלמו את המסך לבונוס.**', nobuild=True),
     ]),
+    dict(id='F', name='השאלות של אולאף', start='week', note='שבוע שלם של הזמנות (נתונים בדויים), ושתים עשרה שאלות של מנהל.', missions=[
+        M('F1', 'מי עובד בביסטרו?',
+          'המסד טעון בשבוע שלם: שלוש משמרות, 16 הזמנות ו-29 שורות הזמנה. הנתונים בדויים, ונבנו לצורך הלימוד. לפני ששואלים מי לקח כמה הזמנות, נועה רוצה לראות מי בכלל עובד בביסטרו.',
+          'השלימו את השאילתה שמחזירה את כל העמודות של טבלת המלצרים. הריצו.',
+          ['שאילתה מתחילה ב-`SELECT`, ״בחרו״. היא קוראת שורות, ואינה משנה אף שורה.', 'הכוכבית `*` פירושה ״כל העמודות״.', 'המסד קורא קודם את `FROM`: מתוך איזו טבלה.'],
+          'SELECT * FROM waiters;', dict(type='select', rows=[['17', 'יוסי', '050-0000017', '1'], ['23', 'יוסי', '054-0000023', '1'], ['26', 'דנה', '053-0000026', '1'], ['31', 'עומר', '052-0000031', '1'], ['35', 'מאיה', '058-0000035', '1']]),
+          ['״כל העמודות״ בסימן אחד: הכוכבית.', 'אחריה: מתוך איזו טבלה.', 'השאילתה: `SELECT * FROM waiters;`'],
+          'חמישה מלצרים. **שימו לב:** שני מלצרים בשם יוסי, ומאיה, שהתחילה ביום שישי. שניהם יחזרו בהמשך המסלול.',
+          blank='SELECT ___ ___ waiters;', chips=['*', 'FROM', 'WHERE', 'orders'],
+          solve=[('SELECT *', 'כל העמודות.'), ('FROM waiters', 'מתוך טבלת המלצרים.')]),
+        M('F2', 'מנות מעל 60 ש״ח',
+          'אולאף שוקל מבצע על המנות היקרות. הוא רוצה את המנות שעולות יותר מ-60 ש״ח.',
+          'השלימו את התנאי, והריצו.',
+          ['`WHERE` היא מסננת: כל שורה נבדקת, ורק שורה שהתנאי נכון לגביה נשארת.', 'מספר כותבים כמו שהוא, בלי גרשיים.', 'הטבלה עצמה לא משתנה. רק התוצאה קטנה.'],
+          'SELECT name, price FROM dishes WHERE price > 60;', dict(type='select', rows=[['פסטה', '62'], ['דג', '96'], ['סטייק', '128']]),
+          ['המילה שפותחת תנאי סינון.', '״יותר מ״ הוא הסימן `>`.', 'השאילתה: `SELECT name, price FROM dishes WHERE price > 60;`'],
+          'שלוש מנות: פסטה, דג וסטייק. **WHERE עובד על שורות, SELECT עובד על עמודות.**',
+          blank='SELECT name, price FROM dishes ___ price ___ 60;', chips=['WHERE', '>', '<', 'ORDER BY'],
+          solve=[('WHERE', 'מכאן מתחיל הסינון.'), ('price > 60', 'רק מנות שמחירן גבוה מ-60.')]),
+        M('F3', 'ההזמנה הפתוחה',
+          'סוף הערב ביום שישי. אולאף רוצה לסגור את הקופה, ושואל אם נשארה הזמנה שעוד לא שולמה.',
+          'השלימו את הערך בתנאי, והריצו.',
+          ['טקסט כותבים בין גרשיים, בדיוק כפי שנשמר במסד.', 'בלי גרשיים, המסד חושב שהמילה היא שם של עמודה, ועוצר עם שגיאה.'],
+          "SELECT order_id, table_no FROM orders WHERE status = 'ממתינה';", dict(type='select', rows=[['1216', '9']]),
+          ['ההזמנה הפתוחה נמצאת במצב ״ממתינה״.', 'טקסט, ולכן בין גרשיים.', "השאילתה: `SELECT order_id, table_no FROM orders WHERE status = 'ממתינה';`"],
+          'הזמנה אחת פתוחה: 1216, בשולחן 9. **שאלה 3 בלוח של אולאף נענתה.**',
+          blank="SELECT order_id, table_no FROM orders WHERE status = ___;", chips=["'ממתינה'", "'שולמה'", 'ממתינה'],
+          solve=[("status = 'ממתינה'", 'טקסט, בין גרשיים.')]),
+        M('F4', 'ההערות למטבח',
+          'הטבח רוצה רשימה של כל המנות שהגיעו עם הערה, כמו ״בלי בצל״.',
+          'השלימו את התנאי, והריצו.',
+          ['הערה שאין בה כלום נשמרת כ-NULL: ערך חסר. לא אפס, ולא רווח.', 'NULL אינו שווה לשום דבר. התנאי `note <> NULL` מחזיר אפס שורות, בלי שגיאה.', 'הדרך הנכונה: `IS NULL` ו-`IS NOT NULL`.'],
+          'SELECT order_id, note FROM order_items WHERE note IS NOT NULL;', dict(type='select', rows=[['1201', 'בלי בצל'], ['1205', 'בלי סוכר'], ['1207', 'בלי שום'], ['1211', 'בלי בצל']]),
+          ['עם ערך חסר לא משתמשים בסימן שוויון.', '״יש ערך״ כותבים בשתי מילים, לפני NULL.', 'השאילתה: `SELECT order_id, note FROM order_items WHERE note IS NOT NULL;`'],
+          'ארבע הערות מתוך 29 שורות. **עם NULL כותבים IS, לא סימן שוויון.**',
+          blank='SELECT order_id, note FROM order_items WHERE note ___ ___ NULL;', chips=['IS', 'NOT', '=', '<>'],
+          solve=[('IS NOT NULL', 'רק שורות שיש בהן הערה.')]),
+        M('F5', 'שלוש המנות היקרות',
+          'אולאף מעצב שלט: שלוש המנות היקרות בתפריט, מהיקרה ביותר.',
+          'השלימו את המיון ואת ההגבלה, והריצו.',
+          ['`ORDER BY price` ממיין מהקטן לגדול. `DESC` הופך: מהגדול לקטן.', '`LIMIT` קובע כמה שורות לקחת מתחילת התוצאה.', 'בלי `ORDER BY` אין סדר מובטח, ו-LIMIT יחזיר ״שלוש שורות כלשהן״.'],
+          'SELECT name, price FROM dishes ORDER BY price DESC LIMIT 3;', dict(type='select', rows=[['סטייק', '128'], ['דג', '96'], ['פסטה', '62']]),
+          ['מהיקר לזול: מהגדול לקטן.', 'רק שלוש שורות.', 'השאילתה: `SELECT name, price FROM dishes ORDER BY price DESC LIMIT 3;`'],
+          'סטייק, דג ופסטה. **הסדר נקבע רק כשמבקשים אותו.**',
+          blank='SELECT name, price FROM dishes ORDER BY price ___ LIMIT ___;', chips=['DESC', '3', 'ASC', '1'],
+          solve=[('ORDER BY price DESC', 'מהיקר לזול.'), ('LIMIT 3', 'שלוש השורות הראשונות.')]),
+        M('F6', 'כמה הזמנות היו השבוע?',
+          'שאלה 5 בלוח של אולאף. התשובה היא מספר אחד, לא רשימה.',
+          'השלימו את פונקציית הסיכום, והריצו.',
+          ['פונקציית סיכום מקבלת הרבה שורות, ומחזירה מספר אחד.', '`COUNT(*)` סופר שורות. כל הזמנה היא שורה בטבלת `orders`.'],
+          'SELECT COUNT(*) FROM orders;', dict(type='select', rows=[['16']]),
+          ['איזו פונקציה סופרת?', 'בתוך הסוגריים כוכבית: ״ספרו שורות״.', 'השאילתה: `SELECT COUNT(*) FROM orders;`'],
+          '**16 הזמנות.** זה גם סכום הבקרה של כל שאלה על הזמנות: כל פירוק לפי מלצר או משמרת חייב להסתכם ל-16.',
+          blank='SELECT ___(*) FROM orders;', chips=['COUNT', 'SUM', 'MAX'],
+          solve=[('COUNT(*)', 'סופר את השורות.')]),
+        M('F7', 'ההכנסה של השבוע',
+          'שאלה 6 בלוח. בכל שורת הזמנה: כמות כפול המחיר ששולם. ואז מחברים את כל השורות.',
+          'השלימו את החישוב, והריצו.',
+          ['`quantity * price_paid` מחושב בכל שורה בנפרד.', '`SUM( )` מחבר את 29 התוצאות למספר אחד.', '`AS revenue` נותן שם לעמודה בתוצאה. הוא משנה רק את הכותרת.'],
+          'SELECT SUM(quantity * price_paid) AS revenue FROM order_items;', dict(type='select', rows=[['2722']]),
+          ['הפונקציה שמחברת.', 'כמות כפול המחיר ששולם.', 'השאילתה: `SELECT SUM(quantity * price_paid) AS revenue FROM order_items;`'],
+          '**2,722 ש״ח בשבוע הזה.** כל פירוק של ההכנסה, לפי משמרת או לפי מלצר, חייב להסתכם לסכום הזה.',
+          blank='SELECT ___(quantity * ___) AS revenue FROM order_items;', chips=['SUM', 'price_paid', 'COUNT', 'dish_id'],
+          solve=[('quantity * price_paid', 'בכל שורה.'), ('SUM(...)', 'מחברים את כל השורות.')]),
+        M('F8', 'כמה יצא מכל מנה?',
+          'השף מתכנן את ההזמנות מהספקים לשבוע הבא. הוא צריך כמה יחידות יצאו מכל מנה.',
+          'השלימו את הקיבוץ, והריצו.',
+          ['`GROUP BY dish_id` מחלק את השורות לערימות: ערימה לכל מנה.', 'פונקציית הסיכום רצה על כל ערימה בנפרד, וכל ערימה הופכת לשורה אחת.', 'סופרים מנות ולא שורות, ולכן `SUM(quantity)`.'],
+          'SELECT dish_id, SUM(quantity) FROM order_items GROUP BY dish_id;', dict(type='select', any=True, rows=[['1', '13'], ['2', '7'], ['3', '5'], ['4', '5'], ['5', '6'], ['6', '5']]),
+          ['רוצים שורה לכל מנה.', 'מקבצים לפי המזהה של המנה.', 'השאילתה: `SELECT dish_id, SUM(quantity) FROM order_items GROUP BY dish_id;`'],
+          'שש שורות, אחת לכל מנה שנמכרה. 13 פסטות בראש. **הכרובית (מנה 7) חסרה:** אף אחד לא הזמין אותה.',
+          blank='SELECT dish_id, SUM(quantity) FROM order_items ___ ___;', chips=['GROUP BY', 'dish_id', 'ORDER BY', 'order_id'],
+          solve=[('GROUP BY dish_id', 'ערימה לכל מנה.'), ('SUM(quantity)', 'כמה יחידות בכל ערימה.')]),
+        M('F9', 'שמות ליד המספרים',
+          'אולאף רוצה לתלות בחדר הצוות טבלה: כל מלצר, וכמה הזמנות לקח השבוע. השמות נמצאים בטבלת המלצרים.',
+          'השלימו את הצירוף ואת הקיבוץ, והריצו.',
+          ['`JOIN waiters ON ...` מצמיד לכל הזמנה את שורת המלצר שלה, לפי המפתח הזר.', '`orders.waiter_id` פירושו: העמודה waiter_id שבטבלת orders.',
+           '**מקבצים לפי המזהה, ומציגים את השם.** אם נקבץ לפי השם, שני יוסי יתמזגו לערימה אחת של 9 הזמנות.'],
+          'SELECT waiters.name, COUNT(*) FROM orders\nJOIN waiters ON orders.waiter_id = waiters.waiter_id\nGROUP BY waiters.waiter_id;',
+          dict(type='select', any=True, rows=[['יוסי', '7'], ['יוסי', '2'], ['דנה', '5'], ['עומר', '2']]),
+          ['המילה שמצמידה טבלה שנייה, והמילה שאחרי שם הטבלה.', 'מקבצים לפי המזהה הראשי של המלצר.', 'השאילתה מופיעה בשקף ״שמות ליד המספרים״ של מפגש 4.'],
+          'ארבעה מלצרים, עם שמות. **שני יוסי נשארו נפרדים, כי קיבצנו לפי המזהה.** ומאיה? היא לא בתוצאה. זו המשימה הבאה.',
+          blank='SELECT waiters.name, COUNT(*) FROM orders\n___ waiters ___ orders.waiter_id = waiters.waiter_id\nGROUP BY ___;', chips=['JOIN', 'ON', 'waiters.waiter_id', 'waiters.name', 'WHERE'],
+          solve=[('JOIN waiters ON ...', 'לכל הזמנה, המלצר שלה.'), ('GROUP BY waiters.waiter_id', 'ערימה לכל מלצר, לפי המזהה.')]),
+        M('F10', 'כל המלצרים, גם מאיה',
+          'אולאף: ״אני רוצה לראות את כל המלצרים, גם מי שלא לקח הזמנה.״',
+          'השלימו את הצירוף ואת מה שסופרים, והריצו.',
+          ['ב-JOIN רגיל, שורה בלי התאמה נעלמת מהתוצאה. מאיה לא לקחה הזמנה, ולכן נעלמה.', '`LEFT JOIN` שומר כל שורה מהטבלה הראשונה. במקום ההזמנה החסרה: NULL.',
+           '`COUNT(*)` היה נותן למאיה 1, כי יש לה שורה. `COUNT(orders.order_id)` מדלג על NULL, ונותן 0.'],
+          'SELECT waiters.name, COUNT(orders.order_id) FROM waiters\nLEFT JOIN orders ON orders.waiter_id = waiters.waiter_id\nGROUP BY waiters.waiter_id;',
+          dict(type='select', any=True, rows=[['יוסי', '7'], ['יוסי', '2'], ['דנה', '5'], ['עומר', '2'], ['מאיה', '0']]),
+          ['סופרים עמודה מהטבלה השנייה, לא כוכבית.', 'צירוף ששומר את כל השורות של הטבלה הראשונה.', 'השאילתה מופיעה בשקף ״כל המלצרים, גם מי שלא לקח הזמנה״ של מפגש 4.'],
+          'חמישה מלצרים, ולמאיה 0. **בדיקה:** `7 + 2 + 5 + 2 + 0 = 16`, כמו מספר ההזמנות.',
+          blank='SELECT waiters.name, COUNT(___) FROM waiters\n___ orders ON orders.waiter_id = waiters.waiter_id\nGROUP BY waiters.waiter_id;', chips=['LEFT JOIN', 'orders.order_id', 'JOIN', '*'],
+          solve=[('LEFT JOIN', 'כל המלצרים נשארים.'), ('COUNT(orders.order_id)', 'מאיה מקבלת 0, לא 1.')]),
+        M('F11', 'הכנסה לכל משמרת',
+          'שאלה 9 בלוח. הכסף בשורות ההזמנה, המשמרת בהזמנה, והתאריך בטבלת המשמרות. שלוש טבלאות.',
+          'השלימו את הצירוף השני ואת הקיבוץ, והריצו.',
+          ['מתחילים מהשורות, כי שם הכסף.', 'כל `JOIN` מוסיף טבלה אחת, לפי מפתח זר: שורה להזמנה, הזמנה למשמרת.', '**בדיקה:** סכום שלוש המשמרות חייב להיות 2,722.'],
+          'SELECT shifts.shift_date, shifts.part, SUM(quantity * price_paid)\nFROM order_items\nJOIN orders ON order_items.order_id = orders.order_id\nJOIN shifts ON orders.shift_id = shifts.shift_id\nGROUP BY shifts.shift_id;',
+          dict(type='select', any=True, rows=[['2026-11-26', 'ערב', '960'], ['2026-11-27', 'צהריים', '614'], ['2026-11-27', 'ערב', '1148']]),
+          ['איזו טבלה מחזיקה את התאריך?', 'מקבצים לפי המזהה של המשמרת.', 'השאילתה מופיעה בשקף ״שלוש טבלאות בשאילתה אחת״ של מפגש 4.'],
+          'שישי בערב הכניס הכי הרבה. **בדיקה:** `960 + 614 + 1,148 = 2,722`, בדיוק ההכנסה של השבוע.',
+          blank='SELECT shifts.shift_date, shifts.part, SUM(quantity * price_paid)\nFROM order_items\nJOIN orders ON order_items.order_id = orders.order_id\nJOIN ___ ON orders.shift_id = shifts.shift_id\nGROUP BY ___;',
+          chips=['shifts', 'shifts.shift_id', 'waiters', 'shifts.part'],
+          solve=[('JOIN shifts', 'לכל הזמנה, המשמרת שלה.'), ('GROUP BY shifts.shift_id', 'ערימה לכל משמרת.')]),
+        M('F12', 'הספירה הנכונה',
+          'אולאף רוצה דוח אחד: לכל מלצר, כמה הזמנות וכמה כסף. הכסף בשורות ההזמנה, ולכן מצרפים גם אותן. אבל אז כל הזמנה מופיעה פעם אחת לכל מנה שלה.',
+          'השלימו את הספירה כך שכל הזמנה תיספר פעם אחת, והריצו.',
+          ['עם `COUNT(*)` הדוח הראה 11, 4, 10, 4: סך הכול 29, ובמסד יש רק 16 הזמנות. שורות הוכפלו.', '`COUNT(DISTINCT orders.order_id)` סופר מספרי הזמנה **שונים**.',
+           'הכסף נסכם בשורות עצמן, ולכן ה-SUM נכון בלי תיקון.'],
+          'SELECT waiters.name, COUNT(DISTINCT orders.order_id), SUM(quantity * price_paid)\nFROM orders\nJOIN waiters ON orders.waiter_id = waiters.waiter_id\nJOIN order_items ON order_items.order_id = orders.order_id\nGROUP BY waiters.waiter_id;',
+          dict(type='select', any=True, rows=[['יוסי', '7', '948'], ['יוסי', '2', '384'], ['דנה', '5', '1090'], ['עומר', '2', '300']]),
+          ['רוצים לספור כל ערך פעם אחת.', 'סופרים את מספר ההזמנה.', 'השאילתה מופיעה בשקף ״הדוח המשולב, עם הספירה הנכונה״ של מפגש 4.'],
+          '**סכום בקרה:** `7 + 2 + 5 + 2 = 16` הזמנות, ו-`948 + 384 + 1,090 + 300 = 2,722` ש״ח. שני המספרים מתאימים.',
+          blank='SELECT waiters.name, COUNT(___ ___), SUM(quantity * price_paid)\nFROM orders\nJOIN waiters ON orders.waiter_id = waiters.waiter_id\nJOIN order_items ON order_items.order_id = orders.order_id\nGROUP BY waiters.waiter_id;',
+          chips=['DISTINCT', 'orders.order_id', '*', 'order_items.item_id'],
+          solve=[('COUNT(DISTINCT orders.order_id)', 'כל הזמנה פעם אחת.'), ('SUM(quantity * price_paid)', 'הכסף, מהשורות.')]),
+    ]),
 ]
 
 
@@ -287,7 +406,8 @@ def norm(v):
 def verify():
     for t in TRACKS:
         con = sqlite3.connect(':memory:'); con.execute('PRAGMA foreign_keys = ON')
-        if t['start'] == 'bistro': con.executescript(BISTRO)
+        if t['start'] in ('bistro', 'week'): con.executescript(BISTRO)
+        if t['start'] == 'week': con.executescript(SQL_WEEK)
         for m in t['missions']:
             c = m['check']
             if m['pre']: con.executescript(m['pre'])
@@ -419,7 +539,7 @@ code{font-family:Menlo,Consolas,monospace;font-size:.9em;background:#eef1f7;bord
 '''
 
 JS = r'''
-const T=window.__TRACKS,BISTRO=window.__BISTRO,AMUTA=window.__AMUTA,LOAD='LOAD:bistro';
+const T=window.__TRACKS,BISTRO=window.__BISTRO,WEEK=window.__WEEK||'',AMUTA=window.__AMUTA,LOAD='LOAD:bistro';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const KEY='technion-sql-lab-v1';let ST={done:{},cur:'A1'};try{ST=Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
@@ -511,7 +631,7 @@ $('#bExport').addEventListener('click',()=>{const t=dump();if(!t){toast('המס�
 $('#bSave').addEventListener('click',()=>{if(!ta.value.trim()){toast('העורך ריק');return;}download('my_query.sql',ta.value);toast('העורך נשמר כקובץ my_query.sql');});
 /* ---------- missions ---------- */
 const cur=()=>byId(ST.cur);
-function rebuild(m){newDb();const t=m.track;if(t.start==='bistro')exec(BISTRO);
+function rebuild(m){newDb();const t=m.track;if(t.start==='bistro'||t.start==='week')exec(BISTRO);if(t.start==='week')exec(WEEK);
  for(const p of t.missions){if(p===m)break;if(p.pre)exec(p.pre);if(p.nobuild)continue;if(p.solution===LOAD){newDb();exec(BISTRO);continue;}if(p.check.type!=='error')exec(p.solution);}
  if(m.pre)exec(m.pre);tree();}
 function same(a,b,any){if(!a||a.length!==b.length)return false;const A=a.map(r=>JSON.stringify(r)),B=b.map(r=>JSON.stringify(r));if(any){A.sort();B.sort();}return A.every((x,i)=>x===B[i]);}
@@ -588,7 +708,7 @@ page = f'''<!doctype html>
 <section class="out"><div class="outbar">תוצאה <span id="gcount"></span></div><div class="log" id="log"></div><div class="grid" id="grid"></div></section>
 <aside class="tree"><h3>עץ הטבלאות</h3><div id="tlist"></div><div class="tip">🔑 מזהה ראשי · 🔗 מפתח זר · 👁 הצגת הנתונים. לחיצה על שם טבלה פותחת את העמודות שלה.</div></aside>
 </main></div><div class="toast" id="toast"></div>
-<script>window.__TRACKS={json.dumps(TRACKS, ensure_ascii=False)};window.__BISTRO={json.dumps(BISTRO, ensure_ascii=False)};window.__AMUTA={json.dumps(AMUTA_STARTER, ensure_ascii=False)};</script>
+<script>window.__TRACKS={json.dumps(TRACKS, ensure_ascii=False)};window.__BISTRO={json.dumps(BISTRO, ensure_ascii=False)};window.__WEEK={json.dumps(SQL_WEEK, ensure_ascii=False)};window.__AMUTA={json.dumps(AMUTA_STARTER, ensure_ascii=False)};</script>
 <script src="sql-wasm.js"></script>
 <script>{JS}</script>
 </body></html>

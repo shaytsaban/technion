@@ -83,3 +83,28 @@ def L(step, sql):
     return [(step, x) for x in sql.split('\n')]
 
 
+
+
+# ------------------------------------------------------------------ meeting 4: a week of the bistro (fictional data), on top of the base data
+SQL_WEEK = """INSERT INTO shifts VALUES (2, '2026-11-27', 'צהריים'), (3, '2026-11-27', 'ערב');
+INSERT INTO waiters (waiter_id, name, phone) VALUES (35, 'מאיה', '058-0000035');
+INSERT INTO dishes (dish_id, name, price) VALUES (7, 'כרובית', 48);
+INSERT INTO orders (order_id, table_no, waiter_id, shift_id, opened_at) VALUES
+  (1205, 9, 26, 1, '2026-11-26 20:05'), (1206, 4, 31, 1, '2026-11-26 20:40'),
+  (1207, 2, 17, 2, '2026-11-27 12:10'), (1208, 6, 26, 2, '2026-11-27 12:25'), (1209, 9, 23, 2, '2026-11-27 13:00'), (1210, 4, 17, 2, '2026-11-27 13:20'),
+  (1211, 6, 26, 3, '2026-11-27 19:05'), (1212, 2, 17, 3, '2026-11-27 19:15'), (1213, 9, 23, 3, '2026-11-27 19:40'), (1214, 4, 26, 3, '2026-11-27 20:10'),
+  (1215, 6, 17, 3, '2026-11-27 20:30'), (1216, 9, 17, 3, '2026-11-27 21:00');
+UPDATE orders SET status = 'שולמה' WHERE order_id <> 1216;
+INSERT INTO order_items (item_id, order_id, dish_id, quantity, note, price_paid) VALUES
+  (7, 1205, 5, 2, NULL, 128), (8, 1205, 6, 1, 'בלי סוכר', 34), (9, 1206, 1, 2, NULL, 62), (10, 1206, 4, 2, NULL, 38),
+  (11, 1207, 2, 1, NULL, 44), (12, 1207, 3, 1, 'בלי שום', 96), (13, 1208, 1, 3, NULL, 62), (14, 1208, 6, 1, NULL, 34),
+  (15, 1209, 5, 1, NULL, 128), (16, 1209, 2, 2, NULL, 44), (17, 1210, 4, 1, NULL, 38),
+  (18, 1211, 3, 2, NULL, 96), (19, 1211, 1, 1, 'בלי בצל', 62), (20, 1211, 6, 2, NULL, 34), (21, 1212, 5, 2, NULL, 128),
+  (22, 1213, 1, 2, NULL, 62), (23, 1213, 2, 1, NULL, 44), (24, 1214, 3, 1, NULL, 96), (25, 1214, 4, 1, NULL, 38),
+  (26, 1215, 1, 1, NULL, 62), (27, 1215, 6, 1, NULL, 34), (28, 1216, 5, 1, NULL, 128), (29, 1216, 2, 1, NULL, 44);
+UPDATE order_items SET returned = TRUE WHERE item_id IN (4, 9, 21);"""
+
+
+def WEEK():
+    """The whole bistro, with the fictional week of meeting 4 on top."""
+    return SETUP(*SQL_ORDER) + '\n' + SQL_WEEK

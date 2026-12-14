@@ -672,7 +672,7 @@ def DBTOOL(sid, title, h, question, steps, blocks, result, setup='', side=(), ta
 _CHEER = ['יפה מאוד.', 'בדיוק.', 'נכון, ממשיכים.', 'מצוין.', 'כל הכבוד.', 'נכון. אתם בכיוון.']
 
 
-def DRAG(aid, title, h, task, code, slots, extra=(), story=None, result=None, setup=None, expect='ok', rows=None, kind='sql', kick='גוררים ומשלימים', side=None, lab=None, grid='minmax(0,1.6fr) minmax(0,1fr)'):
+def DRAG(aid, title, h, task, code, slots, extra=(), story=None, result=None, setup=None, expect='ok', rows=None, kind='sql', kick='גוררים ומשלימים', side=None, lab=None, grid='minmax(0,1.6fr) minmax(0,1fr)', res_left=None):
     """Complete a statement (or a table) by dragging chips into the blanks, with hints that grow and encouragement.
     code: lines (kind 'sql') or one html string (kind 'html'), with blanks written ⟦a⟧, ⟦b⟧ ... in the order of slots.
     slots: (answer, hint 1, hint 2, why). extra: chips that do not belong. result: html shown when the statement is complete.
@@ -725,8 +725,9 @@ def DRAG(aid, title, h, task, code, slots, extra=(), story=None, result=None, se
     res = f'<div class="dres"><div class="drun">▶ המסד מריץ את הפקודה</div>{result}</div>' if result else '<div class="dres"></div>'
     sidehtml = f'<div class="dside">{side}</div>' if side else ''
     labb = f'<a class="abtn ghost dlab" href="{lab}" target="_blank" rel="noopener">🧪 במעבדה</a>' if lab else ''
-    body = (f'{st}<div class="act drag" id="{aid}-w" data-cheer="{esc("|".join(_CHEER))}"><div class="dgrid" style="grid-template-columns:{grid}"><div class="dleft">{sidehtml}{pane}</div>'
-            f'<div class="dright"><div class="tasktxt"><b>המשימה:</b> {TX(task)}</div><div class="dbank">{chips}</div>{res}'
+    resl = (not side) if res_left is None else res_left   # the result opens under the code, in the wide column, unless a side table sits there
+    body = (f'{st}<div class="act drag" id="{aid}-w" data-cheer="{esc("|".join(_CHEER))}"><div class="dgrid" style="grid-template-columns:{grid}"><div class="dleft">{sidehtml}{pane}{res if resl else ""}</div>'
+            f'<div class="dright"><div class="tasktxt"><b>המשימה:</b> {TX(task)}</div><div class="dbank">{chips}</div>{"" if resl else res}'
             f'<div class="fbbar">גררו קובייה אל משבצת 1, או לחצו על קובייה.</div>'
             f'<div class="actbar">{RST}<button class="abtn ghost dhint">💡 רמז</button><button class="abtn ghost dgive">✋ השלימו לי</button>{labb}<span class="score">0 / {len(slots)}</span></div></div></div></div>')
     S(aid, title, h, body, kick=KICK(kick))

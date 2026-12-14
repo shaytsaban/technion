@@ -41,7 +41,7 @@ tp = os.path.join(os.path.dirname(src), '__test.html')
 open(tp, 'w', encoding='utf8').write(page.replace('</body>', TEST + '</body>'))
 try:
     out = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', f'--user-data-dir={d}/p', '--window-size=1400,900', '--virtual-time-budget=20000', '--dump-dom',
-                          'http://127.0.0.1:8765/lab/__test.html?m=A1'], capture_output=True, timeout=180).stdout.decode('utf8', 'replace')
+                          'http://127.0.0.1:' + os.environ.get('PORT', '8765') + '/lab/__test.html?m=A1'], capture_output=True, timeout=180).stdout.decode('utf8', 'replace')
 finally:
     os.remove(tp)
 e = re.search(r'data-err="([^"]*)"', out)
