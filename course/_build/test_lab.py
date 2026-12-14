@@ -8,9 +8,12 @@ TEST = r'''
 addEventListener('load',()=>{const iv=setInterval(()=>{if(!window.__lab)return;clearInterval(iv);try{
  const L=window.__lab,R=[];const $=s=>document.querySelector(s);
  const fb=()=>$('#fb').className;
- for(const t of window.__TRACKS){for(const m of t.missions){L.go(m.id,true);let wrong='';
+ for(const t of window.__TRACKS){for(const m of t.missions){L.go(m.id,true);let wrong='';const opened=document.getElementById('sql').value;
   // a wrong attempt first
   L.setEd(m.check.type==='error'?'SELECT 1;':'SELECT 42;');L.run();wrong=fb();
+  if(m.steps){const ed=opened===m.open;let st=[];
+    for(const x of m.steps){const k=m.open.indexOf(x.sql);if(k>0){L.setEd(m.open);const ta=document.getElementById('sql');ta.focus();ta.setSelectionRange(k,k+x.sql.length);}else L.setEd(x.sql);L.run();st.push(document.querySelectorAll('#asteps li.ok').length);}
+    R.push({id:m.id,ok:ed&&fb().includes('good')&&L.ST.done[m.id]==='ok'&&st.join()===m.steps.map((_,i)=>i+1).join(),wrong,fb:$('#fb').textContent.slice(0,90)});continue;}
   if(m.nobuild){R.push({id:m.id,skip:true,wrong});continue;}
   if(m.solution==='LOAD:bistro'){ if(m.check.file){document.getElementById('bExport');document.getElementById('bNew').click();L.setEd(window.__BISTRO);}
     else document.getElementById('bLoad').click();
@@ -28,6 +31,9 @@ addEventListener('load',()=>{const iv=setInterval(()=>{if(!window.__lab)return;c
  L.go('C3',true);document.getElementById('aHint').click();document.getElementById('aHint').click();const nh=document.querySelectorAll('.hint').length;document.getElementById('aBuild').click();L.run();R.push({id:'C3-build',ok:fb().includes('good')&&nh===2});
  // skip moves on and keeps the state right
  L.go('D1',true);document.getElementById('aSkip').click();const after=L.ST.cur;L.setEd("UPDATE dishes SET available = FALSE WHERE name = 'דג';");L.run();R.push({id:'D-skip',ok:after==='D2'&&fb().includes('good')});
+ // an activation: re-running an earlier step is noticed, and ״show me״ puts the step in the editor
+ L.go('G3',true);L.run();L.run();const half=fb().includes('half');document.getElementById('aShow').click();L.run();R.push({id:'G3-again-show',ok:half&&document.querySelectorAll('#asteps li.ok').length===2});
+ L.go('G13',true);document.getElementById('aShow').click();L.run();R.push({id:'G13-selection',ok:document.querySelectorAll('#asteps li.ok').length===1});
  // export dump rebuilds the same database
  L.go('C2',true);const n1=L.db().exec('SELECT COUNT(*) FROM order_items')[0].values[0][0];
  const pre=document.createElement('pre');pre.id='__res';pre.textContent=JSON.stringify(R);document.body.appendChild(pre);

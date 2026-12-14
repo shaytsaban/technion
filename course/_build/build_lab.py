@@ -397,6 +397,19 @@ TRACKS = [
 
 
 # ------------------------------------------------------------------ check every mission in SQLite
+exec(R('acts_l4.py'))
+
+
+def ACTM(a):
+    """A short activation: the query opens in the editor, and each step is one specific action, checked on its result."""
+    return dict(id=a['id'], title=a['title'], story=TX(a['why']), task='', explain=[], solution=a['steps'][-1]['sql'], check=dict(type='act'), hints=[], success=TX(a['done']),
+                blank=None, chips=[], pre='', copy=None, miss='', solve=[], nobuild=True, open=a['open'], predict=TX(a['predict']),
+                steps=[dict(do=TX(x['do']), sql=x['sql'], seen=TX(x['seen']), err=x.get('err'), must=x.get('must'), any='ORDER BY' not in x['sql']) for x in a['steps']])
+
+
+TRACKS.append(dict(id='G', name='הפעלות מפגש 4', start='week', act=True, note='הפעלות קצרות על השבוע של הביסטרו: מריצים, משנים דבר אחד, ומריצים שוב.', missions=[ACTM(a) for a in ACTS4]))
+
+
 def norm(v):
     if v is None: return 'NULL'
     if isinstance(v, float) and v.is_integer(): return str(int(v))
@@ -410,6 +423,20 @@ def verify():
         if t['start'] == 'week': con.executescript(SQL_WEEK)
         for m in t['missions']:
             c = m['check']
+            if m.get('steps'):
+                ac = sqlite3.connect(':memory:'); ac.executescript(BISTRO); ac.executescript(SQL_WEEK); prev = '-'
+                assert m['open'].replace('\n', ' ').find(m['steps'][0]['sql'].replace('\n', ' ')) >= 0, m['id']
+                for k, st in enumerate(m['steps']):
+                    try:
+                        got = [[norm(v) for v in r] for r in ac.execute(st['sql']).fetchall()]; err = None
+                    except sqlite3.Error as e:
+                        got, err = None, str(e)
+                    if st['err']: assert err and st['err'] in err, (m['id'], k, err)
+                    else: assert err is None, (m['id'], k, err)
+                    assert st['must'] or got != prev, (m['id'], k, 'same result as the step before')
+                    if st['must']: assert st['must'] in st['sql'], (m['id'], k)
+                    st['rows'] = got; prev = got
+                continue
             if m['pre']: con.executescript(m['pre'])
             if m['nobuild']: continue
             if m['blank']:
@@ -535,6 +562,15 @@ code{font-family:Menlo,Consolas,monospace;font-size:.9em;background:#eef1f7;bord
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f1b33;color:#fff;padding:9px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 .loading{position:fixed;inset:0;background:rgba(246,242,234,.92);display:flex;align-items:center;justify-content:center;font-size:20px;z-index:10}
+.pred{background:#f4efff;border-right:5px solid #7b6cd9}
+.asteps{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.asteps li{display:flex;gap:9px;align-items:flex-start;border:2px solid #e4dccd;border-radius:12px;padding:7px 10px;background:#fff;font-size:15.5px;line-height:1.45}
+.asteps li .ano{flex:none;width:26px;height:26px;border-radius:50%;background:#c9cfdd;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.asteps li.on{border-color:#e8960c;background:#fff7ea}.asteps li.on .ano{background:#e8960c}
+.asteps li.ok{border-color:#1f9d6b;background:#f3fbf7}.asteps li.ok .ano{background:#1f9d6b}
+.asteps .seen{margin:4px 0 0;color:#0f5c3f;font-size:14.5px}
+.fb .nx.bk{background:#1b2d55;margin-right:6px}
+body.embed .top .tb,body.embed .tracks{display:none}
 @media (max-width:1050px){.wrap{grid-template-columns:1fr;height:auto}.guide{max-height:none}.tool{grid-template-columns:1fr;grid-template-rows:auto auto auto}.tree{grid-column:1;grid-row:3}.out{min-height:260px}}
 '''
 
@@ -543,7 +579,8 @@ const T=window.__TRACKS,BISTRO=window.__BISTRO,WEEK=window.__WEEK||'',AMUTA=wind
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const KEY='technion-sql-lab-v1';let ST={done:{},cur:'A1'};try{ST=Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
-let SQL=null,db=null,fromFile=false,fails=0,hintN=0,explN=1;
+let SQL=null,db=null,fromFile=false,fails=0,hintN=0,explN=1,AK=0;
+const EMBED=new URLSearchParams(location.search).has('embed');if(EMBED)document.body.classList.add('embed');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);};
 const ALL=[];T.forEach(t=>t.missions.forEach((m,i)=>ALL.push(Object.assign(m,{track:t,idx:i}))));
@@ -560,7 +597,7 @@ function upd(){pre.innerHTML=hl(ta.value);const n=ta.value.split('\n').length;gu
 ta.addEventListener('input',upd);ta.addEventListener('scroll',()=>{pre.scrollTop=ta.scrollTop;gut.scrollTop=ta.scrollTop;});
 ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();}
  else if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('  ',s,ta.selectionEnd,'end');upd();}});
-const setEd=(t)=>{ta.value=t;upd();};
+const setEd=(t)=>{ta.value=t;ta.setSelectionRange(t.length,t.length);upd();};
 /* ---------- database ---------- */
 function newDb(){if(db)db.close();db=new SQL.Database();db.run('PRAGMA foreign_keys = ON;');fromFile=false;tree();}
 const fmt=v=>v===null?'NULL':(v instanceof Uint8Array?'(blob)':String(v));
@@ -637,7 +674,7 @@ function rebuild(m){newDb();const t=m.track;if(t.start==='bistro'||t.start==='we
 function same(a,b,any){if(!a||a.length!==b.length)return false;const A=a.map(r=>JSON.stringify(r)),B=b.map(r=>JSON.stringify(r));if(any){A.sort();B.sort();}return A.every((x,i)=>x===B[i]);}
 function say(cls,html){const f=$('#fb');f.className='fb '+(cls||'');f.innerHTML=html;}
 const CHEER=['יפה מאוד!','מצוין!','בדיוק כך!','כל הכבוד!','עבודה טובה!'];
-function check(out){const m=cur();if(!m)return;const c=m.check;let ok=false,why='';
+function check(out){const m=cur();if(!m)return;if(m.steps){checkAct(m,out);return;}const c=m.check;let ok=false,why='';
  if(c.type==='error'){ok=!!(out.err&&out.err.includes(c.has));if(!ok)why=out.err?'המסד סירב, אבל מסיבה אחרת: '+heErr(out.err):(out.action?'':'הפקודה עברה בלי שגיאה. במשימה הזאת מצפים שהמסד יסרב. ודאו שהרצתם את הפקודה של המשימה כמו שהיא.');}
  else if(c.type==='tables'){ok=!out.err&&ntab()===c.n&&(!c.file||fromFile)&&(!c.noblank||!/___/.test(ta.value));
   if(!ok&&c.file&&ntab()===c.n&&!fromFile)why='המסד טעון, אבל במשימה הזאת בונים אותו מתוך קובץ: ייצוא, מסד ריק, פתיחת קובץ, ואז הרצה.';
@@ -650,11 +687,37 @@ function check(out){const m=cur();if(!m)return;const c=m.check;let ok=false,why=
   const nx=$('#nx');if(nx)nx.addEventListener('click',()=>go(nextOf(m).id,false));}
  else if(why&&!(out.action&&c.type!=='tables')){fails++;say('wrong','<b>'+(fails===1?'עוד לא, וזה בסדר גמור.':'ממשיכים לנסות.')+'</b> '+why+(fails===2?' <br>אפשר ללחוץ ״💡 רמז״.':fails>=3&&!m.nobuild?' <br>אפשר גם ״🛠️ בנו לי״, ולקרוא את ההסבר.':''));}}
 const nextOf=m=>m.track.missions[m.idx+1]||null;
+/* ---------- short activations (track G) ---------- */
+const BACK=()=>EMBED?'<button class="nx bk" id="bk">⟵ חזרה למצגת</button>':'';
+function renderAct(m){AK=0;fails=0;marks();
+ $('#card').innerHTML='<h2><small>הפעלה '+m.id+' · '+(m.idx+1)+' מתוך '+m.track.missions.length+'</small>'+esc(m.title)+'</h2>'
+ +'<div class="sec story"><b>🏪 למה</b>'+m.story+'</div><div class="sec pred"><b>🤔 לפני שמריצים</b>'+m.predict+'</div>'
+ +'<ol class="asteps" id="asteps">'+m.steps.map((s,i)=>'<li><span class="ano">'+(i+1)+'</span><div><b>'+s.do+'</b><p class="seen" hidden>👁 '+s.seen+'</p></div></li>').join('')+'</ol>'
+ +'<div class="acts"><button class="g" id="aShow">👀 הראו לי את הצעד</button><button class="g" id="aReset">↺ מההתחלה</button></div>'
+ +'<div class="fb" id="fb">'+(ST.done[m.id]==='ok'?'✔ כבר עשיתם את ההפעלה הזאת. אפשר שוב: ':'')+'השאילתה כבר בעורך. התחילו בצעד 1: <b>▶ הרצה</b>, מעל העורך.</div>';
+ actMark(m);
+ $('#aShow').addEventListener('click',()=>{const s=m.steps[Math.min(AK,m.steps.length-1)];const k=m.open.indexOf(s.sql);
+  if(k>0){setEd(m.open);ta.focus();ta.setSelectionRange(k,k+s.sql.length);say('half','<b>סימנתי את החלק בעורך.</b> עכשיו ״▶ הרצה״: רק החלק המסומן ירוץ.');}
+  else{setEd(s.sql);say('half','<b>הצעד בעורך.</b> השוו למה שכתבתם, ולחצו ״▶ הרצה״.');}});
+ $('#aReset').addEventListener('click',()=>go(m.id,true));}
+function actMark(m){$$('#asteps li').forEach((li,i)=>{li.className=i<AK?'ok':i===AK?'on':'';li.querySelector('.seen').hidden=i>=AK;});}
+function checkAct(m,out){if(AK>=m.steps.length){say('good','<b>✔ ההפעלה הושלמה.</b> '+m.success+(nextOf(m)?'<br><button class="nx" id="nx">להפעלה הבאה: '+esc(nextOf(m).title)+' ←</button>':'')+BACK());wire(m);return;}
+ const s=m.steps[AK],L=out.last;
+ const ok=s.err?!!(out.err&&out.err.includes(s.err)):(!out.err&&!!L&&same(L.rows,s.rows,s.any)&&(!s.must||ta.value.toUpperCase().includes(s.must.toUpperCase())));
+ if(ok){fails=0;AK++;actMark(m);
+  if(AK>=m.steps.length){ST.done[m.id]='ok';save();marks();
+   say('good','<b>🎉 '+CHEER[Object.keys(ST.done).length%CHEER.length]+'</b> '+s.seen+'<br><b>השורה התחתונה:</b> '+m.success+(nextOf(m)?'<br><button class="nx" id="nx">להפעלה הבאה: '+esc(nextOf(m).title)+' ←</button>':'')+BACK());wire(m);}
+  else say('good','<b>✔ '+(s.err?'בדיוק את זה רצינו לראות.':'נכון.')+'</b> '+s.seen+'<br><b>צעד '+(AK+1)+':</b> '+m.steps[AK].do);return;}
+ fails++;const j=m.steps.findIndex((p,i)=>i<AK&&!p.err&&!out.err&&L&&same(L.rows,p.rows,p.any));
+ if(j>=0)say('half','זו התוצאה של צעד '+(j+1)+'. <b>עכשיו צעד '+(AK+1)+':</b> '+s.do);
+ else if(out.err&&!s.err)say('wrong','<b>המסד החזיר שגיאה.</b> '+heErr(out.err)+'<br>בדקו את השינוי'+(fails>=2?', או ״👀 הראו לי את הצעד״.':'.'));
+ else say('wrong','<b>עוד לא.</b> בצעד '+(AK+1)+': '+s.do+(fails>=2?'<br>אפשר ״👀 הראו לי את הצעד״.':''));}
+function wire(m){const nx=$('#nx');if(nx)nx.addEventListener('click',()=>go(nextOf(m).id,true));const bk=$('#bk');if(bk)bk.addEventListener('click',()=>parent.postMessage({envClose:true},'*'));}
 function marks(){const m=cur();$('#mlist').innerHTML='<div class="tn">'+esc(m.track.note)+'</div>'+m.track.missions.map(x=>'<button data-m="'+x.id+'" class="'+(x.id===m.id?'on ':'')+(ST.done[x.id]||'')+'">'+x.id+'</button>').join('');
  $$('#tracks button').forEach(b=>b.classList.toggle('on',b.dataset.t===m.track.id));
  const n=ALL.filter(x=>ST.done[x.id]).length;$('#prog i').style.width=(100*n/ALL.length)+'%';$('#prog').title=n+' מתוך '+ALL.length+' משימות';
  $$('#tracks button').forEach(b=>{const t=T.find(t=>t.id===b.dataset.t);const d=t.missions.filter(x=>ST.done[x.id]).length;b.querySelector('.tp').textContent=d+'/'+t.missions.length;});}
-function render(){const m=cur();explN=1;hintN=0;fails=0;
+function render(){const m=cur();explN=1;hintN=0;fails=0;if(m.steps){renderAct(m);return;}
  const ex=m.explain.map((x,i)=>'<li'+(i?' hidden':'')+'>'+x+'</li>').join('');
  $('#card').innerHTML='<h2><small>משימה '+m.id+' · '+(m.idx+1)+' מתוך '+m.track.missions.length+' · '+esc(m.track.name)+'</small>'+esc(m.title)+'</h2>'
  +'<div class="sec story"><b>🏪 למה זה חשוב לביסטרו</b>'+m.story+'</div>'
@@ -674,7 +737,7 @@ function render(){const m=cur();explN=1;hintN=0;fails=0;
  marks();}
 const solveT=m=>'<div class="solve"><b>🛠️ כך זה נבנה:</b><table>'+m.solve.map(([a,b])=>'<tr><td>'+esc(a)+'</td><td>'+b+'</td></tr>').join('')+'</table></div>';
 function flash(m){const ids=m.id==='A4'?['bExport','bNew','bOpen']:['bLoad'];ids.forEach(i=>{$('#'+i).classList.add('hl');setTimeout(()=>$('#'+i).classList.remove('hl'),6000);});}
-function go(id,rb){ST.cur=id;save();const m=cur();if(rb)rebuild(m);setEd(m.id==='E1'?'':'-- '+m.id+'. '+m.title+'\n');grid(null);$('#log').innerHTML='<div class="msg inf">משימה '+m.id+': '+esc(m.title)+'.'+(rb?' המסד הוכן לתחילת המשימה.':'')+'</div>';render();history.replaceState(null,'','?m='+id);}
+function go(id,rb){ST.cur=id;save();const m=cur();if(rb)rebuild(m);setEd(m.open!=null?m.open:(m.id==='E1'?'':'-- '+m.id+'. '+m.title+'\n'));grid(null);$('#log').innerHTML='<div class="msg inf">משימה '+m.id+': '+esc(m.title)+'.'+(rb?' המסד הוכן לתחילת המשימה.':'')+'</div>';render();history.replaceState(null,'','?m='+id+(EMBED?'&embed=1':''));}
 $('#tracks').innerHTML=T.map(t=>'<button data-t="'+t.id+'">'+t.id+'. '+esc(t.name)+'<span class="tp"></span></button>').join('');
 $('#tracks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=T.find(t=>t.id===b.dataset.t);const m=t.missions.find(x=>!ST.done[x.id])||t.missions[0];go(m.id,true);});
 $('#mlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.m,true);});

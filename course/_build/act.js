@@ -119,3 +119,16 @@ $$('.drag').forEach(b=>{const slots=$$('.dslot',b),chips=$$('.dchip',b),fb=$('.f
  $('.dhint',b).addEventListener('click',()=>{const s=act()||next();if(!s)return;const k=s.dataset.k;lvl[k]=(lvl[k]||0)+1;say(fb,'half',lvl[k]===1?'<b>💡 רמז:</b> '+s.dataset.h1:'<b>💡 רמז נוסף:</b> '+s.dataset.h2);});
  $('.dgive',b).addEventListener('click',()=>{const s=act()||next();if(!s)return;const c=chips.find(c=>!c.classList.contains('used')&&c.dataset.v===s.dataset.a);if(c)place(s,c,true);});
  $('.rst',b).addEventListener('click',()=>{slots.forEach((s,i)=>{['ok','given','bad'].forEach(x=>s.classList.toggle(x,false));s.innerHTML='<i>'+(i+1)+'</i>';});chips.forEach(c=>{c.classList.toggle('used',false);});tries={};lvl={};nc=0;setAct(slots[0]);b.classList.toggle('solved',false);res.classList.toggle('on',false);sc.textContent='0 / '+slots.length;say(fb,null,'גררו קובייה אל משבצת 1, או לחצו על קובייה.');});});
+
+/* environment: the SQL lab opens over the slide, on one short activation (meeting 4 on) */
+(function(){const bs=$$('.envgo');if(!bs.length)return;let ov=null;
+ const close=()=>{if(!ov)return;ov.remove();ov=null;document.body.classList.remove('envon');};
+ const open=src=>{close();ov=document.createElement('div');ov.id='envov';
+  ov.innerHTML='<div class="envbar"><b>🧪 סביבת העבודה: מסד SQLite אמיתי, עם השבוע של הביסטרו</b><span>Esc סוגר</span><button class="abtn envx">✕ חזרה למצגת</button></div><iframe src="'+src+'" title="סביבת העבודה"></iframe>';
+  document.body.appendChild(ov);document.body.classList.add('envon');
+  ov.querySelector('.envx').addEventListener('click',close);ov.addEventListener('click',e=>e.stopPropagation());
+  setTimeout(()=>{const f=ov&&ov.querySelector('iframe');if(f)f.focus();},400);};
+ bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();open(b.dataset.src);}));
+ addEventListener('keydown',e=>{if(!ov)return;if(e.key==='Escape')close();e.stopImmediatePropagation();},true);
+ addEventListener('message',e=>{if(e.data&&e.data.envClose)close();});
+ window.__env={open,close,isOpen:()=>!!ov};})();

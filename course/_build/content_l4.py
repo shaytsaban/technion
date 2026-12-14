@@ -37,13 +37,19 @@ def AM(*ids):
 exec(R('content_bistro.py'))
 exec(R('content_g2.py'))
 exec(R('content_g4.py'))
-GL_LESSON = ['sql', 'dml', 'query', 'resultset', 'where', 'null', 'orderby', 'agg', 'alias', 'groupby', 'having', 'join', 'leftjoin', 'fanout', 'control', 'fk', 'pk']
+GL_LESSON = ['sql', 'dml', 'query', 'resultset', 'where', 'distinct', 'like', 'between', 'null', 'orderby', 'agg', 'alias', 'groupby', 'having', 'subquery', 'join', 'talias', 'leftjoin', 'fanout', 'control', 'fk', 'pk']
 W = WEEK()
 # the charity for the practice blocks: the full schema stays private (it answers the take-home of meeting 3); only query results are shown
 _AP = os.path.join(H, '..', '..', '..', 'private', 'amuta_solution.sql')
 AMUTA_DB = open(_AP, encoding='utf8').read() if os.path.exists(_AP) else None
-for _f in 'abcd':
+exec(R('acts_l4.py'))
+for _f in 'abcde':
     exec(R(f'content_l4{_f}.py'))
+# the new slides of the second round go into their parts (content_l4e.PLACE)
+for _sid, _after in PLACE:
+    _i = next(k for k, x in enumerate(SL) if x['id'] == _sid); _s = SL.pop(_i)
+    _j = next(k for k, x in enumerate(SL) if x['id'] == _after)
+    _s['part'] = SL[_j]['part']; SL.insert(_j + 1, _s)
 
 for _s in SL:
     if _s['id'] in AMUTA:
