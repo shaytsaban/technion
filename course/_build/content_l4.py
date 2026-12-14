@@ -1,14 +1,15 @@
-# Meeting 4. Asking the database: filter and sort, summarise and group, join without mistakes, and from the query to the decision.
+# Meeting 4. Asking the database: the week in the database, filter and sort, summarise.
+# Taught on 14.12.2026 to slide 55 (r-g11, AVG, MIN and MAX). Grouping, joins, the decision and the closing practice moved to meeting 5 (content_l5*.py).
 # Continues from the end of meeting 3 (z-next promised: how many pastas were sold, the error rate per shift, which waiter needs training).
-LMETA = dict(date='14.12.2026', draft=True, title='לשאול את הנתונים ולחבר טבלאות',
+LMETA = dict(date='14.12.2026', draft=False, title='לשאול את הנתונים ולחבר טבלאות',
              h1=('לשאול את הנתונים', 'ולחבר טבלאות'),
              sub='המסד של הביסטרו מלא בשבוע של הזמנות. היום שואלים אותו את השאלות של אולאף: מסננים, ממיינים, מסכמים, מקבצים ומחברים טבלאות, ובודקים שהמספר נכון לפני שמחליטים לפיו.',
-             cover='שאילתה ותוצאה; בחירת עמודות, סינון במילת WHERE, ערך חסר ומיון; פונקציות סיכום, קיבוץ וסינון קבוצות; צירוף טבלאות, צירוף שומר שורות ושורות שמוכפלות בשקט; סכום בקרה, רשימת בדיקה לשאילתה, והחלטה של אולאף.',
-             next_h='מדרישה למערכת',
-             next_t='במפגש 5 מחברים את כל מה שבנינו לשרשרת אחת: מסיפור משתמש, לטבלה, לשאילתה, למסך ולבדיקה. ורואים מה קורה כשחוליה אחת חסרה.')
+             cover='שאילתה ותוצאה; בחירת עמודות, DISTINCT, סינון במילת WHERE, LIKE ו-BETWEEN, ערך חסר, מיון והגבלה; פונקציות סיכום: COUNT, SUM, AVG, MIN ו-MAX.',
+             next_h='מהמודל המלא להחלטה',
+             next_t='במפגש 5 ממשיכים מאותה נקודה: מקבצים לערימות, מגדירים את טבלת הקישור ב-SQL, משרטטים את התרשים המלא, ומחברים טבלאות בלי לטעות. ובסוף: באיזו משמרת חוזרות יותר מנות.')
 HAVE_END = ''
-LMETA['cover_meta'] = 'כל ההגדרות והדוגמאות, כל שאילתה עם התוצאה שלה, לפי הסדר שבו המסד קורא אותה, הפעילויות עם התשובות, דף עזר לשאילתות, רשימת בדיקה, תרגילים מסכמים עם פתרונות בסוף, ומילון המושגים.'
-SUMMARY_FIGS = {'a-wow': 'המסע של היום: משאלה של מנהל, דרך שאילתה ובדיקה, אל החלטה.', 'c-group': 'קיבוץ: השורות מתחלקות לערימות, וכל ערימה הופכת לשורה אחת.', 'd-fan': 'שורות שמוכפלות בשקט: הספירה קופצת בלי שום הודעת שגיאה.'}
+LMETA['cover_meta'] = 'כל ההגדרות והדוגמאות, כל שאילתה עם התוצאה שלה, לפי הסדר שבו המסד קורא אותה, ההפעלות במסד, הפעילויות עם התשובות, ומילון המושגים.'
+SUMMARY_FIGS = {'a-wow': 'המסע של היום: משאלה של מנהל, דרך שאילתה ובדיקה, אל החלטה.'}
 LAB = '../../lab/'
 
 
@@ -24,7 +25,9 @@ def LABGO(missions, n=0, title='עכשיו במעבדה'):
     return ST(n, f'<div class="labs">{cards}</div>') if n else f'<div class="labs">{cards}</div>'
 
 
-THREAD_L = ['השבוע במסד', 'לסנן ולמיין', 'לסכם ולקבץ', 'לחבר טבלאות', 'מהשאילתה להחלטה']
+# the road map as shown in class (5 parts); class stopped in part 3, and the rest moved to meeting 5
+THREAD_FULL = ['השבוע במסד', 'לסנן ולמיין', 'לסכם ולקבץ', 'לחבר טבלאות', 'מהשאילתה להחלטה']
+THREAD_L = THREAD_FULL[:3]
 SART.update({'b-sort': '🔎', 'q-5': '🧭'})
 
 AMUTA = set()
@@ -37,13 +40,13 @@ def AM(*ids):
 exec(R('content_bistro.py'))
 exec(R('content_g2.py'))
 exec(R('content_g4.py'))
-GL_LESSON = ['sql', 'dml', 'query', 'resultset', 'where', 'distinct', 'like', 'between', 'null', 'orderby', 'agg', 'alias', 'groupby', 'having', 'subquery', 'join', 'talias', 'leftjoin', 'fanout', 'control', 'fk', 'pk']
+GL_LESSON = ['sql', 'dml', 'query', 'resultset', 'where', 'distinct', 'like', 'between', 'null', 'orderby', 'agg', 'alias', 'fk', 'pk']   # grouping and joins come in meeting 5
 W = WEEK()
 # the charity for the practice blocks: the full schema stays private (it answers the take-home of meeting 3); only query results are shown
 _AP = os.path.join(H, '..', '..', '..', 'private', 'amuta_solution.sql')
 AMUTA_DB = open(_AP, encoding='utf8').read() if os.path.exists(_AP) else None
 exec(R('acts_l4.py'))
-for _f in 'abcde':
+for _f in 'abce':
     exec(R(f'content_l4{_f}.py'))
 # the new slides of the second round go into their parts (content_l4e.PLACE)
 for _sid, _after in PLACE:

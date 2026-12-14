@@ -271,7 +271,7 @@ TRACKS = [
           ['הקובץ נטען אל העורך, ולא רץ. כך אפשר לקרוא אותו קודם.', 'כל מילה חסרה היא כלל או מפתח שלמדנו: חובה, ברירת מחדל, מפתח זר, הפניה, בדיקה, ייחודיות.',
            'כל עוד יש בקובץ ___, המסד יחזיר שגיאה. זה סימן שעוד לא סיימתם.'],
           '', dict(type='tables', n=8, noblank=True),
-          ['קראו כל שורה שיש בה ___, ושאלו: איזה כלל העמודה הזאת צריכה?', 'השוו לפקודות של הביסטרו, למשל בהגדרה של `orders` ושל `order_items`.', 'בעבודת הבית אין ״בנו לי״. אפשר לחזור לשקפים של מפגשים 2 ו-3.'],
+          ['קראו כל שורה שיש בה ___, ושאלו: איזה כלל העמודה הזאת צריכה?', 'השוו לפקודות של הביסטרו, למשל בהגדרה של `orders` ושל `order_items`.', 'בעבודת הבית אין ״בנו לי״. אפשר לחזור לשקפים של מפגשים 2, 3 ו-5.'],
           'הקובץ רץ, ושמונה הטבלאות של העמותה נבנו. **עכשיו הריצו את השאילתה של ו4, וצלמו את המסך לבונוס.**', nobuild=True),
     ]),
     dict(id='F', name='השאלות של אולאף', start='week', note='שבוע שלם של הזמנות (נתונים בדויים), ושתים עשרה שאלות של מנהל.', missions=[
@@ -354,7 +354,7 @@ TRACKS = [
            '**מקבצים לפי המזהה, ומציגים את השם.** אם נקבץ לפי השם, שני יוסי יתמזגו לערימה אחת של 9 הזמנות.'],
           'SELECT waiters.name, COUNT(*) FROM orders\nJOIN waiters ON orders.waiter_id = waiters.waiter_id\nGROUP BY waiters.waiter_id;',
           dict(type='select', any=True, rows=[['יוסי', '7'], ['יוסי', '2'], ['דנה', '5'], ['עומר', '2']]),
-          ['המילה שמצמידה טבלה שנייה, והמילה שאחרי שם הטבלה.', 'מקבצים לפי המזהה הראשי של המלצר.', 'השאילתה מופיעה בשקף ״שמות ליד המספרים״ של מפגש 4.'],
+          ['המילה שמצמידה טבלה שנייה, והמילה שאחרי שם הטבלה.', 'מקבצים לפי המזהה הראשי של המלצר.', 'השאילתה מופיעה בשקף ״שמות ליד המספרים״ של מפגש 5.'],
           'ארבעה מלצרים, עם שמות. **שני יוסי נשארו נפרדים, כי קיבצנו לפי המזהה.** ומאיה? היא לא בתוצאה. זו המשימה הבאה.',
           blank='SELECT waiters.name, COUNT(*) FROM orders\n___ waiters ___ orders.waiter_id = waiters.waiter_id\nGROUP BY ___;', chips=['JOIN', 'ON', 'waiters.waiter_id', 'waiters.name', 'WHERE'],
           solve=[('JOIN waiters ON ...', 'לכל הזמנה, המלצר שלה.'), ('GROUP BY waiters.waiter_id', 'ערימה לכל מלצר, לפי המזהה.')]),
@@ -365,7 +365,7 @@ TRACKS = [
            '`COUNT(*)` היה נותן למאיה 1, כי יש לה שורה. `COUNT(orders.order_id)` מדלג על NULL, ונותן 0.'],
           'SELECT waiters.name, COUNT(orders.order_id) FROM waiters\nLEFT JOIN orders ON orders.waiter_id = waiters.waiter_id\nGROUP BY waiters.waiter_id;',
           dict(type='select', any=True, rows=[['יוסי', '7'], ['יוסי', '2'], ['דנה', '5'], ['עומר', '2'], ['מאיה', '0']]),
-          ['סופרים עמודה מהטבלה השנייה, לא כוכבית.', 'צירוף ששומר את כל השורות של הטבלה הראשונה.', 'השאילתה מופיעה בשקף ״כל המלצרים, גם מי שלא לקח הזמנה״ של מפגש 4.'],
+          ['סופרים עמודה מהטבלה השנייה, לא כוכבית.', 'צירוף ששומר את כל השורות של הטבלה הראשונה.', 'השאילתה מופיעה בשקף ״כל המלצרים, גם מי שלא לקח הזמנה״ של מפגש 5.'],
           'חמישה מלצרים, ולמאיה 0. **בדיקה:** `7 + 2 + 5 + 2 + 0 = 16`, כמו מספר ההזמנות.',
           blank='SELECT waiters.name, COUNT(___) FROM waiters\n___ orders ON orders.waiter_id = waiters.waiter_id\nGROUP BY waiters.waiter_id;', chips=['LEFT JOIN', 'orders.order_id', 'JOIN', '*'],
           solve=[('LEFT JOIN', 'כל המלצרים נשארים.'), ('COUNT(orders.order_id)', 'מאיה מקבלת 0, לא 1.')]),
@@ -375,7 +375,7 @@ TRACKS = [
           ['מתחילים מהשורות, כי שם הכסף.', 'כל `JOIN` מוסיף טבלה אחת, לפי מפתח זר: שורה להזמנה, הזמנה למשמרת.', '**בדיקה:** סכום שלוש המשמרות חייב להיות 2,722.'],
           'SELECT shifts.shift_date, shifts.part, SUM(quantity * price_paid)\nFROM order_items\nJOIN orders ON order_items.order_id = orders.order_id\nJOIN shifts ON orders.shift_id = shifts.shift_id\nGROUP BY shifts.shift_id;',
           dict(type='select', any=True, rows=[['2026-11-26', 'ערב', '960'], ['2026-11-27', 'צהריים', '614'], ['2026-11-27', 'ערב', '1148']]),
-          ['איזו טבלה מחזיקה את התאריך?', 'מקבצים לפי המזהה של המשמרת.', 'השאילתה מופיעה בשקף ״שלוש טבלאות בשאילתה אחת״ של מפגש 4.'],
+          ['איזו טבלה מחזיקה את התאריך?', 'מקבצים לפי המזהה של המשמרת.', 'השאילתה מופיעה בשקף ״שלוש טבלאות בשאילתה אחת״ של מפגש 5.'],
           'שישי בערב הכניס הכי הרבה. **בדיקה:** `960 + 614 + 1,148 = 2,722`, בדיוק ההכנסה של השבוע.',
           blank='SELECT shifts.shift_date, shifts.part, SUM(quantity * price_paid)\nFROM order_items\nJOIN orders ON order_items.order_id = orders.order_id\nJOIN ___ ON orders.shift_id = shifts.shift_id\nGROUP BY ___;',
           chips=['shifts', 'shifts.shift_id', 'waiters', 'shifts.part'],
@@ -387,7 +387,7 @@ TRACKS = [
            'הכסף נסכם בשורות עצמן, ולכן ה-SUM נכון בלי תיקון.'],
           'SELECT waiters.name, COUNT(DISTINCT orders.order_id), SUM(quantity * price_paid)\nFROM orders\nJOIN waiters ON orders.waiter_id = waiters.waiter_id\nJOIN order_items ON order_items.order_id = orders.order_id\nGROUP BY waiters.waiter_id;',
           dict(type='select', any=True, rows=[['יוסי', '7', '948'], ['יוסי', '2', '384'], ['דנה', '5', '1090'], ['עומר', '2', '300']]),
-          ['רוצים לספור כל ערך פעם אחת.', 'סופרים את מספר ההזמנה.', 'השאילתה מופיעה בשקף ״הדוח המשולב, עם הספירה הנכונה״ של מפגש 4.'],
+          ['רוצים לספור כל ערך פעם אחת.', 'סופרים את מספר ההזמנה.', 'השאילתה מופיעה בשקף ״הדוח המשולב, עם הספירה הנכונה״ של מפגש 5.'],
           '**סכום בקרה:** `7 + 2 + 5 + 2 = 16` הזמנות, ו-`948 + 384 + 1,090 + 300 = 2,722` ש״ח. שני המספרים מתאימים.',
           blank='SELECT waiters.name, COUNT(___ ___), SUM(quantity * price_paid)\nFROM orders\nJOIN waiters ON orders.waiter_id = waiters.waiter_id\nJOIN order_items ON order_items.order_id = orders.order_id\nGROUP BY waiters.waiter_id;',
           chips=['DISTINCT', 'orders.order_id', '*', 'order_items.item_id'],
@@ -398,6 +398,7 @@ TRACKS = [
 
 # ------------------------------------------------------------------ check every mission in SQLite
 exec(R('acts_l4.py'))
+exec(R('acts_l5.py'))
 
 
 def ACTM(a):
@@ -408,6 +409,7 @@ def ACTM(a):
 
 
 TRACKS.append(dict(id='G', name='הפעלות מפגש 4', start='week', act=True, note='הפעלות קצרות על השבוע של הביסטרו: מריצים, משנים דבר אחד, ומריצים שוב.', missions=[ACTM(a) for a in ACTS4]))
+TRACKS.append(dict(id='H', name='הפעלות מפגש 5', start='week', act=True, note='הפעלות קצרות של מפגש 5: קיבוץ, החשבונית, צירופים והשאילתה של עוזר ה-AI. מריצים, משנים דבר אחד, ומריצים שוב.', missions=[ACTM(a) for a in ACTS5]))
 
 
 def norm(v):
@@ -687,7 +689,7 @@ function check(out){const m=cur();if(!m)return;if(m.steps){checkAct(m,out);retur
   const nx=$('#nx');if(nx)nx.addEventListener('click',()=>go(nextOf(m).id,false));}
  else if(why&&!(out.action&&c.type!=='tables')){fails++;say('wrong','<b>'+(fails===1?'עוד לא, וזה בסדר גמור.':'ממשיכים לנסות.')+'</b> '+why+(fails===2?' <br>אפשר ללחוץ ״💡 רמז״.':fails>=3&&!m.nobuild?' <br>אפשר גם ״🛠️ בנו לי״, ולקרוא את ההסבר.':''));}}
 const nextOf=m=>m.track.missions[m.idx+1]||null;
-/* ---------- short activations (track G) ---------- */
+/* ---------- short activations (tracks G and H) ---------- */
 const BACK=()=>EMBED?'<button class="nx bk" id="bk">⟵ חזרה למצגת</button>':'';
 function renderAct(m){AK=0;fails=0;marks();
  $('#card').innerHTML='<h2><small>הפעלה '+m.id+' · '+(m.idx+1)+' מתוך '+m.track.missions.length+'</small>'+esc(m.title)+'</h2>'

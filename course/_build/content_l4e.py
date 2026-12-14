@@ -1,15 +1,14 @@
 # Meeting 4, second round (14.12.2026): learning goals, the activation routine, more content
 # (DISTINCT, LIKE, BETWEEN, subquery, table alias, checking a query written by an AI assistant)
-# and eighteen short activations in the real database (lab track G, acts_l4.py). PLACE puts every slide in its part.
+# and short activations in the real database (lab track G, acts_l4.py). PLACE puts every slide in its part.
+# Taught on 14.12.2026 to slide 55 (r-g11). The subquery, the table alias, the AI query and activations 12 to 18 moved to meeting 5.
 import sqlite3 as _sq3
 
 # where every new slide goes: (slide, the slide it follows). Applied in order.
 PLACE = [('a-goals', 'a-wow'), ('a-how', 'a-first'), ('r-g1', 'a-how'),
          ('b-distinct', 'b-cols'), ('r-g2', 'b-distinct'), ('r-g3', 'b-where'), ('r-g4', 'b-quote'), ('b-like', 'r-g4'), ('r-g5', 'b-like'),
          ('r-g6', 'b-or'), ('b-between', 'b-d2'), ('r-g7', 'b-between'), ('r-g8', 'b-isnull'), ('r-g9', 'b-top'),
-         ('r-g10', 'c-trap1'), ('r-g11', 'c-d1'), ('r-g12', 'c-having'), ('c-sub', 'c-ord'), ('r-g13', 'c-sub'),
-         ('r-g14', 'd-yossi'), ('d-alias', 'd-3tab'), ('r-g15', 'd-lsql'), ('r-g16', 'd-fsql'),
-         ('r-g17', 'e-rate'), ('e-ai', 'e-small'), ('r-g18', 'e-ai')]
+         ('r-g10', 'c-trap1'), ('r-g11', 'c-d1')]
 _PL = dict(PLACE)
 
 
@@ -125,51 +124,6 @@ DBTOOL('b-between', 'טווח: BETWEEN', 'מנות במחיר בינוני, בי
        'שלוש מנות. **BETWEEN כולל את שני הקצוות,** ותמיד כותבים קודם את הקטן: `BETWEEN 70 AND 40` מחזיר אפס שורות, בלי שגיאה.',
        setup=W, tables=[('תוצאה', ['name', 'price'], QR('SELECT name, price FROM dishes WHERE price BETWEEN 40 AND 70'), {'hide': [0, 1, 2], 3: {'show': [0, 1, 2]}}, {'sub': 'מה שחזר'})],
        grid='minmax(0,1.1fr) minmax(0,1fr)')
-
-# ------------------------------------------------------------------ part 3: subquery
-AT('c-sub')
-DBTOOL('c-sub', 'שאילתה בתוך שאילתה', 'אילו מנות יקרות מהממוצע?',
-       'אולאף שואל אילו מנות יקרות מהמחיר הממוצע בתפריט. ואם מחיר ישתנה מחר, הוא לא רוצה לחשב שוב ביד.',
-       ['קודם שאלה קטנה: מה הממוצע? מריצים: 64.29.',
-        'אפשר להעתיק את 64.29 לתנאי. אבל מחר מחיר משתנה, והמספר כבר לא נכון.',
-        '[[subquery|שאילתה בתוך שאילתה]]: כותבים את השאלה הקטנה **בתוך סוגריים**, במקום המספר.',
-        'המסד מריץ קודם את מה שבסוגריים, ואז את השאילתה החיצונית. מריצים: דג וסטייק.'],
-       [dict(lines=[(1, 'SELECT ROUND(AVG(price), 2) FROM dishes;')], run=1, he='64.29.', rows=QR('SELECT ROUND(AVG(price), 2) FROM dishes')),
-        dict(lines=[(3, 'SELECT name, price'), (3, 'FROM dishes'), (3, 'WHERE price > (SELECT AVG(price) FROM dishes);')], run=4, he='שתי שורות.', rows=QR('SELECT name, price FROM dishes WHERE price > (SELECT AVG(price) FROM dishes)'))],
-       'שתי מנות: דג וסטייק. **התנאי מתעדכן לבד** כשמחיר משתנה.',
-       setup=W, tables=[('תוצאה', ['name', 'price'], QR('SELECT name, price FROM dishes WHERE price > (SELECT AVG(price) FROM dishes)'), {'hide': [0, 1], 4: {'show': [0, 1]}}, {'sub': 'מה שחזר'})],
-       grid='minmax(0,0.9fr) minmax(0,1.3fr)')
-
-# ------------------------------------------------------------------ part 4: table alias
-_REV = [['`2026-11-26`', 'ערב', '960'], ['`2026-11-27`', 'צהריים', '614'], ['`2026-11-27`', 'ערב', '1,148']]
-AT('d-alias')
-DBTOOL('d-alias', 'כינוי לטבלה: אותה שאילתה, קצרה יותר', 'אותה הכנסה לכל משמרת, בכתיב מקוצר',
-       'שאילתה עם שלוש טבלאות ארוכה לקריאה. עוזרי AI כותבים אותה כמעט תמיד בקיצור, ולכן צריך לזהות אותו.',
-       ['[[talias|כינוי לטבלה]]: אות או שתיים אחרי שם הטבלה. `FROM order_items oi`: מעכשיו oi פירושו order_items.',
-        '`orders o` ו-`shifts s`: עוד שני כינויים, באותו אופן.',
-        'בכל מקום אחר בשאילתה כותבים את הכינוי: `o.shift_id` במקום `orders.shift_id`.',
-        'מריצים: 960, 614 ו-1,148. **בדיוק כמו בשאילתה הארוכה.**'],
-       [dict(lines=[(3, 'SELECT s.shift_date, s.part,'), (3, '       SUM(oi.quantity * oi.price_paid) AS revenue'), (1, 'FROM order_items oi'),
-                    (2, 'JOIN orders o ON oi.order_id = o.order_id'), (2, 'JOIN shifts s ON o.shift_id = s.shift_id'), (3, 'GROUP BY s.shift_id;')], run=4, he='שלוש שורות.',
-             rows=QR('SELECT s.shift_date, s.part, SUM(oi.quantity * oi.price_paid) AS revenue FROM order_items oi JOIN orders o ON oi.order_id = o.order_id JOIN shifts s ON o.shift_id = s.shift_id GROUP BY s.shift_id'))],
-       'הכינוי משנה רק את הכתיב, **והתוצאה זהה.** כשמקבלים שאילתה מעוזר AI, מתרגמים כל כינוי לשם הטבלה, וקוראים כרגיל.',
-       setup=W, tables=[('תוצאה', ['shift_date', 'part', 'revenue'], _REV, {'hide': [0, 1, 2], 4: {'show': [0, 1, 2]}}, {'sub': 'מה שחזר'})],
-       grid='minmax(0,0.85fr) minmax(0,1.45fr)')
-
-# ------------------------------------------------------------------ part 5: a query written by an AI assistant
-_AIQ = ACT4['G18']['open']
-AT('e-ai')
-SS('e-ai', 'שאילתה שכתב עוזר AI: רצה, אבל נכונה?',
-   ROW('<div>' + CHAT([('u', 'מה החשבון הממוצע בכל משמרת? הטבלאות: order_items, orders ו-shifts.'),
-                       ('a', 'הנה שאילתה שמחשבת את החשבון הממוצע בכל משמרת:')], 1) +
-       ST(3, CODEB(_AIQ, True)) +
-       ST(4, '✔ השאילתה רצה בלי שגיאה: 96, 87.71 ו-95.67.', cls='eseen') + '</div>',
-       '<div><b class="ct">שלוש בדיקות לפני שמעבירים לאולאף</b>' +
-       UL(['**מה נספר?** `COUNT(*)` אחרי צירוף ל-order_items סופר **שורות הזמנה**, לא הזמנות.',
-           '**מול מספר ידוע:** בחמישי בערב היו 6 הזמנות ו-960 ש״ח. `960 ÷ 6 = 160`, לא 96.',
-           '**התיקון:** `COUNT(DISTINCT o.order_id)`. בהפעלה הבאה, אתם מתקנים.'], 5) +
-       BAND('dg', 'שאילתה שרצה בלי שגיאה עדיין יכולה לענות על שאלה אחרת. **העוזר כותב, אנחנו בודקים.**', 8) + '</div>', cls='g55'),
-   kick='בעידן ה-AI')
 
 for _a in ACTS4:
     RUN(_a['id'])

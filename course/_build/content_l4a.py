@@ -30,7 +30,7 @@ if MODE == 'pdf':
 else:
     SS('a-wow', 'המסע של היום: משאלה של מנהל להחלטה',
        MAP(_WN4, _WE4, w=1168, h=446, cls='wow') +
-       '<div class="wstrip">' + ''.join(ST(s, f'<i>{p}</i>{THREAD_L[p - 1]}', cls='wsp') for p, s in _WS4) + '</div>',
+       '<div class="wstrip">' + ''.join(ST(s, f'<i>{p}</i>{THREAD_FULL[p - 1]}', cls='wsp') for p, s in _WS4) + '</div>',
        kick='המסע של היום, בחמישה חלקים')
 
 TABFX('a-relive', 'ערב אחד במסד, מההזמנה ועד החשבון', 'חוזרים על ערב אחד: מה קורה במסד כשדנה פותחת הזמנה',

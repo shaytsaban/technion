@@ -260,8 +260,8 @@ def build(sol):
     rub = T(['חלק', 'נקודות', 'מה בודקים'], [['א. מהשאלות אחורה', '10', 'לכל שאלה: מה נרשם ובאיזו ישות'], ['ב. מהראיון לטבלאות', '15', 'סיווג נכון ונימוק'], ['ג. הגיליון', '15', 'שלוש התקלות מזוהות בשורות, ופירוק נכון'],
                               ['ד. מילון הנתונים', '20', 'סוג, כלל ומפתח נכונים, ו״למה״ שמפנה לצורך'], ['ה. קשרים ותרשים', '15', 'שתי השאלות, מיקום המפתח הזר, טבלאות הקישור'],
                               ['ו. SQL', '15', 'מילים חסרות, חיזוי נכון ונימוק, קריאת השאילתה'], ['ז. הנחות והחלטות', '10', 'הנחות מנוסחות, שינוי שמבוסס על ״על מה העובדה?״, פרטיות'], ['בונוס', '5', 'צילום מסך של הרצה']], cls='rub')
-    head = (f'<header class="hd"><div class="k">{TX(COURSE)} · {TX(INST)} · מפגשים 2 ו-3</div><h1>{"פתרון לדוגמה: " if sol else ""}עבודת בית: תיק מודל הנתונים של עמותת ״יד שנייה״</h1>'
-            '<div class="s">' + TX('את התיק של הביסטרו בנינו יחד במפגשים 2 ו-3. עכשיו אתם בונים תיק כזה לבד, לעמותה, באותם שלבים.') + '</div></header>'
+    head = (f'<header class="hd"><div class="k">{TX(COURSE)} · {TX(INST)} · מפגשים 2, 3 ו-5</div><h1>{"פתרון לדוגמה: " if sol else ""}עבודת בית: תיק מודל הנתונים של עמותת ״יד שנייה״</h1>'
+            '<div class="s">' + TX('את התיק של הביסטרו בנינו יחד במפגשים 2, 3 ו-5. עכשיו אתם בונים תיק כזה לבד, לעמותה, באותם שלבים.') + '</div></header>'
             '<div class="meta"><table class="wt id"><tr><th>שם</th>' + ('<td></td>' if sol else '<td class="ans" contenteditable="true" data-k="name"></td>') + '<th>מספר סטודנט</th>' + ('<td></td>' if sol else '<td class="ans" contenteditable="true" data-k="sid"></td>') + '</tr></table>'
             + ('' if sol else '<div class="tools"><button onclick="window.print()">🖨️ הדפסה, או שמירה כ-PDF</button><button class="ghost" id="clr">ניקוי כל התשובות</button><span class="saved" id="saved">התשובות נשמרות אוטומטית בדפדפן הזה</span></div>') + '</div>'
             '<section class="part intro"><h2>איך עובדים</h2><ul>' + ''.join(f'<li>{TX(x)}</li>' for x in [
@@ -270,7 +270,7 @@ def build(sol):
             f'<section class="part case"><h2>המקרה</h2><p>{TX(CASE)}</p></section>')
     css = R('shell/fonts.css') + CSS
     js = '' if sol else JS
-    title = ('פתרון לדוגמה, ' if sol else '') + 'עבודת בית למפגשים 2 ו-3: תיק מודל הנתונים של העמותה'
+    title = ('פתרון לדוגמה, ' if sol else '') + 'עבודת בית למפגשים 2, 3 ו-5: תיק מודל הנתונים של העמותה'
     return (f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{css}</style></head>'
             f'<body class="{"solv" if sol else ""}"><main>{head}{pa}{pb}{pc}{pd}{pe}{pf}{pg}{selfc}<footer>ד״ר שי צבאן · {TX(INST)}</footer></main><script>{js}</script></body></html>')
 
@@ -327,7 +327,7 @@ for bad in ('—', '־', '–', '…'):
     assert bad not in student.replace(R('shell/fonts.css'), '') and bad not in solution.replace(R('shell/fonts.css'), ''), bad
 open(os.path.join(OUT, 'homework.html'), 'w', encoding='utf8').write(student)
 open(os.path.join(PRIV, 'lesson3-homework-solution.html'), 'w', encoding='utf8').write(solution)
-STARTER = ('-- עבודת בית למפגשים 2 ו-3: מסד הנתונים של עמותת ״יד שנייה״\n-- ' + COURSE + ', ' + INST + '\n'
+STARTER = ('-- עבודת בית למפגשים 2, 3 ו-5: מסד הנתונים של עמותת ״יד שנייה״\n-- ' + COURSE + ', ' + INST + '\n'
            '-- השלימו את שש המילים המסומנות ___1___ עד ___6___ (חלק ו1 בדף העבודה), ורק אז לחצו על ״הרצה״.\n\n'
            'PRAGMA foreign_keys = ON;\n\n' + '\n\n'.join(SCHEMA[t] for t in ORDER_T) + '\n\n' + DATA + '\n\n'
            '-- חלק ו2: הסירו את שני המקפים מתחילת שורה אחת בכל פעם, הריצו, והשוו לחיזוי שלכם.\n' + ''.join('-- ' + s + '\n' for s, _, _ in PRED) +

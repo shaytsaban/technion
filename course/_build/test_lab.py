@@ -33,7 +33,7 @@ addEventListener('load',()=>{const iv=setInterval(()=>{if(!window.__lab)return;c
  L.go('D1',true);document.getElementById('aSkip').click();const after=L.ST.cur;L.setEd("UPDATE dishes SET available = FALSE WHERE name = 'דג';");L.run();R.push({id:'D-skip',ok:after==='D2'&&fb().includes('good')});
  // an activation: re-running an earlier step is noticed, and ״show me״ puts the step in the editor
  L.go('G3',true);L.run();L.run();const half=fb().includes('half');document.getElementById('aShow').click();L.run();R.push({id:'G3-again-show',ok:half&&document.querySelectorAll('#asteps li.ok').length===2});
- L.go('G13',true);document.getElementById('aShow').click();L.run();R.push({id:'G13-selection',ok:document.querySelectorAll('#asteps li.ok').length===1});
+ L.go('H2',true);document.getElementById('aShow').click();L.run();R.push({id:'H2-selection',ok:document.querySelectorAll('#asteps li.ok').length===1});
  // export dump rebuilds the same database
  L.go('C2',true);const n1=L.db().exec('SELECT COUNT(*) FROM order_items')[0].values[0][0];
  const pre=document.createElement('pre');pre.id='__res';pre.textContent=JSON.stringify(R);document.body.appendChild(pre);
