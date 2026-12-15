@@ -1,12 +1,12 @@
 # Meeting 3. Part 1: a slow review of the technical end of meeting 2, with drag activities. Part 2: the SQL lab. Part 3: the order lines table.
 # Taught on 7.12.2026 to slide 42 (f-junc, the junction table gets its name). The junction table in SQL, the rest of part 3,
-# the full diagram (part 4), SQL and the deliverable (part 5) and the closing practice moved to meeting 5 (content_l5*.py).
+# the full diagram (part 4), SQL and the deliverable (part 5) and the closing practice opened meeting 4 (content_l4m1..m3.py, content_l4p.py).
 LMETA = dict(date='7.12.2026', draft=False, title='מהתרשים למסד עובד',
              h1=('מהתרשים', 'למסד עובד'),
              sub='חוזרים לאט על סוגי הנתונים, הכללים, המפתחות והקשרים, ומתרגלים אותם בגרירה. פותחים מעבדת SQL אמיתית בדפדפן, בונים את טבלת שורות ההזמנה ואת התרשים המלא, ומריצים את הפקודות בעצמנו.',
              cover='חזרה הדרגתית על סוגי נתונים, CREATE TABLE, אילוצים, INSERT, מזהה ראשי, מפתח זר וקשרים; מעבדת SQL: טעינה, הדבקה וקבצים; טבלת שורות ההזמנה, עד טבלת הקישור.',
-             next_h='לשאול את הנתונים',
-             next_t='במפגש 4 שואלים את המסד שאלות של מנהל: סינון, מיון וסיכום. כל שאילתה נקראת קליק אחר קליק, ורצה במעבדה. טבלת הקישור ב-SQL, התרשים המלא והפקודות שמשנות ממשיכים במפגש 5.')
+             next_h='מהמודל המלא לשאלות של מנהל',
+             next_t='במפגש 4 ממשיכים מאותה נקודה: מגדירים את טבלת הקישור ב-SQL, משרטטים את התרשים המלא ומסיימים את הפקודות. ואז שואלים את המסד שאלות של מנהל: סינון, מיון וסיכום.')
 HAVE_END = ''
 LMETA['cover_meta'] = 'כל ההגדרות והדוגמאות, כל פקודה עם התוצאה שלה, הפעילויות עם התשובות, מדריך למעבדת ה-SQL, ומילון המושגים.'
 SUMMARY_FIGS = {'l-tour': 'מעבדת ה-SQL: מסלולים ומשימות, עורך, תוצאה ועץ הטבלאות.'}

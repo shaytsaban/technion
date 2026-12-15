@@ -1,7 +1,7 @@
 # Meeting 4, second round (14.12.2026): learning goals, the activation routine, more content
 # (DISTINCT, LIKE, BETWEEN, subquery, table alias, checking a query written by an AI assistant)
 # and short activations in the real database (lab track G, acts_l4.py). PLACE puts every slide in its part.
-# Taught on 14.12.2026 to slide 55 (r-g11). The subquery, the table alias, the AI query and activations 12 to 18 moved to meeting 5.
+# Taught on 14.12.2026, after the rest of the meeting 3 deck, to slide 55 of this deck (r-g11). The subquery, the table alias, the AI query and activations 12 to 18 moved to meeting 5.
 import sqlite3 as _sq3
 
 # where every new slide goes: (slide, the slide it follows). Applied in order.
@@ -69,15 +69,15 @@ def RUN(aid):
 
 # ------------------------------------------------------------------ part 1: goals and the routine
 AT('a-goals')
-SS('a-goals', 'מה תדעו לעשות בסוף המפגש',
+SS('a-goals', 'שאלות למסד: מה תדעו לעשות',
    ROW(CARD('<b class="ct">🎯 בסוף המפגש תדעו</b>' + UL(['לקרוא כל שאילתה לפי הסדר שבו המסד קורא אותה.',
                                                       'לשלוף רק את מה שהמנהל צריך: WHERE, LIKE, BETWEEN, DISTINCT ו-ORDER BY.',
-                                                      'להפוך הרבה שורות למספר: COUNT, SUM, AVG, GROUP BY, HAVING, ושאילתה בתוך שאילתה.',
-                                                      'לחבר שתיים ושלוש טבלאות, ולתפוס מספר שגוי בסכום בקרה.',
-                                                      'לבדוק שאילתה שכתב עוזר AI, ולהפוך תוצאה למשפט למנהל.'], 1)),
+                                                      'להפוך הרבה שורות למספר: COUNT, SUM, AVG, MIN ו-MAX.',
+                                                      'במפגש 5: לקבץ, לחבר שתיים ושלוש טבלאות, ולתפוס מספר שגוי בסכום בקרה.',
+                                                      'במפגש 5: לבדוק שאילתה שכתב עוזר AI, ולהפוך תוצאה למשפט למנהל.'], 1)),
        CARD('<b class="ct">🛠️ איך עובדים היום: כל נושא עובר ארבע תחנות</b>' + '<div class="eroute v">' + ''.join(ST(6 + i, f'<span class="re">{e}</span><div><b>{t}</b><p>{x}</p></div>', cls='rrow') for i, (e, t, x) in enumerate(
            [('👀', 'רואים', 'במסד, קליק אחר קליק'), ('🧩', 'גוררים', 'ומשלימים שאילתה'), ('🧪', 'מפעילים', 'בעצמכם, במסד אמיתי'), ('📝', 'מתרגלים', 'על העמותה ובמעבדה')])) + '</div>'), cls='g55'),
-   kick='המטרות של היום')
+   kick='המטרות של חלקים 4 עד 6')
 
 AT('a-how')
 SS('a-how', 'הפעלה במסד: ככה זה עובד',

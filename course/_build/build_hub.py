@@ -86,7 +86,7 @@ html = f"""<!doctype html>
 <section class="block" id="plan">
 <h2 class="sec">תוכנית המפגשים</h2>
 <div class="funnel">{funnel}</div>
-<p class="cnote">שלוש התחנות הראשונות נלמדו במפגש {n(1)}. תחנת הנתונים נלמדה במפגשים {n(2)} ו-{n(3)}, ותחנת השאילתות התחילה במפגש {n(4)}. מפגש {n(5)} משלים את שתיהן.</p>
+<p class="cnote">שלוש התחנות הראשונות נלמדו במפגש {n(1)}. תחנת הנתונים נלמדה במפגשים {n(2)} עד {n(4)}. תחנת השאילתות התחילה במפגש {n(4)}, ומפגש {n(5)} משלים אותה.</p>
 <div class="halves"><span class="a">מפגש {n(1)}: להבין לפני שבונים</span><span class="b">מפגשים {n(2)} עד {n(5)}: נתונים ושאילתות</span><span class="c">מפגשים {n(6)} עד {n(8)}: מערכת ובינה מלאכותית</span><span class="d">מפגשים {n(9)} עד {n(12)}: לראות, לבקר, להציג</span></div>
 <div class="plan">{plan}</div>
 <p class="cnote">ייתכנו שינויים בסדר הנושאים, במספר המפגשים ובקצב ההתקדמות. החומרים של כל מפגש עולים לאתר לקראת המפגש.</p>
@@ -163,7 +163,7 @@ html = f"""<!doctype html>
 <li>מעבדת SQL בדפדפן: מסד אמיתי, משימות עם סיפור עסקי, רמז, ״בנו לי״ ו״דלגו״</li>
 <li>איך מכניסים SQL למסד: כפתור טעינה, העתקה והדבקה, ופתיחת קובץ SQL</li>
 <li>הזמנה עם כמה מנות: שבעה צעדים, מהקשר של רבים לרבים ועד טבלת הקישור</li>
-<li>טבלת הקישור ב-SQL, התרשים המלא והפקודות שמשנות עברו למפגש {n(5)}</li>
+<li>טבלת הקישור ב-SQL, התרשים המלא והפקודות שמשנות פתחו את מפגש {n(4)}</li>
 </ul>
 <div class="rec1" id="rec-3"><h4>הקלטת המפגש</h4>{rec(3, True)}</div>
 </div>
@@ -178,63 +178,65 @@ html = f"""<!doctype html>
 <div class="todo"><h4>📝 עד מפגש {n(4)}</h4><ol>
 <li><b>לחזור</b> על המצגת ועל הסיכום הכתוב של מפגש {n(3)}: שבע המדרגות, המעבדה, וטבלת שורות ההזמנה.</li>
 <li><b>במעבדה:</b> מסלולים א ו-ב, בקצב שלכם. אפשר לבקש רמז, ״בנו לי״ או ״דלגו״ בכל משימה.</li>
-<li><b>עבודת הבית,</b> תיק מודל הנתונים של העמותה, נמצאת בכרטיס של מפגש {n(5)}, כי רובה נשען על החומר שלו. את חלקים א עד ג אפשר להתחיל כבר עכשיו.</li>
+<li><b>עבודת הבית,</b> תיק מודל הנתונים של העמותה, נמצאת בכרטיס של מפגש {n(4)}, כי רובה נשען על החומר שלו.</li>
 </ol></div>
 </article>
 <article class="lec" id="lesson-4">
-<div class="lec-head"><div class="lec-n">4</div><div><h3>לשאול את הנתונים ולחבר טבלאות</h3><div class="sub">מפגש {n(4)} · {n(DATES[4])} · {n(5)} שעות</div></div></div>
+<div class="lec-head"><div class="lec-n">4</div><div><h3>מהמודל המלא לשאלות של מנהל</h3><div class="sub">מפגש {n(4)} · {n(DATES[4])} · {n(5)} שעות</div></div></div>
 <div class="lec-body">
 <div><h4>מה עשינו במפגש</h4><ul class="learn">
+<li>פתחנו בהמשך של מפגש {n(3)}: טבלת הקישור ב-SQL, עם שני מפתחות זרים, והחשבונית נבנית מחדש בשאילתה אחת</li>
+<li>התרשים המלא של הביסטרו: שש טבלאות, חמישה קשרים, ומסלול לכל דרישה</li>
+<li>פקודות שמשנות: UPDATE, DELETE ו-ALTER, הסקריפט המלא, מילון הנתונים ותיק מודל הנתונים</li>
 <li>שבוע שלם של הזמנות במסד (נתונים בדויים), והלוח של אולאף: עשר שאלות של מנהל</li>
-<li>קוראים שאילתה בסדר שבו המסד קורא אותה: FROM, WHERE, SELECT, ORDER BY</li>
-<li>מסננים וממיינים: WHERE, DISTINCT, LIKE, BETWEEN, AND ו-OR, ערך חסר (NULL), ORDER BY ו-LIMIT</li>
-<li>מסכמים: COUNT, SUM, AVG, MIN ו-MAX, ומה ההבדל בין לספור שורות לבין לספור מנות</li>
-<li>אחרי כל נושא: הפעלה קצרה במסד אמיתי, שנפתח מעל השקף. מריצים, משנים דבר אחד, ומריצים שוב</li>
-<li>שבע מעשר השאלות של אולאף קיבלו תשובה. קיבוץ, צירוף טבלאות וההחלטה עברו למפגש {n(5)}</li>
+<li>קוראים שאילתה בסדר שבו המסד קורא אותה, מסננים וממיינים: WHERE, DISTINCT, LIKE, BETWEEN, ערך חסר (NULL), ORDER BY ו-LIMIT</li>
+<li>מסכמים: COUNT, SUM, AVG, MIN ו-MAX. אחרי כל נושא, הפעלה קצרה במסד אמיתי שנפתח מעל השקף</li>
+<li>קיבוץ, צירוף טבלאות וההחלטה ממשיכים במפגש {n(5)}</li>
 </ul>
 <div class="rec1" id="rec-4"><h4>הקלטת המפגש</h4>{rec(4, True)}</div>
 </div>
 <div><h4>חומרי המפגש</h4>
 <div class="grp"><h5>1. במפגש</h5><div class="links">
-<a class="lk p" href="lectures/lecture-4/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש</b><span class="d">{n(DK[4])} שקפים ו-{n(AK[4])} פעילויות: כל שאילתה נקראת קליק אחר קליק ורצה באמת, שגיאה נפוצה אחרי כל נושא, ופעילויות גרירה עם רמזים.</span></span></a>
+<a class="lk p" href="lectures/lecture-4/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש</b><span class="d">{n(DK[4])} שקפים ו-{n(AK[4])} פעילויות: קודם ההמשך של מפגש {n(3)}, ואחר כך השאלות למסד. כל פקודה וכל שאילתה רצות באמת, ופעילויות גרירה עם רמזים.</span></span></a>
 <a class="lk p" href="lab/?m=G1" target="_blank" rel="noopener"><span class="e">⚡</span><span><b>הפעלות במסד: מסלול ״הפעלות מפגש 4״</b><span class="d">אחת עשרה הפעלות קצרות, לפי הסדר של המצגת. כל אחת: שאילתה שנפתחת בעורך, ושניים או שלושה צעדים מדויקים.</span></span></a>
-<a class="lk p" href="lab/?m=F1" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>מעבדת SQL: מסלול ״השאלות של אולאף״</b><span class="d">שתים עשרה משימות על אותו שבוע של הזמנות. F1 עד F7 שייכות למפגש הזה, והשאר למפגש {n(5)}.</span></span></a>
-<a class="lk s" href="lectures/lecture-4/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד: הגדרות, כל שאילתה עם התוצאה שלה, השגיאות הנפוצות, ההפעלות, הפעילויות עם התשובות, ומילון מושגים.</span></span></a>
+<a class="lk p" href="lab/?m=C1" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>מעבדת SQL: מסלולים C, D ו-F</b><span class="d">שורות ההזמנה (C), פקודות שמשנות (D), ו״השאלות של אולאף״ (F1 עד F7). F8 עד F12 שייכות למפגש {n(5)}.</span></span></a>
+<a class="lk s" href="lectures/lecture-4/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד: הגדרות, כל פקודה וכל שאילתה עם התוצאה שלה, ההפעלות, הפעילויות עם התשובות, ומילון מושגים.</span></span></a>
+</div></div>
+<div class="grp"><h5>2. תרגול</h5><div class="links">
+<a class="lk p" href="lectures/lecture-4/presentation.html#q-open"><span class="e">✍️</span><span><b>תרגילים מסכמים, בתוך המצגת</b><span class="d">שתים עשרה משימות על מודל הנתונים של עמותת ״יד שנייה״, מהקל אל הקשה, עם הסבר לכל תשובה.</span></span></a>
+<a class="lk p" href="lectures/lecture-3/homework.html" target="_blank" rel="noopener"><span class="e">🏠</span><span><b>עבודת בית: תיק מודל הנתונים של העמותה</b><span class="d">דף עבודה מקוון בשבעה חלקים: ממלאים בדפדפן, התשובות נשמרות, ושומרים כ-PDF להגשה. את חלק ו עושים במעבדה, במסלול ״העמותה: עבודת הבית״.</span></span></a>
+<a class="lk s" href="lectures/lecture-3/homework.pdf" target="_blank" rel="noopener"><span class="e">🖨️</span><span><b>עבודת הבית להדפסה (PDF)</b><span class="d">אותו דף עבודה, למי שמעדיף לכתוב על נייר.</span></span></a>
 </div></div>
 </div>
 </div>
 <div class="todo"><h4>📝 עד מפגש {n(5)}</h4><ol>
-<li><b>לחזור</b> על המצגת ועל הסיכום הכתוב של מפגש {n(4)}: סדר הקריאה, הסינון ופונקציות הסיכום.</li>
-<li><b>במעבדה:</b> אחת עשרה ההפעלות, במסלול ״הפעלות מפגש 4״, ואחר כך המשימות F1 עד F7.</li>
-<li><b>עבודת הבית:</b> את חלקים א עד ג של תיק מודל הנתונים אפשר להתחיל כבר עכשיו, מהכרטיס של מפגש {n(5)}.</li>
+<li><b>לחזור</b> על המצגת ועל הסיכום הכתוב של מפגש {n(4)}: טבלת הקישור, התרשים המלא, הפקודות, ואחר כך סדר הקריאה והסיכומים.</li>
+<li><b>במעבדה:</b> המסלולים C ו-D, אחת עשרה ההפעלות במסלול ״הפעלות מפגש 4״, והמשימות F1 עד F7.</li>
+<li><b>עבודת הבית:</b> תיק מודל הנתונים של העמותה, בשבעה חלקים.</li>
 </ol></div>
 </article>
 <article class="lec" id="lesson-5">
-<div class="lec-head"><div class="lec-n">5</div><div><h3>מהמודל המלא להחלטה <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(5)} · {n(5)} שעות · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
+<div class="lec-head"><div class="lec-n">5</div><div><h3>לקבץ, לחבר טבלאות ולהחליט <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(5)} · {n(5)} שעות · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
 <div class="lec-body">
 <div><h4>מה עושים במפגש</h4><ul class="learn">
-<li>ממשיכים משתי נקודות העצירה: מפגש {n(4)} אחרי AVG, MIN ו-MAX, ומפגש {n(3)} בטבלת הקישור</li>
+<li>ממשיכים מנקודת העצירה של מפגש {n(4)}: אחרי AVG, MIN ו-MAX, עם המודל המלא ביד</li>
 <li>מקבצים: GROUP BY ו-HAVING, שגיאה שקטה בקיבוץ, ושאילתה בתוך שאילתה</li>
-<li>טבלת הקישור ב-SQL: שני מפתחות זרים, והחשבונית נבנית בשאילתה אחת</li>
-<li>התרשים המלא של הביסטרו, ומסלול בתרשים לכל דרישה</li>
-<li>מחברים טבלאות: JOIN, LEFT JOIN, כינוי לטבלה, שורות שמוכפלות בשקט, וסכום בקרה</li>
-<li>פקודות שמשנות: UPDATE, DELETE ו-ALTER, הסקריפט המלא ומילון הנתונים</li>
+<li>מחברים טבלאות לפי המסלולים בתרשים: JOIN, LEFT JOIN, כינוי לטבלה, החשבונית של כל שולחן</li>
+<li>שורות שמוכפלות בשקט, סכום בקרה, ורשימת בדיקה לכל שאילתה</li>
 <li>מהשאילתה להחלטה: באיזו משמרת חוזרות יותר מנות, ובדיקה של שאילתה שכתב עוזר AI</li>
-<li>שני תוצרים: תיק מודל הנתונים, ועשר שאלות עם תשובות בדוקות</li>
+<li>התוצר: עשר שאלות עם תשובות בדוקות</li>
 </ul>
 <div class="rec1" id="rec-5"><h4>הקלטת המפגש</h4>{rec(5, True)}</div>
 </div>
 <div><h4>חומרי המפגש</h4>
 <div class="grp"><h5>1. במפגש</h5><div class="links">
-<a class="lk p" href="lectures/lecture-5/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[5])} שקפים ו-{n(AK[5])} פעילויות: כל שאילתה וכל פקודה רצות באמת, הפעלה קצרה במסד אחרי כל נושא, ופעילויות גרירה עם רמזים.</span></span></a>
-<a class="lk p" href="lab/?m=H1" target="_blank" rel="noopener"><span class="e">⚡</span><span><b>הפעלות במסד: מסלול ״הפעלות מפגש 5״</b><span class="d">שמונה הפעלות קצרות, לפי הסדר של המצגת: קיבוץ, החשבונית, צירופים, והשאילתה של עוזר ה-AI. בכיתה, המרצה מכריז על מספר ההפעלה.</span></span></a>
-<a class="lk p" href="lab/?m=C1" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>מעבדת SQL: מסלולים C, D ו-F</b><span class="d">שורות ההזמנה (C), פקודות שמשנות (D), והסיכומים והצירופים של אולאף (F8 עד F12).</span></span></a>
-<a class="lk s" href="lectures/lecture-5/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד: הגדרות, כל שאילתה וכל פקודה עם התוצאה שלה, ההפעלות, הפעילויות עם התשובות, ומילון מושגים.</span></span></a>
+<a class="lk p" href="lectures/lecture-5/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[5])} שקפים ו-{n(AK[5])} פעילויות: כל שאילתה רצה באמת, הפעלה קצרה במסד אחרי כל נושא, ופעילויות גרירה עם רמזים.</span></span></a>
+<a class="lk p" href="lab/?m=H1" target="_blank" rel="noopener"><span class="e">⚡</span><span><b>הפעלות במסד: מסלול ״הפעלות מפגש 5״</b><span class="d">שמונה הפעלות קצרות, לפי הסדר של המצגת: קיבוץ, צירופים, החשבונית, והשאילתה של עוזר ה-AI. בכיתה, המרצה מכריז על מספר ההפעלה.</span></span></a>
+<a class="lk p" href="lab/?m=F8" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>מעבדת SQL: מסלול ״השאלות של אולאף״</b><span class="d">F8 עד F12: הסיכומים לכל מלצר והצירופים, על אותו שבוע של הזמנות.</span></span></a>
+<a class="lk s" href="lectures/lecture-5/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד: הגדרות, כל שאילתה עם התוצאה שלה, ההפעלות, הפעילויות עם התשובות, ומילון מושגים.</span></span></a>
 </div></div>
 <div class="grp"><h5>2. תרגול</h5><div class="links">
-<a class="lk p" href="lectures/lecture-5/presentation.html#q-open"><span class="e">✍️</span><span><b>תרגילים מסכמים, בתוך המצגת</b><span class="d">תשע עשרה משימות על עמותת ״יד שנייה״: 1 עד 12 על מודל הנתונים, 13 עד 19 על השאלות למסד. מהקל אל הקשה, עם הסבר לכל תשובה.</span></span></a>
-<a class="lk p" href="lectures/lecture-3/homework.html" target="_blank" rel="noopener"><span class="e">🏠</span><span><b>עבודת בית: תיק מודל הנתונים של העמותה</b><span class="d">דף עבודה מקוון בשבעה חלקים: ממלאים בדפדפן, התשובות נשמרות, ושומרים כ-PDF להגשה. את חלק ו עושים במעבדה, במסלול ״העמותה: עבודת הבית״.</span></span></a>
-<a class="lk s" href="lectures/lecture-3/homework.pdf" target="_blank" rel="noopener"><span class="e">🖨️</span><span><b>עבודת הבית להדפסה (PDF)</b><span class="d">אותו דף עבודה, למי שמעדיף לכתוב על נייר.</span></span></a>
+<a class="lk p" href="lectures/lecture-5/presentation.html#q-open"><span class="e">✍️</span><span><b>תרגילים מסכמים, בתוך המצגת</b><span class="d">שבע משימות על המסד של עמותת ״יד שנייה״, מהקל אל הקשה, עם הסבר לכל תשובה.</span></span></a>
 </div></div>
 </div>
 </div>
