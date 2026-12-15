@@ -20,7 +20,7 @@ def TX(s):
     """Prose markup: [[key|text]] glossary term, **bold**, `ltr code`, and LTR isolation of every number."""
     s = re.sub(r'\[\[(\w+)\|([^\]]+)\]\]', r'<span class="term" data-t="\1">\2</span>', s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s, flags=re.S)
-    s = re.sub(r'`([\d\s+\-÷×=%.,()]+)`', lambda m: '`' + m.group(1).replace(' ', '\u00a0') + '`', s)  # arithmetic never wraps mid-formula
+    s = re.sub(r'`([^`]+)`', lambda m: '`' + (m.group(1).replace(' ', '\u00a0') if re.fullmatch(r'[\d\s+\-÷×=%.,()]+', m.group(1)) else m.group(1)) + '`', s)  # arithmetic never wraps mid-formula
     s = re.sub(r'`([^`]+)`', r'<bdi class="en" dir="ltr">\1</bdi>', s)
     return ''.join(seg if seg.startswith('<') else NUM.sub(lambda m: f'<span class="n">{m.group(0)}</span>', seg) for seg in re.split(r'(<[^>]+>)', s))
 

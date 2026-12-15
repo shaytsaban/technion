@@ -75,7 +75,7 @@ $$('.qviz').forEach(v=>{const steps=$$('.qstep',v);const own=v.classList.contain
   rows.forEach(r=>r.classList.toggle('rhid',hid.includes(+r.dataset.r)&&!shw.includes(+r.dataset.r)));
   $$('[data-c]',q).forEach(c=>{const ci=+c.dataset.c;c.classList.toggle('chl',!!cols&&cols.includes(ci));c.classList.toggle('cdim',!!cols&&!cols.includes(ci));c.classList.toggle('chid',hidc.includes(ci)&&!shc.includes(ci));
    c.classList.remove('p1','p2','p3','p4');const pp=pc.filter(x=>x[0]===ci).pop();if(pp)c.classList.add(pp[1]);});
-  rows.forEach(r=>{r.classList.toggle('rout',!!keep&&!keep.includes(+r.dataset.r));r.classList.toggle('rwarn',!!warn&&warn.includes(+r.dataset.r));});(order||rows.map((_,i)=>i)).forEach(i=>tb.appendChild(rows[i]));};
+  rows.forEach(r=>{r.classList.toggle('rout',!!keep&&!keep.includes(+r.dataset.r));r.classList.toggle('rwarn',!!warn&&warn.includes(+r.dataset.r));});const want=(order||rows.map((_,i)=>i)).map(i=>rows[i]);if(want.some((r,i)=>tb.children[i]!==r))want.forEach(r=>tb.appendChild(r));};
  const sync=()=>{const k=steps.filter(s=>s.classList.contains('show')).length;T.forEach(t=>syncT(t,k));
   const bad=i=>T.some(t=>t.eff[i]&&(t.eff[i].warn||t.eff[i].cw)),good=i=>T.some(t=>t.eff[i]&&t.eff[i].cg);
   steps.forEach((st,i)=>{st.classList.toggle('qbad',bad(i+1)&&i===k-1);st.classList.toggle('qok',good(i+1)&&i===k-1);st.classList.toggle('qcur',i===k-1);});
@@ -84,14 +84,14 @@ $$('.qviz').forEach(v=>{const steps=$$('.qstep',v);const own=v.classList.contain
 
 
 /* static slides use the whole height: the body is enlarged until it fills the slide */
-function fitSlides(){const k=()=>stage.getBoundingClientRect().width/1280||1;
+function fitSlides(){const k=()=>stage.getBoundingClientRect().width/1280||1;document.documentElement.classList.add('mvoff');
  slides.forEach(s=>{if(s.classList.contains('pd')||s.classList.contains('s1')||s.querySelector('.order,.checker,.memew,.mc,.qviz'))return;
   const grows=!!s.querySelector('.act:not(.sorter),.mc');const LIM=grows?612:664;
   const kids=[...s.children].filter(c=>!c.matches('.kick,h2,.ft,.toon,.crumb'));if(!kids.length)return;kids.forEach(c=>c.style.zoom='');
   const bottom=()=>{const sr=s.getBoundingClientRect();return Math.max(...kids.map(c=>c.getBoundingClientRect().bottom-sr.top))/k();};
   const top=(kids[0].getBoundingClientRect().top-s.getBoundingClientRect().top)/k();const room=LIM-top,h=bottom()-top;if(h<=0||h>room*0.95)return;
   const wide=()=>s.scrollWidth>s.clientWidth+1||[...s.querySelectorAll('.mock .mi')].some(m=>m.scrollWidth>m.clientWidth+1);let z=Math.min(1.7,room/h);for(let i=0;i<20&&z>1.03;i++){kids.forEach(c=>c.style.zoom=z);if(bottom()<=LIM&&!wide())break;z-=0.035;}
-  if(z<=1.03||bottom()>LIM||wide())kids.forEach(c=>c.style.zoom='');});}
+  if(z<=1.03||bottom()>LIM||wide())kids.forEach(c=>c.style.zoom='');});document.documentElement.classList.remove('mvoff');}
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fitSlides);window.__fitSlides=fitSlides;
 
 
@@ -137,11 +137,44 @@ $$('.drag').forEach(b=>{const slots=$$('.dslot',b),chips=$$('.dchip',b),fb=$('.f
 /* kinetic stage (meeting 5 on): every card takes the state of the number of steps revealed so far; lines and captions show between two steps */
 $$('.kviz').forEach(v=>{const code=$('.qcode',v),steps=$$('.qstep',v),cards=$$('.kc',v),marks=$$('[data-ks]',v);
  const S=cards.map(c=>JSON.parse(c.dataset.s));cards.forEach((c,i)=>{c.__k=(S[i][0]&&S[i][0][2])||'';});
- const sync=()=>{const k=steps.filter(s=>s.classList.contains('show')).length;
-  cards.forEach((c,i)=>{const a=S[i][Math.min(k,S[i].length-1)];
+ const sync=()=>{const k=steps.filter(s=>s.classList.contains('show')).length;let q=0;
+  cards.forEach((c,i)=>{const a=S[i][Math.min(k,S[i].length-1)];const key=JSON.stringify(a);if(c.__p!==undefined&&c.__p!==key){c.style.setProperty('--kd',Math.min(q*60,600)+'ms');q++;}else c.style.setProperty('--kd','0ms');c.__p=key;
    if(c.__k)c.__k.split(' ').filter(Boolean).forEach(x=>c.classList.remove(x));
    if(!a){c.classList.add('kh');c.__k='';return;}
    c.classList.remove('kh');c.style.transform='translate('+a[0]+'px,'+a[1]+'px) rotate('+(a[3]||0)+'deg)';c.__k=a[2]||'';
    c.__k.split(' ').filter(Boolean).forEach(x=>c.classList.add(x));});
   marks.forEach(m=>{const r=m.dataset.ks.split(',').map(Number);m.classList.toggle('kon',k>=r[0]&&k<r[1]);});};
  const opt={attributes:true,subtree:true,attributeFilter:['class']};const mo=new MutationObserver(()=>{mo.disconnect();sync();mo.takeRecords();mo.observe(code,opt);});mo.observe(code,opt);sync();v.__ksync=sync;});
+
+/* motion layer (meeting 5 on): a small celebration on a right answer, numbers that count up, the route on part openers */
+(function(){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,ALL=/[?&]all/.test(location.search);
+ const COL=['#ff6a4d','#f0b429','#25a65f','#2f6fd6','#6d4df2','#d6336c','#0f9d90'];let entered=performance.now();
+ function burst(el,n){if(RM||ALL||!el||performance.now()-entered<300)return;const r=el.getBoundingClientRect();if(!r.width)return;
+  const L=document.createElement('div');L.className='mvfx';document.body.appendChild(L);const x0=r.left+r.width/2,y0=r.top+Math.min(r.height/2,40);
+  for(let i=0;i<(n||28);i++){const p=document.createElement('i'),z=6+Math.random()*7;
+   p.style.cssText='left:'+x0+'px;top:'+y0+'px;width:'+z+'px;height:'+(Math.random()<.5?z:z*1.8)+'px;background:'+COL[i%COL.length]+';border-radius:'+(Math.random()<.35?'50%':'2px');L.appendChild(p);
+   const a=(-90+(Math.random()*150-75))*Math.PI/180,v=130+Math.random()*200,dx=Math.cos(a)*v,dy=Math.sin(a)*v,rot=Math.random()*720-360;
+   p.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:'translate(calc(-50% + '+dx*.75+'px),calc(-50% + '+dy*.75+'px)) rotate('+rot*.6+'deg)',opacity:1,offset:.55},
+    {transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+(dy+160)+'px)) rotate('+rot+'deg)',opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'});}
+  setTimeout(()=>L.remove(),1900);}
+ window.__burst=burst;
+ /* numbers on the tablet count up from zero, and end on exactly the text they had */
+ function countUp(root){if(RM)return;$$('.tki b .n,.vb em,.hb b',root).forEach(e=>{if(e.children.length)return;if(e.dataset.o===undefined)e.dataset.o=e.textContent;const o=e.dataset.o;
+  const m=o.match(/^(\D*?)([\d,]*\d(?:\.\d+)?)(\D*)$/);if(!m)return;const v=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,com=m[2].includes(',');if(!v){e.textContent=o;return;}
+  const t0=performance.now()+250,D=900;cancelAnimationFrame(e.__raf);
+  const f=t=>{const x=Math.min(1,Math.max(0,(t-t0)/D)),y=1-Math.pow(1-x,3),w=v*y;let s=dec?w.toFixed(dec):String(Math.round(w));if(com)s=Number(s).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+   e.textContent=x>=1?o:m[1]+s+m[3];if(x<1)e.__raf=requestAnimationFrame(f);};e.textContent=m[1]+(dec?(0).toFixed(dec):'0')+m[3];e.__raf=requestAnimationFrame(f);});}
+ /* the route of the day on every part opener: parts done, this part, parts ahead */
+ const cr=$('.slide .crumb');const parts=cr?[...cr.children].map(x=>x.textContent):[];
+ if(parts.length)$$('.slide.pd').forEach(s=>{const n=+(($('.pd-num',s)||{}).textContent||0),pin=$('.pd-in',s);if(!n||!pin)return;const t=document.createElement('div');t.className='pdtrack';t.setAttribute('aria-hidden','true');
+  t.innerHTML=parts.map((p,j)=>'<div class="pts'+(j+1<n?' done':j+1===n?' now':'')+'" style="--i:'+j+'"><i>'+(j+1<n?'✓':j+1)+'</i><span>'+p+'</span></div>').join('');pin.insertBefore(t,pin.firstChild);});
+ $$('.flips').forEach(f=>$$('.fl',f).forEach((x,i)=>x.style.setProperty('--fi',i)));
+ /* one watcher: a slide comes on, a vote is revealed, an activity is solved, a multiple choice is right */
+ const mo=new MutationObserver(rs=>{rs.forEach(r=>{const t=r.target,was=' '+(r.oldValue||'')+' ',c=t.classList,got=k=>c.contains(k)&&!was.includes(' '+k+' ');
+  if(c.contains('slide')&&got('on')){entered=performance.now();countUp(t);}
+  else if(c.contains('tch')&&got('show'))countUp(t);
+  else if(c.contains('pv')&&got('show')){const o=t.closest('.pred')&&$('.po.ok',t.closest('.pred'));setTimeout(()=>burst(o,30),180);}
+  else if(c.contains('act')&&got('solved'))burst($('.fbbar',t)||t,$('.given',t)?12:30);
+  else if(c.contains('mc')&&got('done'))setTimeout(()=>{if(!$('.o.bad',t))burst($('.o.ok',t),22);},0);});});
+ mo.observe(stage,{attributes:true,subtree:true,attributeFilter:['class'],attributeOldValue:true});
+ const on=$('.slide.on');if(on)countUp(on);})();

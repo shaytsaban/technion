@@ -1303,3 +1303,122 @@ body.envon::before{content:'';position:fixed;inset:0;background:rgba(15,27,51,.5
 .tki:has(.ttag){padding-top:20px}
 .tki b span{font-size:inherit;color:inherit;font-weight:inherit}
 .tch .hb i{transform:none}
+/* ===== motion layer (meeting 5 on, 16.12.2026): every slide enters in order, reveals land with a spring, cards cascade and react,
+   class votes wave and celebrate, numbers count up, part openers show the route. Animations use the translate, scale and rotate
+   properties, so they never fight the transform a component already sets. Reduced motion and print get the still version. ===== */
+@keyframes mvIn{from{opacity:0;translate:0 18px}}
+@keyframes mvKick{from{opacity:0;translate:28px 0}}
+@keyframes mvPop{0%{opacity:0;scale:.55}60%{opacity:1;scale:1.08}100%{scale:1}}
+@keyframes mvBounce{0%,100%{scale:1}28%{scale:1.17}52%{scale:.95}74%{scale:1.05}}
+@keyframes mvShake{0%,100%{translate:0 0}15%{translate:-8px 0}30%{translate:8px 0}45%{translate:-6px 0}60%{translate:5px 0}75%{translate:-2px 0}}
+@keyframes mvWave{0%,100%{rotate:0deg}20%{rotate:-22deg}45%{rotate:16deg}70%{rotate:-10deg}}
+@keyframes mvBreath{0%,100%{scale:1}50%{scale:1.08}}
+@keyframes mvType{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes mvSheen{from{background-position:130% 0}to{background-position:-30% 0}}
+@keyframes mvDrift{0%,100%{translate:0 0;scale:1}50%{translate:40px -30px;scale:1.12}}
+@keyframes mvLive{0%{box-shadow:0 0 0 0 rgba(47,211,122,.65)}100%{box-shadow:0 0 0 11px rgba(47,211,122,0)}}
+@keyframes mvRing{0%{box-shadow:0 0 0 0 rgba(255,106,77,.75)}100%{box-shadow:0 0 0 16px rgba(255,106,77,0)}}
+@keyframes mvDigit{from{opacity:0;scale:.6;rotate:-10deg}}
+@keyframes mvGlow{0%{box-shadow:0 0 0 0 rgba(37,166,95,.55)}100%{box-shadow:0 0 0 24px rgba(37,166,95,0)}}
+@keyframes mvRow{from{opacity:0;translate:0 -10px}}
+@keyframes mvW{from{width:0}}
+@keyframes mvH{from{height:3%}}
+@keyframes mvGrowX{from{scale:0 1}}
+@keyframes mvDrop{from{opacity:0;translate:0 -34px;rotate:-5deg}}
+@keyframes mvMark{from{background-size:0% 100%}}
+@keyframes mvMsg{from{opacity:0;scale:.6;translate:-12px 10px}}
+/* reveals land with a small spring, cards cascade and grow in */
+:where(.slide) .st{transition:opacity .45s ease,transform .7s cubic-bezier(.22,1.32,.36,1)}
+.kc{transition:transform .85s cubic-bezier(.34,1.25,.5,1),opacity .5s ease,scale .6s cubic-bezier(.34,1.56,.64,1),background-color .5s,border-color .5s,color .5s,box-shadow .5s;transition-delay:var(--kd,0ms)}
+.kc.kh{scale:.55}
+.km{transform:scale(.55);transition:opacity .45s ease,transform .6s cubic-bezier(.34,1.56,.64,1)}.km.kon{transform:none}
+/* the tablet: a live dot, tags that stick on with a bounce */
+.tabh small::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#2fd37a;margin-inline-end:8px;vertical-align:1px}
+.ttag.st{transform:scale(.3) rotate(-12deg);transition:opacity .35s ease,transform .6s cubic-bezier(.34,1.56,.64,1)}.ttag.st.show{transform:none}
+.hb:nth-child(2) i{transition-delay:.35s}.hb:nth-child(3) i{transition-delay:.5s}.hb:nth-child(4) i{transition-delay:.65s}.hb:nth-child(5) i{transition-delay:.8s}
+.vb:nth-child(2) i{transition-delay:.4s}.vb:nth-child(3) i{transition-delay:.6s}
+/* the press clipping: the headline is marked as if with a highlighter */
+.clip .clh{background-image:linear-gradient(transparent 58%,#ffe58a 58%,#ffe58a 92%,transparent 92%);background-repeat:no-repeat;background-position:100% 0;background-size:100% 100%}
+/* hover: things to click lift a little */
+.dchip{transition:transform .15s,opacity .2s,translate .18s}
+:where(.pk,.so,.co,.oc,.fl){transition:translate .18s ease}
+.dchip:not(.used):hover,.pk:not(.ok):not(.bad):hover,.srow:not(.solved) .so:hover,.co:hover,.oc:hover,.pred .po:hover,.fl:hover{translate:0 -3px}
+/* part openers: soft light that drifts, the big digit, and the route of the day */
+.slide.pd{overflow:hidden}.pd-in{z-index:1}
+.slide.pd::before,.slide.pd::after{content:'';position:absolute;border-radius:50%;pointer-events:none;filter:blur(56px);z-index:0}
+.slide.pd::before{width:440px;height:440px;right:-90px;top:-130px;background:var(--pc);opacity:.3}
+.slide.pd::after{width:380px;height:380px;left:24%;bottom:-190px;background:#ff6a4d;opacity:.2}
+.pdtrack{display:flex;max-width:920px;margin:0 0 22px}
+.pdtrack .pts{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;text-align:center}
+.pdtrack .pts+.pts::before{content:'';position:absolute;top:14px;left:50%;width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,.16);transform-origin:right}
+.pdtrack .pts.done::before,.pdtrack .pts.now::before{background:#7fe3d6}
+.pdtrack i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16.5px;font-weight:900;position:relative;z-index:1;background:#16213a;border:3px solid rgba(255,255,255,.28);color:rgba(255,255,255,.65)}
+.pdtrack .done i{background:#7fe3d6;border-color:#7fe3d6;color:#0b1426}
+.pdtrack .now i{background:#ff6a4d;border-color:#fff;color:#fff;scale:1.18}
+.pdtrack span{font-size:16.5px;font-weight:700;color:#aebbe0;white-space:nowrap}
+.pdtrack .done span{color:#7fe3d6}.pdtrack .now span{color:#fff;font-weight:800}
+/* celebration layer (outside the slides) */
+.mvfx{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.mvfx i{position:absolute;display:block}
+.mvoff .slide,.mvoff .slide *{animation:none!important}
+@media (prefers-reduced-motion:no-preference){
+ /* every slide enters in order: the label, the title, then the blocks one after another */
+ .slide.on>.kick{animation:mvKick .5s cubic-bezier(.2,.8,.2,1) backwards}
+ .slide.on>h2{animation:mvIn .55s .05s cubic-bezier(.2,.8,.2,1) backwards}
+ :where(.slide.on>h2~:not(.ft,.st,.toon,.crumb)){animation:mvIn .55s .1s cubic-bezier(.2,.8,.2,1) backwards}
+ :where(.slide.on>h2~:not(.ft,.st,.toon,.crumb))>:where(:not(.st)){animation:mvIn .55s .2s cubic-bezier(.2,.8,.2,1) backwards}
+ :where(.slide.on>h2~:not(.ft,.st,.toon,.crumb))>:where(:not(.st):nth-child(2)){animation-delay:.3s}
+ :where(.slide.on>h2~:not(.ft,.st,.toon,.crumb))>:where(:not(.st):nth-child(3)){animation-delay:.38s}
+ :where(.slide.on>h2~:not(.ft,.st,.toon,.crumb))>:where(:not(.st):nth-child(n+4)){animation-delay:.45s}
+ /* moving cards react when they land: a wrong card shakes, a right one bounces, a highlighted one breathes */
+ .kc.kbad{animation:mvShake .6s calc(var(--kd,0ms) + .55s) backwards}
+ .kc.kok{animation:mvBounce .7s calc(var(--kd,0ms) + .5s)}
+ .kc.khi{animation:mvBreath 1.2s calc(var(--kd,0ms) + .5s) 2 ease-in-out}
+ /* the class vote: options pop in, hands wave when the class votes, the answer bounces */
+ .slide.on .pred .po{animation:mvPop .6s .22s cubic-bezier(.34,1.56,.64,1) backwards}
+ .slide.on .pred .po:nth-child(2){animation-delay:.32s}.slide.on .pred .po:nth-child(3){animation-delay:.42s}.slide.on .pred .po:nth-child(4){animation-delay:.52s}
+ .pred:has(.pvote.show) .po .pvh{animation:mvWave .9s ease-in-out 2;transform-origin:60% 90%}
+ .pred:has(.pvote.show) .po:nth-child(2) .pvh{animation-delay:.12s}.pred:has(.pvote.show) .po:nth-child(3) .pvh{animation-delay:.24s}.pred:has(.pvote.show) .po:nth-child(4) .pvh{animation-delay:.36s}
+ .pred .pvote.show{animation:mvBreath 1.4s .3s ease-in-out 2}
+ .pred:has(.pv.show) .po.ok{animation:mvBounce .8s .1s}
+ /* the database tool: each line is typed, a success pops, rows of a result fall in one after another */
+ .dbl.st.show code{animation:mvType .6s steps(24,end) backwards}
+ .dbm.ok.st.show b{display:inline-block;animation:mvPop .5s .15s backwards}
+ .slide.on .qtab tbody tr{animation:mvRow .4s cubic-bezier(.2,.8,.2,1) backwards}
+ .slide.on .qtab tbody tr:nth-child(2){animation-delay:.05s}.slide.on .qtab tbody tr:nth-child(3){animation-delay:.1s}.slide.on .qtab tbody tr:nth-child(4){animation-delay:.15s}
+ .slide.on .qtab tbody tr:nth-child(5){animation-delay:.2s}.slide.on .qtab tbody tr:nth-child(n+6){animation-delay:.25s}
+ .qtab td.cgood{animation:mvBounce .7s}
+ /* the bottom line arrives with a sheen; a solved activity glows */
+ .band.ans.st.show{background-image:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.85) 50%,transparent 65%);background-size:260% 100%;background-repeat:no-repeat;animation:mvSheen 1.2s .35s ease-out backwards}
+ .act.solved{animation:mvGlow 1.1s ease-out}
+ .srow.solved .so.ok,.pk.ok{animation:mvBounce .6s}
+ /* the tablet: tiles pop, the live dot pulses, bars grow one after another, the orphan tag shakes */
+ .slide.on .tki{animation:mvPop .55s .25s cubic-bezier(.34,1.56,.64,1) backwards}
+ .slide.on .tki:nth-child(2){animation-delay:.35s}.slide.on .tki:nth-child(3){animation-delay:.45s}.slide.on .tki:nth-child(4){animation-delay:.55s}
+ .tabh small::before{animation:mvLive 1.8s ease-out infinite}
+ .slide.on .tch:not(.st) .hb i{animation:mvW 1s .5s cubic-bezier(.3,.8,.3,1) backwards}
+ .slide.on .tch:not(.st) .hb:nth-child(2) i{animation-delay:.62s}.slide.on .tch:not(.st) .hb:nth-child(3) i{animation-delay:.74s}.slide.on .tch:not(.st) .hb:nth-child(4) i{animation-delay:.86s}.slide.on .tch:not(.st) .hb:nth-child(5) i{animation-delay:.98s}
+ .slide.on .tch:not(.st) .vb i{animation:mvH 1.1s .5s cubic-bezier(.3,.8,.3,1) backwards}
+ .slide.on .tch:not(.st) .vb:nth-child(2) i{animation-delay:.7s}.slide.on .tch:not(.st) .vb:nth-child(3) i{animation-delay:.9s}
+ .ttag.bad.st.show{animation:mvShake .6s .6s backwards}
+ /* Olaf's phone: messages arrive one by one */
+ .slide.on .phone .phm{animation:mvMsg .5s cubic-bezier(.34,1.56,.64,1) backwards;transform-origin:0 100%}
+ .slide.on .phone .phm:nth-child(1){animation-delay:.35s}.slide.on .phone .phm:nth-child(2){animation-delay:1s}.slide.on .phone .phm:nth-child(3){animation-delay:1.65s}
+ /* press clippings drop on the desk, and the headline gets marked */
+ .slide.on .clip{animation:mvDrop .7s .2s cubic-bezier(.2,.8,.2,1) backwards}
+ .slide.on .clip .clh{animation:mvMark .9s .85s ease-out backwards}
+ /* memes: the picture nods once it lands */
+ .slide.on .meme .mart{animation:mvWave 1s 1s ease-in-out}
+ /* flip tiles shimmer, as an invitation to click */
+ .flf{background-image:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%);background-size:320% 100%;background-repeat:no-repeat;background-position:130% 0}
+ .slide.on .fl:not(:has(.flm.show)) .flf{animation:mvSheen 1.6s ease-in-out infinite;animation-delay:calc(var(--fi,0) * .25s + 1s)}
+ .fli{transition:transform .9s cubic-bezier(.34,1.3,.5,1)}
+ /* part openers */
+ .slide.pd.on::before{animation:mvDrift 14s ease-in-out infinite}.slide.pd.on::after{animation:mvDrift 18s ease-in-out -7s infinite reverse}
+ .slide.pd.on .pd-num{animation:mvDigit 1.1s cubic-bezier(.2,.8,.2,1) backwards}
+ .slide.pd.on .pd-box li{animation:mvIn .5s .5s cubic-bezier(.2,.8,.2,1) backwards}
+ .slide.pd.on .pd-box li:nth-child(2){animation-delay:.6s}.slide.pd.on .pd-box li:nth-child(3){animation-delay:.7s}.slide.pd.on .pd-box li:nth-child(4){animation-delay:.8s}.slide.pd.on .pd-box li:nth-child(5){animation-delay:.9s}.slide.pd.on .pd-box li:nth-child(n+6){animation-delay:1s}
+ .slide.pd.on .pts{animation:mvPop .5s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i) * .09s + .15s)}
+ .slide.pd.on .pts.done::before,.slide.pd.on .pts.now::before{animation:mvGrowX .45s ease-out backwards;animation-delay:calc(var(--i) * .09s + .1s)}
+ .pdtrack .now i{animation:mvRing 1.7s ease-out 1s infinite}
+}
+@media print{.mvfx{display:none}.slide.pd::before,.slide.pd::after{display:none}}
