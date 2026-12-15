@@ -1,5 +1,5 @@
 # The course plan: (number, title, one-line description, funnel group, what students produce).
-# 15.12.2026: meeting 4 opened with the rest of the meeting 3 deck; meeting 5 holds what meeting 4 did not reach; the old 6 (database in the cloud) and 7 (from database to product) merged into 7, to keep 12 meetings.
+# 15.12.2026: meeting 4 opened with the rest of the meeting 3 deck; meeting 5 holds what meeting 4 did not reach; the old 6 (database in the cloud) and 7 (from database to product) merged into 7, to keep 12 meetings (Shay approved the merge on 15.12.2026).
 # Groups: a = understanding, b = data and queries, c = system and AI, d = seeing, controlling, telling.
 PLAN = [
     (1, 'מהתהליך העסקי לדף המערכת', 'תהליך עסקי ונקודות כשל, מנתון להחלטה, מבעיה לדרישה, ישויות ושאילתה ראשונה, עבודה עם עוזר AI, והודעה למנהל.', 'a', 'דף מערכת בעמוד אחד'),
