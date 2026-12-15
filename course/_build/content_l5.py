@@ -1,16 +1,17 @@
-# Meeting 5. What meeting 4 did not reach (it stopped after AVG, MIN and MAX on 14.12.2026), in the order the topics need each other:
-# grouping, joins (they walk the paths of the full diagram of meeting 4), and the decision.
+# Meeting 5. What meeting 4 did not reach (it stopped after AVG, MIN and MAX on 14.12.2026), in the order the topics need each other.
+# Opening: the journey map and Olaf's board (7 of 10 questions answered in meeting 4). Four parts: grouping; joining along the paths of
+# the full diagram of meeting 4; checking the number (LEFT JOIN, fan-out, control total); the decision. Review round 15.12.2026.
 # Every slide that moved keeps its id; activations are track H in the lab (acts_l5.py).
 import sqlite3 as _sq3
 LMETA = dict(date='', draft=True, title='לקבץ, לחבר טבלאות ולהחליט',
              h1=('לקבץ, לחבר טבלאות', 'ולהחליט'),
-             sub='ממשיכים מאיפה שמפגש 4 נעצר: מקבצים שורות לערימות, מחברים טבלאות לפי המסלולים בתרשים בלי לטעות, ובודקים שאילתה שכתב עוזר AI לפני שמחליטים לפיה. התוצר: עשר שאלות עם תשובות בדוקות.',
-             cover='קיבוץ, סינון קבוצות ושאילתה בתוך שאילתה; צירוף טבלאות, כינוי לטבלה, צירוף ששומר שורות, שורות שמוכפלות וסכום בקרה; שיעור המנות שחזרו בכל משמרת, בדיקה של שאילתה שכתב עוזר AI, והמשפט למנהל.',
+             sub='ממשיכים מאיפה שמפגש 4 נעצר: מקבצים שורות לערימות, מחברים טבלאות לפי המסלולים בתרשים, בודקים שהמספר שלם, ומחליטים. התוצר: הלוח של אולאף מלא, עשר שאלות עם תשובות בדוקות.',
+             cover='קיבוץ, סינון קבוצות ושאילתה בתוך שאילתה; צירוף טבלאות לפי המסלול בתרשים וכינוי לטבלה; צירוף ששומר שורות, שורות שמוכפלות, סכום בקרה ורשימת בדיקה; שיעור המנות שחזרו בכל משמרת, בדיקה של שאילתה שכתב עוזר AI, והמשפט למנהל.',
              next_h='מדרישה למערכת',
              next_t='במפגש 6 מחברים את כל מה שבנינו לשרשרת אחת: מסיפור משתמש, לטבלה, לשאילתה, למסך ולבדיקה. ורואים מה קורה כשחוליה אחת חסרה.')
 HAVE_END = ''
 LMETA['cover_meta'] = 'כל ההגדרות והדוגמאות, כל שאילתה עם התוצאה שלה, ההפעלות במסד, הפעילויות עם התשובות, דף עזר ורשימת בדיקה, תרגילים מסכמים עם פתרונות בסוף, ומילון המושגים.'
-SUMMARY_FIGS = {'c-group': 'קיבוץ: השורות מתחלקות לערימות, וכל ערימה הופכת לשורה אחת.', 'd-fan': 'שורות שמוכפלות בשקט: הספירה קופצת בלי שום הודעת שגיאה.'}
+SUMMARY_FIGS = {'a-wow': 'המסע של היום: לקבץ, לחבר, לבדוק ולהחליט, ולולאה שחוזרת לתקן כשהבדיקה נכשלת.', 'c-group': 'קיבוץ: השורות מתחלקות לערימות, וכל ערימה הופכת לשורה אחת.', 'd-fan': 'שורות שמוכפלות בשקט: הספירה קופצת בלי שום הודעת שגיאה.'}
 LAB = '../../lab/'
 
 
@@ -20,13 +21,13 @@ def SS(sid, h, body, kick=None, cls=''):
 
 def LABGO(missions, n=0, title='עכשיו במעבדה'):
     """Cards that open the lab on a mission. missions: (id, title, line)."""
-    cards = ''.join(f'<div class="labgo"><span class="le">🧪</span><div><b>{TX(mid + ". " + t)}</b><p>{TX(x)}</p></div><a class="abtn" href="{LAB}?m={mid}" target="_blank" rel="noopener">פותחים ←</a></div>' for mid, t, x in missions)
+    cards = ''.join(f'<div class="labgo"><span class="le">🧪</span><div><b>{TX(mid + ". " + t)}</b><p>{TX(x)}</p></div><a class="abtn" href="{LAB}?m={mid}" target="_blank" rel="noopener">פותחים במעבדה ←</a></div>' for mid, t, x in missions)
     if MODE == 'pdf':
         return '<ul class="pl">' + ''.join(f'<li><b>{TX(mid + ". " + t)}:</b> {TX(x)}</li>' for mid, t, x in missions) + '</ul>'
-    return ST(n, f'<div class="labs">{cards}</div>') if n else f'<div class="labs">{cards}</div>'
+    return ST(n, f'<div class="labs rows">{cards}</div>') if n else f'<div class="labs rows">{cards}</div>'
 
 
-THREAD_L = ['לקבץ', 'לחבר טבלאות', 'להחלטה']
+THREAD_L = ['לקבץ', 'לחבר טבלאות', 'לבדוק', 'להחליט']
 SART.update({'q-s5': '🧭'})
 
 AMUTA = set()
@@ -95,7 +96,7 @@ def RUN(aid):
     S(sid, a['title'], h, f'<div class="envs{" big" if big else ""}">{left}<div class="envr">{right}</div></div>', kick=KICK('🧪 הפעלה ' + aid), cls='envsl')
 
 
-for _f in 'abc':
+for _f in 'abcd':
     exec(R(f'content_l5{_f}.py'))
 
 # the practice slides are numbered in the order they appear

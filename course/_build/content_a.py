@@ -672,11 +672,12 @@ def DBTOOL(sid, title, h, question, steps, blocks, result, setup='', side=(), ta
 _CHEER = ['יפה מאוד.', 'בדיוק.', 'נכון, ממשיכים.', 'מצוין.', 'כל הכבוד.', 'נכון. אתם בכיוון.']
 
 
-def DRAG(aid, title, h, task, code, slots, extra=(), story=None, result=None, setup=None, expect='ok', rows=None, kind='sql', kick='גוררים ומשלימים', side=None, lab=None, grid='minmax(0,1.6fr) minmax(0,1fr)', res_left=None):
+def DRAG(aid, title, h, task, code, slots, extra=(), story=None, result=None, setup=None, expect='ok', rows=None, kind='sql', kick='גוררים ומשלימים', side=None, lab=None, grid='minmax(0,1.6fr) minmax(0,1fr)', res_left=None, pre=None):
     """Complete a statement (or a table) by dragging chips into the blanks, with hints that grow and encouragement.
     code: lines (kind 'sql') or one html string (kind 'html'), with blanks written ⟦a⟧, ⟦b⟧ ... in the order of slots.
     slots: (answer, hint 1, hint 2, why). extra: chips that do not belong. result: html shown when the statement is complete.
-    setup + expect (+ rows): the completed statement really runs in SQLite at build time, after setup, and must give expect."""
+    setup + expect (+ rows): the completed statement really runs in SQLite at build time, after setup, and must give expect.
+    pre: html under the code while the statement is incomplete (the data it reads, and a question to predict); the result takes its place."""
     keys = [chr(97 + i) for i in range(len(slots))]
     if kind == 'sql':
         full = '\n'.join(code)
@@ -699,7 +700,8 @@ def DRAG(aid, title, h, task, code, slots, extra=(), story=None, result=None, se
         st = (f'<p>{TX(story)}</p>' if story else '') + f'<p>{TX(task)}</p>'
         chips = '<p class="opts"><b>הקוביות:</b> ' + ' · '.join(f'<bdi dir="ltr">{_html.escape(c)}</bdi>' for c in sorted({s[0] for s in slots} | set(extra))) + '</p>'
         why = '<ol class="steps">' + ''.join(f'<li><b><bdi dir="ltr">{_html.escape(s[0])}</bdi></b>: {TX(s[3])}</li>' for s in slots) + '</ol>'
-        S(aid, title, h, f'<!--QV-->{st}{q}{chips}<!--/QV--><!--AV-->{st}{a}{why}' + (result or '') + '<!--/AV-->')
+        pq = f'<div class="dpre">{pre}</div>' if pre else ''
+        S(aid, title, h, f'<!--QV-->{st}{pq}{q}{chips}<!--/QV--><!--AV-->{st}{a}{why}' + (result or '') + '<!--/AV-->')
         return
     MAN.append(dict(kind='drag', id=aid + '-w', n=len(slots)))
     NACT[0] += 1
@@ -726,7 +728,8 @@ def DRAG(aid, title, h, task, code, slots, extra=(), story=None, result=None, se
     sidehtml = f'<div class="dside">{side}</div>' if side else ''
     labb = f'<a class="abtn ghost dlab" href="{lab}" target="_blank" rel="noopener">🧪 במעבדה</a>' if lab else ''
     resl = (not side) if res_left is None else res_left   # the result opens under the code, in the wide column, unless a side table sits there
-    body = (f'{st}<div class="act drag" id="{aid}-w" data-cheer="{esc("|".join(_CHEER))}"><div class="dgrid" style="grid-template-columns:{grid}"><div class="dleft">{sidehtml}{pane}{res if resl else ""}</div>'
+    prehtml = f'<div class="dpre">{pre}</div>' if pre else ''
+    body = (f'{st}<div class="act drag" id="{aid}-w" data-cheer="{esc("|".join(_CHEER))}"><div class="dgrid" style="grid-template-columns:{grid}"><div class="dleft">{sidehtml}{pane}{prehtml}{res if resl else ""}</div>'
             f'<div class="dright"><div class="tasktxt"><b>המשימה:</b> {TX(task)}</div><div class="dbank">{chips}</div>{"" if resl else res}'
             f'<div class="fbbar">גררו קובייה אל משבצת 1, או לחצו על קובייה.</div>'
             f'<div class="actbar">{RST}<button class="abtn ghost dhint">💡 רמז</button><button class="abtn ghost dgive">✋ השלימו לי</button>{labb}<span class="score">0 / {len(slots)}</span></div></div></div></div>')
