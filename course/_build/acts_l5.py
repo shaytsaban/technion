@@ -59,5 +59,13 @@ ACTS5 = [
                 dict(do='החליפו את `COUNT(*)` ב-`COUNT(DISTINCT o.order_id)`. הריצו.', sql='SELECT s.shift_date, s.part,\n  ROUND(SUM(oi.quantity * oi.price_paid) * 1.0 / COUNT(DISTINCT o.order_id), 2) AS avg_check\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN shifts s ON o.shift_id = s.shift_id\nGROUP BY s.shift_id;',
                      seen='160, 153.5 ו-191.33. בקרה: `160 × 6 = 960`, ההכנסה של חמישי בערב.')],
          done='שאילתה שרצה אינה בהכרח נכונה. בודקים מה נספר, ומאמתים מול מספר שכבר ידוע.'),
+    dict(id='H9', title='בדיקת קבלה לאריח', why='שלושה תנאים לאריח: שלוש משמרות, סכום השורות 29, ו״X מתוך Y״ ליד כל אחוז.',
+         predict='גרסה שמקבצת לפי ערב או צהריים: כמה שורות?',
+         open='SELECT s.shift_id, s.part,\n  COUNT(*) AS lines, SUM(oi.returned) AS returned,\n  ROUND(100.0 * SUM(oi.returned) / COUNT(*), 1) AS rate\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN shifts s ON o.shift_id = s.shift_id\nGROUP BY s.shift_id;',
+         steps=[dict(do='▶ הריצו את השאילתה כמו שהיא.', sql='SELECT s.shift_id, s.part,\n  COUNT(*) AS lines, SUM(oi.returned) AS returned,\n  ROUND(100.0 * SUM(oi.returned) / COUNT(*), 1) AS rate\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN shifts s ON o.shift_id = s.shift_id\nGROUP BY s.shift_id;',
+                     seen='שלוש משמרות. **ת1 ות3 עברו.**'),
+                dict(do='גרסת המפתח: מחקו את `s.shift_id,`, וקבצו לפי `s.part`. הריצו.', sql='SELECT s.part,\n  COUNT(*) AS lines, SUM(oi.returned) AS returned,\n  ROUND(100.0 * SUM(oi.returned) / COUNT(*), 1) AS rate\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN shifts s ON o.shift_id = s.shift_id\nGROUP BY s.part;',
+                     seen='שתי שורות: **ת1 נכשל**, שני הערבים התמזגו. ות2 עובר: `22 + 7 = 29`.')],
+         done='תנאי אחד שעבר אינו מספיק: כל תנאי תופס טעות אחרת.'),
 ]
 ACT5 = {a['id']: a for a in ACTS5}

@@ -409,7 +409,7 @@ def ACTM(a):
 
 
 TRACKS.append(dict(id='G', name='הפעלות מפגש 4', start='week', act=True, note='הפעלות קצרות על השבוע של הביסטרו: מריצים, משנים דבר אחד, ומריצים שוב.', missions=[ACTM(a) for a in ACTS4]))
-TRACKS.append(dict(id='H', name='הפעלות מפגש 5', start='week', act=True, note='הפעלות קצרות של מפגש 5: קיבוץ, צירופים, החשבונית, והשאילתה של עוזר ה-AI. מריצים, משנים דבר אחד, ומריצים שוב.', missions=[ACTM(a) for a in ACTS5]))
+TRACKS.append(dict(id='H', name='הפעלות מפגש 5', start='week', act=True, note='הפעלות קצרות של מפגש 5: קיבוץ, צירופים, החשבונית, השאילתה של עוזר ה-AI, ובדיקת קבלה לאריח. מריצים, משנים דבר אחד, ומריצים שוב.', missions=[ACTM(a) for a in ACTS5]))
 
 
 def norm(v):

@@ -1,17 +1,19 @@
 # Meeting 5. What meeting 4 did not reach (it stopped after AVG, MIN and MAX on 14.12.2026), in the order the topics need each other.
-# Opening: the journey map and Olaf's board (7 of 10 questions answered in meeting 4). Four parts: grouping; joining along the paths of
-# the full diagram of meeting 4; checking the number (LEFT JOIN, fan-out, control total); the decision. Review round 15.12.2026.
+# Opening: the journey map and Olaf's board (7 of 10 questions answered in meeting 4). Six parts: grouping; joining along the paths of
+# the full diagram of meeting 4; checking the number (LEFT JOIN, fan-out, control total); the decision; from the board to a screen
+# (user story, acceptance test, traceability); all or nothing (transactions). Parts 5 and 6 pulled forward from meeting 6 (15.12.2026).
 # Every slide that moved keeps its id; activations are track H in the lab (acts_l5.py).
 import sqlite3 as _sq3
-LMETA = dict(date='', draft=True, title='לקבץ, לחבר טבלאות ולהחליט',
-             h1=('לקבץ, לחבר טבלאות', 'ולהחליט'),
-             sub='ממשיכים מאיפה שמפגש 4 נעצר: מקבצים שורות לערימות, מחברים טבלאות לפי המסלולים בתרשים, בודקים שהמספר שלם, ומחליטים. התוצר: הלוח של אולאף מלא, עשר שאלות עם תשובות בדוקות.',
-             cover='קיבוץ, סינון קבוצות ושאילתה בתוך שאילתה; צירוף טבלאות לפי המסלול בתרשים וכינוי לטבלה; צירוף ששומר שורות, שורות שמוכפלות, סכום בקרה ורשימת בדיקה; שיעור המנות שחזרו בכל משמרת, בדיקה של שאילתה שכתב עוזר AI, והמשפט למנהל.',
-             next_h='מדרישה למערכת',
-             next_t='במפגש 6 מחברים את כל מה שבנינו לשרשרת אחת: מסיפור משתמש, לטבלה, לשאילתה, למסך ולבדיקה. ורואים מה קורה כשחוליה אחת חסרה.')
+LMETA = dict(date='', draft=True, title='לקבץ, לחבר, לבדוק ולהפוך למסך',
+             h1=('לקבץ, לחבר ולבדוק,', 'ולהפוך למסך'),
+             sub='ממשיכים מאיפה שמפגש 4 נעצר: מקבצים שורות לערימות, מחברים טבלאות לפי המסלולים בתרשים, בודקים שהמספר שלם, ומחליטים. אחר כך הלוח של אולאף הופך למסך: סיפור משתמש, תנאי קבלה, בדיקת קבלה ועקיבות. ובסוף: הזמנה נשמרת כולה, או לא נשמרת בכלל.',
+             cover='קיבוץ, סינון קבוצות ושאילתה בתוך שאילתה; צירוף טבלאות לפי המסלול בתרשים; צירוף ששומר שורות, שורות שמוכפלות, סכום בקרה ושני מקרים מהעולם; שיעור המנות שחזרו והמשפט למנהל; סיפור משתמש, תנאי קבלה בהינתן, כאשר, אז, בדיקת קבלה וטבלת עקיבות; עסקה עם BEGIN, COMMIT ו-ROLLBACK.',
+             next_h='מדרישה לתוכנית עבודה',
+             next_t='במפגש 6 המסך של אולאף הופך לתוכנית עבודה: מפרקים אותו למשימות, מחליטים מה נכנס לגרסה הראשונה ומה מחכה, ובודקים בדיקות קבלה שעוזר AI כתב.')
 HAVE_END = ''
 LMETA['cover_meta'] = 'כל ההגדרות והדוגמאות, כל שאילתה עם התוצאה שלה, ההפעלות במסד, הפעילויות עם התשובות, דף עזר ורשימת בדיקה, תרגילים מסכמים עם פתרונות בסוף, ומילון המושגים.'
-SUMMARY_FIGS = {'a-wow': 'המסע של היום: לקבץ, לחבר, לבדוק ולהחליט, ולולאה שחוזרת לתקן כשהבדיקה נכשלת.', 'c-group': 'קיבוץ: השורות מתחלקות לערימות, וכל ערימה הופכת לשורה אחת.', 'd-fan': 'שורות שמוכפלות בשקט: הספירה קופצת בלי שום הודעת שגיאה.'}
+SUMMARY_FIGS = {'a-wow': 'המסע של היום: שש תחנות, ולולאה שחוזרת לתקן כשהבדיקה נכשלת.', 'c-group': 'קיבוץ: 16 ההזמנות מתחלקות לערימות, וכל ערימה הופכת לשורה אחת.', 'd-left': 'צירוף ששומר שורות: מאיה נעלמת ב-JOIN, וחוזרת ב-LEFT JOIN עם 0.',
+                'd-fan': 'שורות שמוכפלות בשקט: שתי הזמנות של דנה הופכות לחמש שורות.', 'f-chain': 'עקיבות: מהסיפור, לתנאי הקבלה, לטבלאות, לשאילתה, לאריח ולבדיקה.', 'g-half': 'בלי עסקה: הזמנה שנשמרה חצי.'}
 LAB = '../../lab/'
 
 
@@ -27,7 +29,7 @@ def LABGO(missions, n=0, title='עכשיו במעבדה'):
     return ST(n, f'<div class="labs rows">{cards}</div>') if n else f'<div class="labs rows">{cards}</div>'
 
 
-THREAD_L = ['לקבץ', 'לחבר טבלאות', 'לבדוק', 'להחליט']
+THREAD_L = ['לקבץ', 'לחבר טבלאות', 'לבדוק', 'להחליט', 'מהלוח למסך', 'שלם או כלום']
 SART.update({'q-s5': '🧭'})
 
 AMUTA = set()
@@ -40,7 +42,8 @@ def AM(*ids):
 exec(R('content_bistro.py'))
 exec(R('content_g2.py'))
 exec(R('content_g4.py'))
-GL_LESSON = ['groupby', 'having', 'subquery', 'fk', 'join', 'talias', 'leftjoin', 'fanout', 'control']
+exec(R('content_g5.py'))
+GL_LESSON = ['groupby', 'having', 'subquery', 'fk', 'join', 'talias', 'leftjoin', 'fanout', 'control', 'story', 'accept', 'gwt', 'acctest', 'trace', 'orphan', 'tx', 'commit', 'rollback']
 W = WEEK()
 _AP = os.path.join(H, '..', '..', '..', 'private', 'amuta_solution.sql')
 AMUTA_DB = open(_AP, encoding='utf8').read() if os.path.exists(_AP) else None
@@ -96,7 +99,7 @@ def RUN(aid):
     S(sid, a['title'], h, f'<div class="envs{" big" if big else ""}">{left}<div class="envr">{right}</div></div>', kick=KICK('🧪 הפעלה ' + aid), cls='envsl')
 
 
-for _f in 'abcd':
+for _f in 'abcdefz':
     exec(R(f'content_l5{_f}.py'))
 
 # the practice slides are numbered in the order they appear

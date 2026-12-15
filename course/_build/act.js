@@ -132,3 +132,16 @@ $$('.drag').forEach(b=>{const slots=$$('.dslot',b),chips=$$('.dchip',b),fb=$('.f
  addEventListener('keydown',e=>{if(!ov)return;if(e.key==='Escape')close();e.stopImmediatePropagation();},true);
  addEventListener('message',e=>{if(e.data&&e.data.envClose)close();});
  window.__env={open,close,isOpen:()=>!!ov};})();
+
+
+/* kinetic stage (meeting 5 on): every card takes the state of the number of steps revealed so far; lines and captions show between two steps */
+$$('.kviz').forEach(v=>{const code=$('.qcode',v),steps=$$('.qstep',v),cards=$$('.kc',v),marks=$$('[data-ks]',v);
+ const S=cards.map(c=>JSON.parse(c.dataset.s));cards.forEach((c,i)=>{c.__k=(S[i][0]&&S[i][0][2])||'';});
+ const sync=()=>{const k=steps.filter(s=>s.classList.contains('show')).length;
+  cards.forEach((c,i)=>{const a=S[i][Math.min(k,S[i].length-1)];
+   if(c.__k)c.__k.split(' ').filter(Boolean).forEach(x=>c.classList.remove(x));
+   if(!a){c.classList.add('kh');c.__k='';return;}
+   c.classList.remove('kh');c.style.transform='translate('+a[0]+'px,'+a[1]+'px) rotate('+(a[3]||0)+'deg)';c.__k=a[2]||'';
+   c.__k.split(' ').filter(Boolean).forEach(x=>c.classList.add(x));});
+  marks.forEach(m=>{const r=m.dataset.ks.split(',').map(Number);m.classList.toggle('kon',k>=r[0]&&k<r[1]);});};
+ const opt={attributes:true,subtree:true,attributeFilter:['class']};const mo=new MutationObserver(()=>{mo.disconnect();sync();mo.takeRecords();mo.observe(code,opt);});mo.observe(code,opt);sync();v.__ksync=sync;});

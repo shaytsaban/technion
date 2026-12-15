@@ -216,7 +216,7 @@ html = f"""<!doctype html>
 </ol></div>
 </article>
 <article class="lec" id="lesson-5">
-<div class="lec-head"><div class="lec-n">5</div><div><h3>לקבץ, לחבר טבלאות ולהחליט <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(5)} · {n(5)} שעות · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
+<div class="lec-head"><div class="lec-n">5</div><div><h3>לקבץ, לחבר, לבדוק ולהפוך למסך <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(5)} · {n(5)} שעות · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
 <div class="lec-body">
 <div><h4>מה עושים במפגש</h4><ul class="learn">
 <li>ממשיכים מנקודת העצירה של מפגש {n(4)}: הלוח של אולאף, שבע שאלות שנענו ושלוש פתוחות</li>
@@ -225,18 +225,20 @@ html = f"""<!doctype html>
 <li>חלק {n(3)}, לבדוק: LEFT JOIN, שורות שמוכפלות בשקט, סכום בקרה ורשימת בדיקה לכל שאילתה</li>
 <li>חלק {n(4)}, להחליט: באיזו משמרת חוזרות יותר מנות, ובדיקה של שאילתה שכתב עוזר AI</li>
 <li>התוצר: הלוח של אולאף מלא, עשר שאלות עם תשובות בדוקות</li>
+<li>חלק {n(5)}, מהלוח למסך: סיפור משתמש, תנאי קבלה בתבנית בהינתן, כאשר, אז, בדיקת קבלה וטבלת עקיבות</li>
+<li>חלק {n(6)}, שלם או כלום: הזמנה שנשמרה חצי, ועסקה עם BEGIN, COMMIT ו-ROLLBACK</li>
 </ul>
 <div class="rec1" id="rec-5"><h4>הקלטת המפגש</h4>{rec(5, True)}</div>
 </div>
 <div><h4>חומרי המפגש</h4>
 <div class="grp"><h5>1. במפגש</h5><div class="links">
-<a class="lk p" href="lectures/lecture-5/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[5])} שקפים ו-{n(AK[5])} פעילויות בארבעה חלקים: כל שאילתה רצה באמת, הפעלה קצרה במסד אחרי כל נושא, ופעילויות גרירה עם הנתונים ליד השאילתה.</span></span></a>
-<a class="lk p" href="lab/?m=H1" target="_blank" rel="noopener"><span class="e">⚡</span><span><b>הפעלות במסד: מסלול ״הפעלות מפגש 5״</b><span class="d">שמונה הפעלות קצרות, לפי הסדר של המצגת: קיבוץ, צירופים, החשבונית, והשאילתה של עוזר ה-AI. בכיתה, המרצה מכריז על מספר ההפעלה.</span></span></a>
+<a class="lk p" href="lectures/lecture-5/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[5])} שקפים ו-{n(AK[5])} פעילויות בשישה חלקים: כל שאילתה רצה באמת, תמונות שזזות קליק אחר קליק, סקר ידיים לפני כל הרצה, שלושה מקרים אמיתיים מהעולם, והפעלה קצרה במסד אחרי כל נושא.</span></span></a>
+<a class="lk p" href="lab/?m=H1" target="_blank" rel="noopener"><span class="e">⚡</span><span><b>הפעלות במסד: מסלול ״הפעלות מפגש 5״</b><span class="d">תשע הפעלות קצרות, לפי הסדר של המצגת: קיבוץ, צירופים, החשבונית, השאילתה של עוזר ה-AI, ובדיקת קבלה לאריח. בכיתה, המרצה מכריז על מספר ההפעלה.</span></span></a>
 <a class="lk p" href="lab/?m=F7" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>מעבדת SQL: מסלול ״השאלות של אולאף״</b><span class="d">F7 עד F12: הסיכומים, הצירופים והבדיקות, על אותו שבוע של הזמנות.</span></span></a>
 <a class="lk s" href="lectures/lecture-5/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד: הגדרות, כל שאילתה עם התוצאה שלה, ההפעלות, הפעילויות עם התשובות, ומילון מושגים.</span></span></a>
 </div></div>
 <div class="grp"><h5>2. תרגול</h5><div class="links">
-<a class="lk p" href="lectures/lecture-5/presentation.html#q-open"><span class="e">✍️</span><span><b>תרגילים מסכמים, בתוך המצגת</b><span class="d">שבע משימות על המסד של עמותת ״יד שנייה״, מהקל אל הקשה, עם הסבר לכל תשובה.</span></span></a>
+<a class="lk p" href="lectures/lecture-5/presentation.html#q-open"><span class="e">✍️</span><span><b>תרגילים מסכמים, בתוך המצגת</b><span class="d">תשע משימות על המסד של עמותת ״יד שנייה״, מהקל אל הקשה, עם הסבר לכל תשובה.</span></span></a>
 </div></div>
 </div>
 </div>
