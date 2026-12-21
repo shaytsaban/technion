@@ -102,6 +102,11 @@ def RUN(aid):
 for _f in 'abcdefz':
     exec(R(f'content_l5{_f}.py'))
 
+# the production line (c-pipe) shows the order before the class is asked to order the clauses (c-ord), pedagogy review 21.12.2026
+_ix = {x['id']: i for i, x in enumerate(SL)}
+if 'c-pipe' in _ix and 'c-ord' in _ix and _ix['c-pipe'] > _ix['c-ord']:
+    SL.insert(_ix['c-ord'], SL.pop(_ix['c-pipe']))
+
 # the practice slides are numbered in the order they appear
 _k = 0
 for _s in SL:

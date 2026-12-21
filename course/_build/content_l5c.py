@@ -45,6 +45,16 @@ DBTOOL('d-lsql', 'כל המלצרים, גם מי שלא לקח הזמנה', 'צ�
                          {'hide': [0, 1, 2, 3, 4], 1: {'show': [0, 1, 2, 3, 4]}, 2: {'show': [0, 1, 2, 3, 4], 'cw': [[4, 1]]}, 3: {'show': [0, 1, 2, 3, 4], 'cw': [[4, 1]], 'cg': [[4, 2]]}, 4: {'show': [0, 1, 2, 3, 4], 'cols': [2]}}, {'sub': 'מה שחזר'})],
        grid='minmax(0,0.85fr) minmax(0,1.45fr)')
 RUN('H5')
+DBTOOL('d-none', 'מי בלי אף התאמה? LEFT JOIN ו-IS NULL', 'צעד 3: מוצאים את מי שאין לו אף התאמה',
+       'אולאף שואל: איזה מלצר לא לקח השבוע אף הזמנה? הפעם לא סופרים. מחפשים את מי שנשאר בלי התאמה.',
+       ['`FROM waiters LEFT JOIN orders`: **17 שורות.** 16 הזמנות, ועוד שורה אחת של מאיה, עם NULL במקום הזמנה.',
+        'מוסיפים `WHERE orders.order_id IS NULL`: נשארת רק השורה שאין לה הזמנה. **מאיה.**',
+        '🙋 ומה אם במקום `IS NULL` נכתוב סימן שוויון, `orders.order_id = NULL`? **אף שורה.** NULL אינו ערך, ולכן אינו שווה לשום דבר. זה הכלל ממפגש 4.'],
+       [dict(lines=[(1, 'SELECT COUNT(*)'), (1, 'FROM waiters'), (1, 'LEFT JOIN orders ON orders.waiter_id = waiters.waiter_id;')], run=1, he='17 שורות.', rows=[['17']]),
+        dict(lines=[(2, 'SELECT waiters.name'), (2, 'FROM waiters'), (2, 'LEFT JOIN orders ON orders.waiter_id = waiters.waiter_id'), (2, 'WHERE orders.order_id IS NULL;')], run=2, he='שורה אחת: מאיה.', rows=[['מאיה']]),
+        dict(lines=[(3, 'SELECT waiters.name'), (3, 'FROM waiters'), (3, 'LEFT JOIN orders ON orders.waiter_id = waiters.waiter_id'), (3, 'WHERE orders.order_id = NULL;')], run=3, he='אף שורה. אין שגיאה.', rows=[])],
+       '**LEFT JOIN שומר את כולם, ו-IS NULL משאיר רק את מי שאין לו התאמה.** זו הדרך לשאול ״מי לא״: מי לא הזמין, איזו מנה לא נמכרה.',
+       setup=W, grid='minmax(0,0.8fr) minmax(0,1.5fr)', kick='רואים את זה במסד, קליק אחר קליק')
 DRAG('d-d2', 'איזו מנה לא הוזמנה?', 'פעילות: איזו מנה אף אחד לא הזמין?',
      'השלימו את השאילתה שמחזירה מנות שאין להן אף שורת הזמנה.',
      ['SELECT dishes.name', 'FROM dishes', '⟦a⟧ order_items', '  ON order_items.dish_id = dishes.dish_id', 'WHERE order_items.item_id ⟦b⟧ ⟦c⟧;'],
@@ -71,7 +81,7 @@ for i, (it, o) in enumerate(_FI):
     _FL.append((152, y + 23, 612, _FO[o] + 23, 2, 'grey', 3))
     _FC.append((f'<span>{o}</span><small>26</small>', [(612, _FO[o], 'kp3 kh')] * 3 + [(340, y, 'kp3'), (340, y, 'kbad')], 'ko'))
 _FC += [('5<small>COUNT(*)</small>', [None] * 4 + [(500, 100, 'kbad')], 'kbadge'), ('2<small>הזמנות</small>', [None] * 4 + [(500, 196, 'kok')], 'kbadge')]
-KIN('d-fan', 'שורות שמוכפלות בשקט', 'צעד 3: שורות שמוכפלות בשקט',
+KIN('d-fan', 'שורות שמוכפלות בשקט', 'צעד 4: שורות שמוכפלות בשקט',
     'דוח אחד לכל מלצר: הזמנות וכסף. הכסף בשורות ההזמנה, ולכן מצרפים גם אותן. מסתכלים על דנה בשישי בערב.',
     ['לדנה שתי הזמנות בשישי בערב: 1211 ו-1214.', 'מצרפים את שורות ההזמנה: ב-1211 **שלוש** מנות, וב-1214 **שתיים.**',
      'אחרי הצירוף, כל הזמנה מופיעה פעם אחת **לכל מנה שלה:** חמש שורות.', '`COUNT(*)` סופר חמש. אבל לדנה שתי הזמנות, לא חמש. **אין שום הודעת שגיאה.**'],
@@ -79,7 +89,7 @@ KIN('d-fan', 'שורות שמוכפלות בשקט', 'צעד 3: שורות שמ�
     lines=_FL, hh=338,
     marks=[(612, 298, 128, 34, 'orders', 1, 'kcap'), (24, 298, 128, 34, 'order_items', 2, 'kcap', 3), (190, 298, 280, 34, 'אחרי הצירוף: 5 שורות', 3, 'kcap')],
     pdf=FINAL('אחרי הצירוף', ['order_id', 'item_id'], [[o, it] for it, o in _FI], {}), kick='שגיאה שקטה, קליק אחר קליק')
-DBTOOL('d-fsql', 'הדוח המשולב, ותיקון הספירה', 'צעד 4: הדוח המשולב, עם הספירה הנכונה',
+DBTOOL('d-fsql', 'הדוח המשולב, ותיקון הספירה', 'צעד 5: הדוח המשולב, עם הספירה הנכונה',
        'הזמנות וכסף לכל מלצר, בשאילתה אחת. קודם בטעות, אחר כך מתוקן.',
        ['הצירוף: הזמנות, מלצרים, ושורות ההזמנה. `COUNT(*)` סופר שורות הזמנה, לא הזמנות.', 'מריצים: **11, 4, 10, 4.** סך הכול 29. אבל במסד יש רק 16 הזמנות.',
         'התיקון: `COUNT(DISTINCT orders.order_id)`, ״ספרו מספרי הזמנה **שונים**״. כל הזמנה נספרת פעם אחת.',
@@ -89,7 +99,7 @@ DBTOOL('d-fsql', 'הדוח המשולב, ותיקון הספירה', 'צעד 4: 
         dict(lines=[(3, 'SELECT waiters.name, COUNT(DISTINCT orders.order_id) AS orders_n,'), (3, '       SUM(quantity * price_paid) AS revenue'), (3, 'FROM orders'), (3, _J_ON),
                     (3, 'JOIN order_items ON order_items.order_id = orders.order_id'), (3, 'GROUP BY waiters.waiter_id;')], run=4, he='7, 2, 5, 2.',
              rows=[['יוסי', '7', '948'], ['יוסי', '2', '384'], ['דנה', '5', '1090'], ['עומר', '2', '300']])],
-       '**DISTINCT מתקן את הספירה של הצד ״אחד״.** ומה שתפס את הטעות הוא לא השאילתה, אלא החיבור: 29 במקום 16.',
+       '**DISTINCT מתקן ספירה, לא סכום:** `SUM(DISTINCT ...)` היה נותן ליוסי 746 במקום 948. והחיבור תפס את הטעות: 29 במקום 16.',
        setup=W, grid='minmax(0,0.8fr) minmax(0,1.5fr)')
 _BL, _BR, _BY, _DY = 40, 506, 120, 44
 KIN('d-scale', 'מאזניים: 29 מול 16', 'שני חישובים של אותו מספר, על מאזניים',
