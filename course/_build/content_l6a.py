@@ -1,77 +1,57 @@
-# Meeting 6, part 1: all or nothing, taught again slowly. One idea per slide, in this order:
-# 1 the problem (every command is saved at once), 2 the idea (a private draft with two buttons, a picture before any SQL word),
-# 3 the three words (BEGIN, COMMIT, ROLLBACK), 4 who sees what (four scenarios, tables from a real database with two connections),
-# 5 who decides, 6 practice. The numbers in the scenario tables are produced by running the script on a real SQLite file at build time.
+# Meeting 6, part 1: all or nothing, taught slowly (Shay, 22.12: many students did not understand). One thing per slide.
+# First an everyday case, then the problem, then a picture without SQL, then each command alone, with the two screens beside it.
+exec(R('txlib.py'))
 
-opener(1, 'חוב קטן: שלם או כלום', 'לפני הסיפור של היום סוגרים נושא אחד מהמפגש הקודם: איך הזמנה לא נשמרת חצי.',
-       ['מה קורה כשכל פקודה נשמרת מיד', 'טיוטה פרטית: לשלוח או למחוק', 'BEGIN, COMMIT ו-ROLLBACK', 'ארבעה מקרים בטבלה אחת'], 10)
+opener(1, 'COMMIT ו-ROLLBACK, לאט', 'שתי מילים שלא היו ברורות. היום בונים אותן מהתחלה, בלי למהר: קודם בלי מחשב, ואחר כך פקודה אחת בכל שקף.',
+       ['למה צריך את זה: כסף שנעלם באמצע', 'טיוטה: הרעיון, בלי שום פקודה', 'BEGIN ו-COMMIT, צעד אחר צעד, על שני מסכים', 'ROLLBACK, צעד אחר צעד', 'מלכודות, מי מחליט, ותרגול'], 75,
+       note='**איך עובדים בחלק הזה:** בכל צעד שואלים קודם ״מה רואה המטבח?״, מחכים לתשובה, ורק אז לוחצים.')
 
-# ------------------------------------------------------------------ the real database behind the tables
-_IO6 = "INSERT INTO orders (order_id, table_no, waiter_id, shift_id, opened_at) VALUES (1217, 4, 26, 3, '2026-11-27 21:15')"
-_II6 = lambda i, d, q, p: f"INSERT INTO order_items (item_id, order_id, dish_id, quantity, price_paid) VALUES ({i}, 1217, {d}, {q}, {p})"
-_CMD = {'begin': 'BEGIN', 'order': _IO6, 'pasta': _II6(30, 1, 1, 62), 'salad0': _II6(31, 2, 0, 44), 'salad': _II6(31, 2, 1, 44), 'fish': _II6(32, 3, 1, 96), 'commit': 'COMMIT', 'rollback': 'ROLLBACK'}
-_LBL = {'begin': '`BEGIN`', 'order': 'הזמנה 1217', 'pasta': 'פסטה × 1', 'salad0': 'סלט × 0', 'salad': 'סלט × 1', 'fish': 'דג × 1', 'commit': '`COMMIT`', 'rollback': '`ROLLBACK`', 'crash': 'הטאבלט נכבה', 'skip': 'דג × 1'}
-_STT = {'begin': '✔ נפתחה עסקה', 'commit': '✔ נשמר', 'rollback': '✔ בוטל', 'crash': '⚡ החיבור נפסק', 'skip': 'לא נשלחה: הטאבלט נתקע'}
-_CNT = {0: 'הזמנה בלי מנות', 1: 'הזמנה ומנה אחת', 2: 'הזמנה ושתי מנות', 3: 'הזמנה ושלוש מנות'}
+# ------------------------------------------------------------------ A. why, without a computer
+_BAL = lambda r, a, m=None: MINI(['חשבון', 'יתרה (ש״ח)'], [['רינה', r], ['עמית', a]], marks=m or {})
+SS('t-bank1', 'רינה מעבירה לעמית 500 ש״ח',
+   P('העברה אחת בעיניים שלנו. **במסד הנתונים אלה שתי פעולות נפרדות.**') +
+   ROW(CARD('<b class="ct">1️⃣ להוריד</b>' + P('500 ש״ח מהחשבון של רינה'), 2), CARD('<b class="ct">2️⃣ להוסיף</b>' + P('500 ש״ח לחשבון של עמית'), 3)) +
+   ST(1, '<small class="ttl">לפני ההעברה</small>' + _BAL('1,000', '200'), cls='mid'), kick='מתחילים בלי SQL')
 
+SS('t-bank2', 'אחרי הפעולה הראשונה בלבד',
+   P('ההורדה בוצעה. ההוספה עוד לא. **שאלה לכיתה: כמה כסף יש עכשיו לשניהם יחד?**') +
+   ROW('<small class="ttl">לפני: 1,200 ביחד</small>' + _BAL('1,000', '200'),
+       ST(1, '<small class="ttl">באמצע: 700 ביחד</small>' + _BAL('500', '200', {(0, 1): 'r'}))) +
+   BAND('dg', '**500 ש״ח לא נמצאים בשום חשבון.** לרגע אחד זה בסדר, אם הפעולה השנייה תגיע.', 2), kick='הרגע המסוכן')
 
-def _SIM(keys):
-    """Runs the script on a real SQLite file. Two connections: the tablet (me) and the kitchen screen (everyone else)."""
-    f = os.path.join(_tf.mkdtemp(), 'b.db')
-    c = _sq3.connect(f, isolation_level=None); c.executescript(W); c.close()
-    me = _sq3.connect(f, isolation_level=None); kit = _sq3.connect(f, isolation_level=None)
-    cn = lambda x: (x.execute('SELECT COUNT(*) FROM orders WHERE order_id = 1217').fetchone()[0], x.execute('SELECT COUNT(*) FROM order_items WHERE order_id = 1217').fetchone()[0])
-    out, last = [], (0, 0)
-    for k in keys:
-        if k == 'crash':
-            me.close(); me = None; out.append(dict(k=k, ok=True, me=None, kit=cn(kit)))
-        elif k == 'skip':
-            out.append(dict(k=k, ok=True, me=cn(me), kit=cn(kit)))
-        else:
-            try:
-                me.execute(_CMD[k]); ok = True
-            except _sq3.Error as e:
-                assert 'quantity >= 1' in str(e), e; ok = False
-            out.append(dict(k=k, ok=ok, me=cn(me), kit=cn(kit)))
-    kit.close()
-    if me: me.close()
-    return out
+PREDICT('t-bank3', 'והחשמל נופל בדיוק עכשיו', 'אחרי ההורדה מרינה, לפני ההוספה לעמית, המחשב נכבה. אם כל פעולה נשמרת לבד, מה נשאר במסד?',
+        ['לרינה 500, לעמית 200', 'לרינה 1,000, לעמית 200', 'לרינה 500, לעמית 700'], 0,
+        'ההורדה כבר נשמרה. ההוספה לא קרתה. **500 ש״ח נעלמו,** ואף אחד לא קיבל הודעה. רינה תתקשר לבנק, ועמית יגיד שלא קיבל.')
 
+SS('t-bank4', 'מה היינו רוצים שיקרה?',
+   TV(['מה קרה', 'רינה', 'עמית', 'מקובל?'], [['שתי הפעולות הצליחו', '500', '700', 'g|✔ הכסף עבר'],
+                                             ['אף פעולה לא נשמרה', '1,000', '200', 'g|✔ אפשר לנסות שוב'],
+                                             ['רק אחת נשמרה', '500', '200', 'r|✘ כסף נעלם']]) +
+   ST(4, TX('**יש רק שני מצבים מותרים: הכול, או כלום.** מה שאסור הוא האמצע. על זה בדיוק אחראיות שתי המילים של היום.'), cls='band dg'), kick='הדרישה')
 
-def _cnt(c):
-    return 'לא רלוונטי' if c is None else ('כלום' if c == (0, 0) else _CNT[c[1]])
-
-
-def TV(head, rows, n0=1):
-    """A table whose rows appear one per click. A cell that starts with g| r| y| is tinted green, red or yellow."""
-    h = ''.join(f'<th>{TX(x)}</th>' for x in head)
-    def cell(c):
-        m = re.match(r'^([gry])\|(.*)$', c, re.S)
-        return f'<td class="{m.group(1)}">{TX(m.group(2))}</td>' if m else f'<td>{TX(c)}</td>'
-    b = ''.join(f'<tr class="st" data-n="{(n0 + i) * 10}">' + ''.join(cell(c) for c in r) + '</tr>' for i, r in enumerate(rows))
-    return f'<table class="tbl2 tv"><tr>{h}</tr>{b}</table>'
-
-
-def _rows(script, draft):
-    sim = _SIM(script)
-    rows = []
-    for key, r in zip(script, sim):
-        stt = _STT.get(key, '✔ עברה' if r['ok'] else 'r|✘ נעצרה: הכמות חייבת להיות 1 לפחות')
-        kit = r['kit']
-        rows.append([_LBL[key], stt, ('r|' if kit != (0, 0) else '') + _cnt(kit)])
-    return rows, sim
-
-
-def _LEG(draft):
-    return '<div class="tvleg"><span class="r">המטבח רואה חצי הזמנה</span></div>'
-
+SS('t-order4', 'בביסטרו: הזמנה אחת, ארבע כתיבות',
+   P('הזמנה 1217 נראית כמו דבר אחד. **במסד היא ארבע שורות, ארבע פקודות:**') +
+   TV(['פקודה', 'לאיזו טבלה', 'מה נכתב'], [['1', '`orders`', 'שולחן 4, מלצרית דנה'], ['2', '`order_items`', 'פסטה × 1'], ['3', '`order_items`', 'סלט × 1'], ['4', '`order_items`', 'דג × 1']]) +
+   ST(5, TX('בין פקודה לפקודה יש רגע. **ברגע הזה יכול לקרות משהו:** רשת נופלת, טאבלט נכבה, כלל במסד עוצר שורה.'), cls='band trap'), kick='אותה בעיה, אצלנו')
 
 _rows0, _sim0 = _rows(['order', 'pasta', 'salad0', 'skip'], False)
 assert _sim0[-1]['kit'] == (1, 1)
-SS('t-q1', 'בלי עסקה: מה המטבח רואה אחרי כל פקודה',
-   P('אותו סיפור, שורה אחר שורה. מסתכלים על העמודה האחרונה: מה מופיע על מסך המטבח.') + TV(['הפקודה', 'מה קרה', 'מה המטבח רואה'], _rows0) + _LEG(False) +
-   ST(5, TX('**בלי עסקה, כל פקודה נשמרת ברגע שהיא עוברת.** לזה קוראים [[autocommit|שמירה אוטומטית]]. פקודה שנשמרה אי אפשר למשוך, ולכן המטבח מקבל חצי הזמנה.'), cls='band dg'),
+SS('t-q1', 'ומה קורה היום, אם לא עושים כלום',
+   P('הפעם דנה טעתה, וכתבה בסלט כמות 0. מסתכלים על העמודה האחרונה.') + TV(['הפקודה', 'מה קרה', 'מה המטבח רואה'], _rows0) + _LEG(False) +
+   ST(5, TX('**בלי לבקש אחרת, כל פקודה נשמרת ברגע שהיא עוברת.** לזה קוראים [[autocommit|שמירה אוטומטית]]. פקודה שנשמרה אי אפשר למשוך.'), cls='band dg'),
    kick='הבעיה')
+
+SS('t-cost', 'כמה עולה חצי הזמנה?',
+   '<div class="tx3">' + ''.join(ST(1 + i, f'<code>{a}</code><b>{TX(b)}</b><small>{TX(c)}</small>', cls='txc ' + k) for i, (a, b, c, k) in enumerate([
+       ('🍳', 'המטבח', 'מכין פסטה אחת, ולא יודע שחסרות שתי מנות.', 't3'),
+       ('🧾', 'הקופה', 'החשבון יוצא חסר, או שהמלצרית ממציאה אותו מהזיכרון.', 't3'),
+       ('🙍', 'השולחן', 'שניים מחכים, אחד אוכל. ערב שלא יחזרו אליו.', 't3')])) + '</div>' +
+   BAND('dg', '**זו לא תקלה טכנית. זו טעות עסקית, שהמערכת ייצרה.** המסד עשה בדיוק מה שביקשו ממנו.', 4), kick='למה למנהל אכפת')
+
+SS('t-life', 'את הרעיון אתם כבר מכירים',
+   TV(['איפה', 'עובדים בטיוטה', '״בצעו״', '״בטלו״'], [['✉️ דוא״ל', 'כותבים הודעה', 'שלח', 'מחק טיוטה'], ['🛒 קנייה באתר', 'מוסיפים לסל', 'אשר הזמנה', 'רוקן סל'],
+                                                     ['📝 מסמך', 'עורכים', 'שמור', 'סגור בלי לשמור']]) +
+   ST(4, TX('בשלושתם: עד שלוחצים ״בצעו״, **אף אחד אחר לא רואה,** ואפשר לוותר על הכול. במסד הנתונים זה אותו דבר.'), cls='band tip'), kick='מהחיים')
 
 # ------------------------------------------------------------------ 2. the idea, as a picture, before any SQL word
 _Y6 = [60, 118, 176, 234]
@@ -92,37 +72,182 @@ KIN('t-draft', 'הרעיון: טיוטה פרטית, ושני כפתורים', '
     pdf=TABLE(['שלב', 'הטיוטה של דנה', 'המטבח'], [['פותחים טיוטה', 'ריקה', 'ריק'], ['אחרי ההזמנה והפסטה', 'הזמנה ומנה אחת', 'ריק'], ['אחרי הסלט והדג', 'הזמנה ושלוש מנות', 'ריק'], ['אחרי ״שלח למטבח״', 'ריקה', 'הזמנה ושלוש מנות']]),
     kick='תמונה, בלי שום פקודה')
 
-SS('t-names', 'עכשיו נותנים שמות: BEGIN, COMMIT, ROLLBACK',
-   ROW(DEF('[[tx|עסקה]] (Transaction)', 'הזמן שבין פתיחת הטיוטה לבין שליחה או מחיקה שלה: כל הפקודות שבו נשמרות יחד, או לא נשמרות בכלל.', 'הזמנה 1217 ושלוש המנות שלה, מ-`BEGIN` ועד `COMMIT`.', 1),
-       PIC('✉️', 'כמו טיוטה של הודעה', 'כותבים, ורק כשלוחצים ״שלח״ ההודעה יוצאת. מוחקים את הטיוטה, ואף אחד לא ראה אותה.', 2)) +
-   '<div class="tx3">' + ''.join(ST(3 + i, f'<code dir="ltr">{a}</code><b>{TX(b)}</b><small>{TX(c)}</small>', cls='txc ' + k) for i, (a, b, c, k) in enumerate([
-       ('BEGIN', 'פותחים טיוטה', 'מעכשיו כל פקודה נכנסת לטיוטה. רק מי שכתב אותה רואה אותה.', 't1'),
-       ('COMMIT', 'שולחים את הטיוטה', 'כל מה שבטיוטה נשמר במסד, יחד, וכולם רואים אותו.', 't2'),
-       ('ROLLBACK', 'מוחקים את הטיוטה', 'כל מה שבטיוטה נמחק. המסד נשאר בדיוק כמו לפני BEGIN.', 't3')])) + '</div>' +
-   BAND('tip', 'כל עסקה נגמרת באחד משניים: [[commit|COMMIT]] או [[rollback|ROLLBACK]]. את הפתיחה עושה [[begin|BEGIN]].', 6), kick='שלוש מילים')
 
-# ------------------------------------------------------------------ 4. four cases, one table (every result from the real database)
-def _END(script):
-    return _SIM(script)[-1]['kit']
+# ------------------------------------------------------------------ B. the words, then each command alone with two screens
+SS('t-three', 'שלוש פקודות, שלושה כפתורים',
+   '<div class="tx3">' + ''.join(ST(1 + i, f'<code dir="ltr">{a}</code><b>{TX(b)}</b><small>{TX(c)}</small>', cls='txc ' + k) for i, (a, b, c, k) in enumerate([
+       ('BEGIN', 'פתח טיוטה', 'מכאן והלאה, מה שאני כותבת עוד לא סופי.', 't1'),
+       ('COMMIT', 'בצע', 'כל מה שבטיוטה נשמר, יחד, וכולם רואים.', 't2'),
+       ('ROLLBACK', 'בטל', 'כל מה שבטיוטה נזרק. כאילו לא התחלתי.', 't3')])) + '</div>' +
+   BAND('tip', 'מה שבין `BEGIN` לבין `COMMIT` או `ROLLBACK` נקרא [[tx|עסקה]] (Transaction). **לעסקה יש התחלה אחת, וסוף אחד.**', 4), kick='השמות')
+
+_NM = {1: 'פסטה', 2: 'סלט', 3: 'דג'}
 
 
-_C4 = [(['begin', 'order', 'pasta', 'salad', 'fish', 'commit'], 'כל הפקודות עברו', '`COMMIT`', (1, 3)),
-       (['begin', 'order', 'pasta', 'salad0', 'rollback'], 'הסלט נעצר', '`ROLLBACK`', (0, 0)),
-       (['begin', 'order', 'pasta', 'salad0', 'commit'], 'הסלט נעצר', '`COMMIT`, בטעות', (1, 1)),
-       (['begin', 'order', 'pasta', 'crash'], 'הטאבלט נכבה באמצע', 'שום דבר', (0, 0))]
-for k, _, _, want in _C4: assert _END(k) == want, (k, _END(k))
-SS('t-four', 'ארבעה מקרים, טבלה אחת',
-   TV(['מה קרה בדרך', 'מה נשלח בסוף', 'מה המטבח רואה'],
-      [[w, c, ('g|' if e == (1, 3) else ('r|' if e != (0, 0) else '')) + _cnt(e)] for k, w, c, e in _C4]) +
-   ST(5, TX('**הכלל:** הכול עבר, שולחים `COMMIT`. משהו נעצר, שולחים `ROLLBACK`. המסד לא מחליט לבד: **התוכנית מחליטה.** ועסקה שלא נסגרה, המסד מבטל.'), cls='band dg'),
-   kick='מי רואה מה בסוף')
+def _SNAP(keys):
+    """After every command: the rows of order 1217 as the tablet sees them, and as the kitchen (another connection) sees them."""
+    f = os.path.join(_tf.mkdtemp(), 's.db')
+    c = _sq3.connect(f, isolation_level=None); c.executescript(W); c.close()
+    me = _sq3.connect(f, isolation_level=None); kit = _sq3.connect(f, isolation_level=None)
 
-DRAG('t-p3', 'מה שולחים אחרי כישלון?', 'פעילות: איך מסיימים את העסקה אחרי כישלון?',
-     'השלימו את הפקודה האחרונה, כך שחצי הזמנה לא תגיע למטבח.',
-     ['BEGIN;', 'INSERT INTO orders ...;', 'INSERT INTO order_items ...;  -- pasta: OK', 'INSERT INTO order_items ...;  -- salad: ERROR', '⟦a⟧;'],
-     [('ROLLBACK', 'הסלט נכשל. מה עושים עם הטיוטה?', 'מוחקים אותה: ROLLBACK. אם נשלח COMMIT, ההזמנה והפסטה יישמרו כחצי הזמנה.', 'מוחקים את הטיוטה.')],
-     extra=['COMMIT', 'SELECT', 'BEGIN'], setup=None,
-     story='הטאבלט של דנה שלח ארבע פקודות. הסלט נכשל, והפקודה האחרונה עוד לא נשלחה.',
-     pre='<div class="dpq"><b>🤔 לפני שגוררים:</b> ' + TX('מה המטבח יראה אם נשלח COMMIT? ומה אם נשלח ROLLBACK?') + '</div><div class="dpt"><small>מה קרה עד עכשיו</small>' + MINI(['הפקודה', 'התוצאה'], [['BEGIN', '✔'], ['הזמנה', '✔'], ['פסטה', '✔'], ['סלט × 0', '✘']], marks={(3, 1): 'r'}) + '</div>',
-     result=_OK('הטיוטה נמחקה, והמטבח ריק. **אם היינו שולחים COMMIT, המטבח היה מקבל הזמנה עם מנה אחת מתוך שלוש.**'), kick='גוררים')
+    def see(x):
+        o = x.execute('SELECT COUNT(*) FROM orders WHERE order_id = 1217').fetchone()[0]
+        it = x.execute('SELECT dish_id, quantity FROM order_items WHERE order_id = 1217 ORDER BY item_id').fetchall()
+        return (['הזמנה 1217, שולחן 4'] if o else []) + [f'{_NM[d]} × {q}' for d, q in it]
+    out = []
+    for k in keys:
+        try:
+            me.execute(_CMD[k]); ok = True
+        except _sq3.Error as e:
+            assert 'quantity >= 1' in str(e), e; ok = False
+        out.append(dict(ok=ok, me=see(me), kit=see(kit)))
+    me.close(); kit.close()
+    return out
 
+
+def _SCR(title, rows, cls, empty='המסך ריק'):
+    body = ''.join(f'<li>{TX(r)}</li>' for r in rows) or f'<li class="no">{empty}</li>'
+    return f'<div class="scr {cls}"><h5>{title}</h5><ul>{body}</ul></div>'
+
+
+def STEP(sid, h, code, keys, say, kick, ask='מה רואה דנה? ומה רואה המטבח?', check=None):
+    st = _SNAP(keys)[-1]
+    if check: assert check(st), (sid, st)
+    draft = st['me'] != st['kit']
+    if MODE == 'pdf':
+        S(sid, h, h, P(f'`{code}`', 'sm') + TABLE(['דנה רואה בטאבלט', 'המטבח רואה'], [[', '.join(st['me']) or 'ריק', ', '.join(st['kit']) or 'ריק']]) + BAND('dg', say)); return
+    S(sid, h, h, f'<div class="cmd{" bad" if not st["ok"] else ""}" dir="ltr">{_html.escape(code)}</div>' +
+      f'<p class="ask">🤔 {TX(ask)}</p>' +
+      ST(1, _SCR('📱 הטאבלט של דנה', st['me'], 'dr' if draft else 'sv') + _SCR('🍳 מסך המטבח', st['kit'], 'sv'), cls='scrs') +
+      ST(2, TX(say), cls='band dg'), kick=KICK(kick))
+
+
+_O, _P, _S1, _S0 = 'INSERT INTO orders ... 1217', 'INSERT INTO order_items ... pasta, 1', 'INSERT INTO order_items ... salad, 1', 'INSERT INTO order_items ... salad, 0'
+_st0 = _SNAP(['begin'])[-1]; assert _st0 == dict(ok=True, me=[], kit=[])
+STEP('c-1', 'צעד 1: BEGIN', 'BEGIN;', ['begin'], '**שום דבר לא השתנה, ובכל זאת משהו קרה:** נפתחה טיוטה. מעכשיו המסד זוכר איפה היינו, ולא ישמור לבד.', 'COMMIT, צעד אחר צעד')
+STEP('c-2', 'צעד 2: ההזמנה נכתבת', _O, ['begin', 'order'], '**דנה רואה את ההזמנה. המטבח לא.** אותו מסד, שתי תשובות שונות: מה שבטיוטה שייך רק למי שכתב אותו.', 'COMMIT, צעד אחר צעד',
+     check=lambda t: len(t['me']) == 1 and not t['kit'])
+STEP('c-3', 'צעד 3: הפסטה', _P, ['begin', 'order', 'pasta'], 'הטיוטה גדלה. **המטבח עדיין ריק,** ולכן אף טבח לא התחיל לבשל חצי הזמנה.', 'COMMIT, צעד אחר צעד', check=lambda t: len(t['me']) == 2 and not t['kit'])
+STEP('c-4', 'צעד 4: הסלט', _S1, ['begin', 'order', 'pasta', 'salad'], 'הכול בטיוטה, והכול תקין. **ועדיין שום דבר לא סופי.** אפשר עוד להתחרט על הכול.', 'COMMIT, צעד אחר צעד', check=lambda t: len(t['me']) == 3 and not t['kit'])
+STEP('c-5', 'צעד 5: COMMIT', 'COMMIT;', ['begin', 'order', 'pasta', 'salad', 'commit'], '**ברגע אחד, הכול מופיע במטבח.** לא קודם ההזמנה ואחר כך המנות: הכול יחד. הטיוטה נסגרה.', 'COMMIT, צעד אחר צעד',
+     ask='לפני הלחיצה: מה יופיע במטבח, ובאיזה סדר?', check=lambda t: len(t['kit']) == 3 and t['me'] == t['kit'])
+
+SS('t-commitdef', 'COMMIT: מה הוא עושה, ומה לא',
+   TV(['COMMIT עושה', 'COMMIT לא עושה'], [['g|שומר את כל מה שבטיוטה, יחד', 'y|לא בודק שההזמנה שלמה'],
+                                          ['g|מראה את השינוי לכל המשתמשים', 'y|לא בודק שהכמות הגיונית מעבר לכללי המסד'],
+                                          ['g|סוגר את העסקה', 'y|אי אפשר לבטל אותו אחר כך']]) +
+   ST(4, TX('[[commit|COMMIT]] הוא **החתימה.** לפניה הכול טיוטה. אחריה זה מסמך.'), cls='band tip'), kick='להגדיר')
+
+_cr = _SNAP(['begin', 'order', 'pasta', 'salad', 'commit'])[-1]
+_f = os.path.join(_tf.mkdtemp(), 'r.db'); _c = _sq3.connect(_f, isolation_level=None); _c.executescript(W)
+for _k in ['begin', 'order', 'pasta', 'salad', 'commit']: _c.execute(_CMD[_k])
+try:
+    _c.execute('ROLLBACK'); raise AssertionError('rollback after commit should fail')
+except _sq3.OperationalError as _e:
+    assert 'no transaction' in str(_e)
+assert _c.execute('SELECT COUNT(*) FROM order_items WHERE order_id = 1217').fetchone()[0] == 2; _c.close()
+PREDICT('t-after', 'ROLLBACK אחרי COMMIT', 'ההזמנה נשמרה ב-COMMIT. שנייה אחר כך דנה מתחרטת, ושולחת ROLLBACK. כמה מנות של הזמנה 1217 יישארו במסד?',
+        ['0', '1', '2'], 2, '**ROLLBACK לא מגיע אחורה מעבר ל-COMMIT.** אין טיוטה פתוחה, ולכן אין מה לבטל: המסד מחזיר שגיאה, ושתי המנות נשארות. כדי לבטל הזמנה שנשמרה צריך פקודה חדשה, ביטול בנוהל העסק.', unit='מנות')
+
+# ------------------------------------------------------------------ C. ROLLBACK, step by step
+SS('t-rbintro', 'עכשיו אותו ערב, עם תקלה',
+   P('דנה מתחילה שוב מהתחלה, בעסקה. הפעם בסלט כתובה כמות **0,** והמסד לא מקבל כמות 0.') +
+   FLOW([('▶️', 'BEGIN', 'פותחים טיוטה'), ('🧾', 'הזמנה', 'עוברת'), ('🍝', 'פסטה', 'עוברת'), ('🥗', 'סלט × 0', 'נעצר'), ('❓', 'ומה עכשיו?', '')]) +
+   BAND('tip', 'לפני שממשיכים, כל אחד כותב לעצמו: **מה יש עכשיו בטיוטה?**', 6), kick='ROLLBACK')
+
+STEP('r-1', 'צעד 1: BEGIN, הזמנה ופסטה', 'BEGIN; ... orders ... pasta', ['begin', 'order', 'pasta'], 'בדיוק כמו קודם: **בטיוטה שתי שורות, במטבח כלום.**', 'ROLLBACK, צעד אחר צעד',
+     check=lambda t: len(t['me']) == 2 and not t['kit'])
+STEP('r-2', 'צעד 2: הסלט נעצר', _S0 + '   ✘ CHECK: quantity >= 1', ['begin', 'order', 'pasta', 'salad0'],
+     '**רק הפקודה של הסלט נדחתה.** ההזמנה והפסטה נשארו בטיוטה, בדיוק כמו שהיו. העסקה עדיין פתוחה, והמסד מחכה להחלטה שלנו.', 'ROLLBACK, צעד אחר צעד',
+     ask='כאן רוב האנשים טועים: האם הפסטה נמחקה?', check=lambda t: not t['ok'] and len(t['me']) == 2 and not t['kit'])
+STEP('r-3', 'צעד 3: ROLLBACK', 'ROLLBACK;', ['begin', 'order', 'pasta', 'salad0', 'rollback'],
+     '**כל הטיוטה נזרקה, כולל מה שהצליח.** אין הזמנה, אין פסטה. המסד נראה בדיוק כמו לפני `BEGIN`, והמטבח לא ידע שקרה משהו.', 'ROLLBACK, צעד אחר צעד',
+     ask='מה יישאר אצל דנה?', check=lambda t: not t['me'] and not t['kit'])
+
+SS('t-rbdef', 'ROLLBACK: להחזיר את השעון ל-BEGIN',
+   '<div class="tl" dir="rtl">' + ''.join(ST(1 + i, f'<span class="{k}">{TX(a)}</span><small>{TX(b)}</small>', cls='tlp') for i, (a, b, k) in enumerate([
+       ('`BEGIN`', 'נקודת החזרה', 'b'), ('הזמנה', 'בטיוטה', 'y'), ('פסטה', 'בטיוטה', 'y'), ('✘ סלט', 'נדחה', 'r'), ('`ROLLBACK`', 'חוזרים לנקודה', 'b')])) + '</div>' +
+   ST(6, TX('[[rollback|ROLLBACK]] לא מבטל ״את הפקודה האחרונה״. **הוא מבטל את כל מה שנעשה מאז `BEGIN`.** לכן `BEGIN` חשוב: הוא קובע לאן חוזרים.'), cls='band dg'), kick='להגדיר')
+
+SS('t-myths', 'ארבע טעויות שכמעט כולם עושים',
+   TV(['חושבים ש...', 'ובפועל'], [['r|ROLLBACK מבטל את הפקודה האחרונה', 'g|הוא מבטל את כל העסקה, מאז BEGIN'],
+                                  ['r|פקודה שנכשלה מבטלת את הכול לבד', 'g|היא נדחית לבדה. את השאר מבטל ROLLBACK'],
+                                  ['r|COMMIT בודק שהכול בסדר', 'g|הוא שומר את מה שיש, גם אם חסר'],
+                                  ['r|ROLLBACK מוחק נתונים ישנים', 'g|הוא לא נוגע במה שכבר נשמר']]), kick='לנקות בלבול')
+
+SS('t-delete', 'ROLLBACK איננו DELETE',
+   ROW(CARD('<b class="ct">↩️ ROLLBACK</b>' + UL(['מבטל טיוטה שעוד לא נשמרה', 'אף משתמש אחר לא ראה אותה', 'לא משאיר שום סימן'], 1, 'blt'), 1),
+       CARD('<b class="ct">🗑️ DELETE</b>' + UL(['מוחק שורה שכבר נשמרה', 'ייתכן שהמטבח כבר התחיל לבשל אותה', 'בעצמו פעולה, שאפשר לתעד'], 4, 'blt'), 4)) +
+   BAND('dg', '**דוגמה:** הסועד מבטל את הפסטה אחרי שהמטבח ראה אותה. זה לא ROLLBACK. זו פעולה עסקית חדשה: ביטול, עם שם ושעה.', 7), kick='להבדיל')
+
+_STY = _SNAP(['begin', 'order', 'pasta', 'salad0', 'commit'])[-1]; assert len(_STY['kit']) == 2
+STEP('r-bad', 'ומה אם שולחים COMMIT אחרי הכישלון?', 'COMMIT;', ['begin', 'order', 'pasta', 'salad0', 'commit'],
+     '**המטבח קיבל הזמנה עם פסטה בלבד.** העסקה לא הגנה עלינו, כי ביקשנו לשמור. ההגנה היא ההחלטה הנכונה בסוף.', 'המלכודת',
+     ask='תוכנה רשלנית ממשיכה הלאה. מה יקרה?')
+
+SS('t-crash', 'ואם אף אחד לא שולח כלום?',
+   TV(['מה קרה', 'מה המסד עושה', 'מה המטבח רואה'], [['הטאבלט נכבה לפני `COMMIT`', 'מבטל את הטיוטה לבד', 'g|כלום'], ['הרשת נפלה לפני `COMMIT`', 'כשהחיבור נסגר, מבטל', 'g|כלום'],
+                                                   ['הטאבלט נכבה אחרי `COMMIT`', 'שום דבר. כבר נשמר', 'g|הזמנה שלמה']]) +
+   ST(4, TX('**עסקה שלא קיבלה `COMMIT` לא נשמרת.** זו ברירת המחדל הבטוחה: בספק, לא קרה כלום.'), cls='band tip'), kick='תקלות')
+
+SS('t-flow', 'מי מחליט? התוכנית',
+   '<div class="dec">' + ST(1, '<b dir="ltr">BEGIN</b><span>פותחים טיוטה</span>', cls='dn') + '<i>↓</i>' +
+   ST(2, '<b>כותבים את כל השורות</b><span>בודקים אחרי כל פקודה אם עברה</span>', cls='dn') + '<i>↓</i>' + ST(3, '<b>האם משהו נכשל?</b>', cls='dn q') +
+   '<div class="dfork">' + ST(4, '<em>לא, הכול עבר</em><b dir="ltr">COMMIT</b>', cls='dn ok') + ST(5, '<em>כן</em><b dir="ltr">ROLLBACK</b><span>ומודיעים לדנה מה לתקן</span>', cls='dn no') + '</div></div>', kick='הכלל')
+
+SS('t-code', 'כך זה נראה בקוד ש-AI כותב',
+   ROW('<pre class="pcode" dir="ltr">BEGIN\ntry:\n    insert order\n    insert every dish\n    COMMIT\nexcept error:\n    ROLLBACK\n    show the error to the waiter</pre>',
+       '<div>' + CARD('<b class="ct">🔎 איך קוראים את זה</b>' + UL(['`try`: נסה לעשות את כל זה', 'אם הגעת לסוף בלי שגיאה: `COMMIT`', '`except`: אם משהו נכשל בדרך, קופצים לכאן: `ROLLBACK`'], 1, 'blt'), 1) +
+       BAND('dg', '**אתם לא צריכים לכתוב את הקוד. אתם צריכים לבקש לראות את שני הנתיבים.** אם אין `ROLLBACK` בקוד, זו תקלה שמחכה.', 4) + '</div>'), kick='מה בודקים')
+
+_IO = "INSERT INTO orders (order_id, table_no,\n  waiter_id, shift_id, opened_at)"
+_IOV = "VALUES (1217, 4, 26, 3, '2026-11-27 21:15');"
+_II = 'INSERT INTO order_items (item_id, order_id,\n  dish_id, quantity, price_paid)'
+_L = lambda n, *t: [(n, x) for y in t for x in y.split('\n')]
+_ERR = 'CHECK constraint failed: quantity >= 1'
+for _sid, _h, _end, _cnt_, _say, _he in [('t-live1', 'במסד אמיתי: עם ROLLBACK', 'ROLLBACK;', '0', '**אפס.** שום זכר לניסיון.', 'הטיוטה נזרקה.'),
+                                          ('t-live2', 'במסד אמיתי: עם COMMIT בטעות', 'COMMIT;', '1', '**מנה אחת:** הפסטה נשארה לבדה.', 'מה שבטיוטה נשמר.')]:
+    DBTOOL(_sid, _h, _h, 'אותן פקודות. רק השורה שלפני הספירה שונה.',
+           ['פותחים, וכותבים הזמנה ופסטה. **✔**', 'הסלט, כמות 0: **✘ נדחה.**', f'`{_end[:-1]}`.', f'סופרים מנות: {_say}'],
+           [dict(lines=[(1, 'BEGIN;')], run=1, he='נפתחה.'), dict(lines=_L(1, _IO, _IOV), run=1, expect='n:1', he='שורה אחת.'),
+            dict(lines=_L(1, _II, 'VALUES (30, 1217, 1, 1, 62);'), run=1, expect='n:1', he='שורה אחת.'),
+            dict(lines=_L(2, _II, 'VALUES (31, 1217, 2, 0, 44);'), run=2, expect='err:' + _ERR, he='הכמות חייבת להיות 1 לפחות.'),
+            dict(lines=[(3, _end)], run=3, he=_he),
+            dict(lines=[(4, 'SELECT COUNT(*) FROM order_items WHERE order_id = 1217;')], run=4, he=_cnt_ + '.', rows=[[_cnt_]])],
+           'אותן שלוש פקודות, **ושורה אחת שקובעת אם העסק קיבל חצי הזמנה.**', setup=W, grid='minmax(0,0.75fr) minmax(0,1.55fr)', kick='רואים את זה במסד')
+
+# ------------------------------------------------------------------ D. practice, from easy to hard
+SORTER('t-s1', 'כבר נשמר, או עדיין טיוטה?', 'תרגיל 1: האם המטבח רואה?', 'לכל רגע בחרו.', ['המטבח לא רואה', 'המטבח רואה'],
+       [('אחרי BEGIN וכתיבת ההזמנה', 0, 'טיוטה פרטית.'), ('אחרי COMMIT', 1, 'נשמר וגלוי לכולם.'), ('אחרי ROLLBACK', 0, 'הטיוטה נזרקה.'),
+        ('כתיבה בלי BEGIN, מיד אחרי שעברה', 1, 'שמירה אוטומטית.'), ('פקודה נכשלה, העסקה עוד פתוחה', 0, 'עדיין טיוטה. המטבח לא רואה כלום.')])
+
+SORTER('t-s2', 'COMMIT או ROLLBACK?', 'תרגיל 2: איך מסיימים כל מצב?', 'בעסקים שונים, אותה החלטה. בחרו.', ['COMMIT', 'ROLLBACK'],
+       [('חנות: החיוב בכרטיס נדחה, אחרי שהמוצר כבר ירד מהמלאי בטיוטה', 1, 'אחרת המלאי ירד בלי מכירה.'),
+        ('טיסה: המושב נתפס והתשלום אושר', 0, 'שתי הפעולות הצליחו: שומרים.'),
+        ('בנק: ההורדה הצליחה, חשבון היעד סגור', 1, 'אחרת הכסף נעלם.'),
+        ('ביסטרו: ההזמנה וכל המנות נכתבו בהצלחה', 0, 'הכול עבר.'),
+        ('ספרייה: ההשאלה נרשמה, אבל הספר לא עודכן כ״מושאל״', 1, 'אחרת הספר יושאל פעמיים.')])
+
+ORDER('t-o1', 'הזמנת כרטיס לקולנוע', 'תרגיל 3: מסדרים עסקה', 'סדרו את הצעדים כך שאף מושב לא יימכר בלי תשלום.',
+      [('`BEGIN`', 'פותחים לפני הפעולה הראשונה.'), ('מסמנים את המושב כתפוס', 'בתוך הטיוטה: אחרים עוד לא רואים.'), ('מחייבים את הכרטיס', 'הפעולה השנייה.'),
+       ('בודקים שהחיוב אושר', 'לפני ההחלטה.'), ('`COMMIT`', 'רק אחרי שהכול הצליח. אחרת ROLLBACK.')],
+      story='בקולנוע, מושב תפוס בלי תשלום הוא הפסד, ותשלום בלי מושב הוא תלונה.', hint='חשבו: מה חייב להיות ידוע לפני שמחליטים לשמור?')
+
+DRAG('t-d1', 'משלימים את שתי השורות', 'תרגיל 4: משלימים את הקוד', 'גררו את הפקודה הנכונה לכל משבצת.',
+     ['⟦a⟧;', 'insert order;', 'insert dishes;', '-- everything passed', '⟦b⟧;', '-- if any step failed', '⟦c⟧;'],
+     [('BEGIN', 'מה קורה לפני הפקודה הראשונה?', 'פותחים טיוטה.', 'קובע לאן ROLLBACK חוזר.'),
+      ('COMMIT', 'הכול עבר. מה עושים עם הטיוטה?', 'שומרים אותה.', 'שומר הכול יחד.'),
+      ('ROLLBACK', 'משהו נכשל. מה עושים?', 'זורקים את הטיוטה.', 'מבטל הכול מאז BEGIN.')],
+     extra=['DELETE', 'SELECT'], setup=None, story='תבנית לכל פעולה בעסק שיש בה יותר מכתיבה אחת.', result=_OK('זו התבנית. **תזהו אותה בכל מערכת.**'), kick='גוררים')
+
+COMPOSE('t-explain', 'מסבירים לאולאף', 'תרגיל 5: מסבירים בלי מילה אחת של SQL', 'אולאף שואל: ״למה לשלם למפתח על הדבר הזה?״ בחרו את ההסבר הטוב.',
+        [('מה זה עושה', [('הזמנה נשמרת כולה, או בכלל לא.', 2, 'בלי מונחים, ובדיוק.'), ('זה מריץ COMMIT ו-ROLLBACK.', 0, 'אולאף לא יודע מה זה.'), ('זה משפר את המסד.', 0, 'איך? במה?')]),
+         ('מה זה מונע', [('מטבח שמכין חצי הזמנה, וחשבון שיוצא חסר.', 2, 'סיכון עסקי שהוא מכיר.'), ('באגים.', 0, 'כללי מדי.'), ('בעיות ביצועים.', 0, 'לא קשור.')]),
+         ('איך בודקים', [('מכניסים בכוונה מנה שגויה, ומוודאים שבמטבח אין כלום.', 2, 'בדיקה שאולאף יכול לראות בעיניים.'), ('סומכים על המפתח.', 0, 'לא בדיקה.'), ('מריצים את המערכת פעם אחת.', 1, 'אם הכול תקין, לא בודקים את הכישלון.')])],
+        story='שאלה אמיתית של בעל עסק.', out_label='התשובה לאולאף')
+
+SS('t-sum', 'במשפט אחד כל אחת',
+   TV(['המילה', 'במשפט אחד', 'הכפתור'], [['`BEGIN`', 'מכאן אפשר עוד להתחרט', 'טיוטה חדשה'], ['`COMMIT`', 'הכול נשמר יחד, ואין דרך חזרה', 'שלח'], ['`ROLLBACK`', 'הכול מאז BEGIN נזרק', 'מחק טיוטה']]) +
+   ST(4, TX('**והכלל: הכול עבר, COMMIT. משהו נכשל, ROLLBACK.** נחזור לזה הערב, כשנבדוק את המערכת של אולאף.'), cls='band dg'), kick='לפני ההפסקה')
+
+SS('br-1', 'הפסקה', '<div class="brk"><span>☕</span><p>' + TX('בזמן ההפסקה: חשבו על פעולה אחת בעבודה שלכם שחייבת לקרות **כולה או בכלל לא.** נשמע שלוש בחזרה.') + '</p></div>')

@@ -11,13 +11,13 @@ LMETA = dict(date='', draft=True, title='חמישה עשר ימים',
              next_t='מהתרשים למסד נתונים חי בענן, ומסך הזמנה שנבנה בעזרת עוזר AI ועולה לאוויר.')
 LMETA['cover_meta'] = 'כל ההגדרות והדוגמאות, הסיפור עם הטבלאות, הפעילויות עם התשובות, ומילון המושגים.'
 SUMMARY_FIGS = {'t-draft': 'הטיוטה של דנה: ההזמנה נשארת בטיוטה עד שהיא נשלחת למטבח, כולה ביחד.'}
-THREAD_L = ['חוב קטן: שלם או כלום', 'חמישה עשר ימים']
+THREAD_L = ['COMMIT ו-ROLLBACK', 'לבחור', 'לתכנן', 'שינוי', 'להוכיח ולעלות', 'התוצר']
 exec(R('content_bistro.py'))
 exec(R('content_g2.py'))
 exec(R('content_g4.py'))
 exec(R('content_g5.py'))
 exec(R('content_g6.py'))
-GL_LESSON = ['autocommit', 'begin', 'tx', 'commit', 'rollback', 'mvp', 'task', 'dep', 'critical', 'buffer', 'creep', 'accept', 'acctest', 'trace', 'gonogo', 'fallback']
+GL_LESSON = ['autocommit', 'begin', 'tx', 'commit', 'rollback', 'mvp', 'task', 'dep', 'critical', 'buffer', 'creep', 'accept', 'acctest', 'trace', 'gonogo', 'fallback', 'stake', 'pert', 'float', 'risk', 'change', 'edge', 'retro']
 W = WEEK()
 _OK = lambda t: f'<div class="dmsg">✔ {TX(t)}</div>'
 
@@ -28,4 +28,8 @@ def SS(sid, h, body, kick=None, cls=''):
 
 exec(R('content_l6a.py'))
 exec(R('content_l6b.py'))
+exec(R('content_l6c.py'))
+exec(R('content_l6d.py'))
+exec(R('content_l6e.py'))
+exec(R('content_l6f.py'))
 exec(R('ltrfix.py'))

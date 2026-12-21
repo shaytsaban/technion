@@ -247,17 +247,17 @@ html = f"""<!doctype html>
 <div class="lec-head"><div class="lec-n">6</div><div><h3>חמישה עשר ימים <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(6)} · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
 <div class="lec-body">
 <div><h4>מה עושים במפגש</h4><ul class="learn">
-<li>חוב קטן ממפגש {n(5)}, בקצרה: שלם או כלום, BEGIN, COMMIT ו-ROLLBACK</li>
-<li>סיפור אחד: לאולאף ערב גדול בעוד 15 ימי עבודה, ורשימת בקשות של 43</li>
-<li>לבחור: מה נכנס לגרסה הראשונה, במשחק תקציב, ומה מחכה</li>
-<li>לתכנן: משימות, תלויות והמסלול הקריטי, על ציר ימים</li>
-<li>שינוי באמצע: כמה הוא עולה, ואיך עונים עליו</li>
-<li>להוכיח ולעלות: בדיקות קבלה שיכולות להיכשל, החלטת עלייה לאוויר ותוכנית חזרה</li>
+<li>חלק {n(1)}, COMMIT ו-ROLLBACK לאט: קודם בלי מחשב, ואחר כך פקודה אחת בכל שקף, על שני מסכים</li>
+<li>חלק {n(2)}, לבחור: לאולאף ערב גדול בעוד 15 ימי עבודה, ורשימת בקשות של 43. מה נכנס ומה מחכה</li>
+<li>חלק {n(3)}, לתכנן: משימות, אומדן, המסלול הקריטי, סיכונים ומעקב</li>
+<li>חלק {n(4)}, שינוי באמצע: כמה הוא עולה, מי מחליט, ואיך עונים</li>
+<li>חלק {n(5)}, להוכיח ולעלות: בדיקות, מקרי קצה, ערב ניסוי, תוכנית חזרה והחלטה</li>
+<li>חלק {n(6)}, התוצר: תוכנית עבודה בעמוד אחד, ותרגול על העמותה</li>
 <li>שני מקרים אמיתיים, עם קישור למקור: Hershey ו-Knight Capital</li>
 </ul></div>
 <div><h4>חומרי המפגש</h4>
 <div class="grp"><h5>1. במפגש</h5><div class="links">
-<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[6])} שקפים ו-{n(AK[6])} פעילויות, ומשחק תקציב: מבקשה לתוכנית עבודה בעמוד אחד.</span></span></a>
+<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[6])} שקפים ו-{n(AK[6])} פעילויות, ומשחק תקציב: COMMIT ו-ROLLBACK צעד אחר צעד, ומבקשה לתוכנית עבודה בעמוד אחד.</span></span></a>
 <a class="lk s" href="lectures/lecture-6/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד, עם ההגדרות והתשובות.</span></span></a>
 </div></div>
 </div>
