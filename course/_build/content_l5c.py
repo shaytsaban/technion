@@ -63,7 +63,7 @@ DRAG('d-d2', 'איזו מנה לא הוזמנה?', 'פעילות: איזו מנ�
       ('NULL', 'מה מחפשים?', 'שורות שאין להן התאמה.', 'אין אף שורת הזמנה.')],
      extra=['JOIN', '=', 'NOT'], setup=W, rows=[['כרובית']],
      story='הכרובית נכנסה לתפריט ביום שישי. אולאף רוצה לדעת אם יש מנה שאף אחד לא הזמין, לפני שהוא מדפיס תפריט חדש.',
-     result=MINI(['name'], [['כרובית']]) + _OK('מנה אחת: הכרובית. **עם JOIN רגיל, השאלה הזאת לא הייתה מחזירה כלום.**'), kick='גוררים', lab=LAB + '?m=F10',
+     result='<div class="drow">' + IMG('cauliflower.png', 'כרובית, המנה החדשה בתפריט', 'dpic') + '<div>' + MINI(['name'], [['כרובית']]) + _OK('מנה אחת: הכרובית. **עם JOIN רגיל, השאלה הזאת לא הייתה מחזירה כלום.**') + '</div></div>', kick='גוררים', lab=LAB + '?m=F10',
      pre='<div class="dpq"><b>🤔 לפני שגוררים:</b> ' + TX('שבע מנות בתפריט. איזו מהן תחזור?') + '</div><div class="dpt"><small>dishes · כל המנות</small>' + MINI([r[0] for r in QR('SELECT dish_id FROM dishes ORDER BY dish_id')], [[r[0] for r in QR('SELECT name FROM dishes ORDER BY dish_id')]]) + '</div>')
 assert QR('SELECT COUNT(*) FROM orders JOIN order_items ON order_items.order_id = orders.order_id') == [['29']]
 PREDICT('d-pred2', 'לפני שמצרפים את שורות ההזמנה: כמה שורות?', '16 הזמנות, ובהן 29 שורות הזמנה. אם נצרף לכל הזמנה את שורות ההזמנה שלה, כמה שורות יהיו בתוצאה?',

@@ -358,6 +358,13 @@ def ASK(sid, h, q, points, art='🙋', mins=1, link=None):
     S(sid, h, h, f'<div class="ask"><div class="askq"><span class="emo">{art}</span><p>{TX(q)}</p></div><div class="askps"><b class="ct">מה כדאי שיעלה בכיתה</b>{pts}</div></div>{lk}', kick=KICK(f'שאלה לכיתה · כ-{mins} דק׳'))
 
 
+def IMG(name, alt, cls=''):
+    """A picture from _build/img, embedded in the page so the deck and the summary need no extra file."""
+    import base64
+    data = base64.b64encode(open(os.path.join(H, 'img', name), 'rb').read()).decode()
+    return f'<div class="{cls}"><img src="data:image/png;base64,{data}" alt="{_html.escape(alt, quote=True)}"></div>'
+
+
 def PIC(emoji, title, text, n=0, cls=''):
     """A picture card: a large emoji, a title and one line."""
     inner = f'<span class="pic-e">{emoji}</span><b>{TX(title)}</b><p>{TX(text)}</p>'
