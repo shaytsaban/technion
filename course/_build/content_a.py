@@ -183,10 +183,12 @@ def SORTER(aid, title, h, task, options, rows, story=None):
     NACT[0] += 1
     r = ''
     for a, b, c in rows:
-        bs = ''.join(f'<button class="so" data-i="{i}">{TX(o)}</button>' for i, o in enumerate(options))
+        short = all(':' in o for o in options)  # long labels go once into a legend, the buttons keep the short name (design review 21.12.2026)
+        bs = ''.join(f'<button class="so" data-i="{i}">{TX(o.split(":")[0] if short else o)}</button>' for i, o in enumerate(options))
         r += f'<tr class="srow" data-a="{b}" data-w="{_html.escape(TX(c), quote=True)}"><td>{TX(a)}</td><td>{bs}</td></tr>'
     st = f'<div class="card qstem sm"><p>{TX(story)}</p></div>' if story else ''
-    body = (f'{st}<div class="act sorter" id="{aid}-w"><div class="tasktxt"><b>המשימה:</b> {TX(task)}</div><div class="sgrid"><table class="stbl">{r}</table><div class="sart"><span class="emo">{SART.get(aid, "🗂️")}</span>'
+    leg = ('<div class="slegend">' + ''.join(f'<span><b>{TX(o.split(":")[0])}</b>{TX(o.split(":", 1)[1].strip())}</span>' for o in options) + '</div>') if all(':' in o for o in options) else ''
+    body = (f'{st}<div class="act sorter" id="{aid}-w"><div class="tasktxt"><b>המשימה:</b> {TX(task)}</div>{leg}<div class="sgrid"><table class="stbl">{r}</table><div class="sart"><span class="emo">{SART.get(aid, "🗂️")}</span>'
             f'<div class="fbbar">בחרו תשובה בכל שורה.</div><div class="actbar">{RST}<span class="score">0 / {len(rows)}</span></div></div></div></div>')
     S(aid, title, h, body, kick=KICK('פעילות'))
 
