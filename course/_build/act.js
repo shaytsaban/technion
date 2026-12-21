@@ -178,3 +178,18 @@ $$('.kviz').forEach(v=>{const code=$('.qcode',v),steps=$$('.qstep',v),cards=$$('
   else if(c.contains('mc')&&got('done'))setTimeout(()=>{if(!$('.o.bad',t))burst($('.o.ok',t),22);},0);});});
  mo.observe(stage,{attributes:true,subtree:true,attributeFilter:['class'],attributeOldValue:true});
  const on=$('.slide.on');if(on)countUp(on);})();
+/* meeting 6: the budget game. Pick requests into 15 working days; the four that make the evening must be in, with slack left. */
+(function(){document.querySelectorAll('.budget').forEach(function(g){
+ var cap=+g.dataset.cap,items=[].slice.call(g.querySelectorAll('.bgi')),n=g.querySelector('.bgn b'),bar=g.querySelector('.bgbar i'),msg=g.querySelector('.bgmsg'),why=g.querySelector('.bgwhy'),won=false;
+ function upd(last){var on=items.filter(function(b){return b.getAttribute('aria-pressed')==='true'}),sum=on.reduce(function(s,b){return s+ +b.dataset.d},0);
+  var miss=items.filter(function(b){return b.dataset.b==='m'&&on.indexOf(b)<0}),extra=on.filter(function(b){return b.dataset.b!=='m'});
+  n.textContent=sum;bar.style.width=Math.min(100,sum/cap*100)+'%';bar.style.background=sum>cap?'#e0454f':sum>12?'#e8960c':'#2f6fd6';
+  var t='לחצו על מה שנכנס לגרסה הראשונה.',c='';
+  if(sum>cap){t='לא נכנס: חסרים '+(sum-cap)+' ימים. מה יוצא?';c='bad';}
+  else if(on.length&&miss.length){t='בערב עדיין חסר: '+miss.map(function(b){return b.querySelector('b').textContent}).join(', ')+'.';c='warn';}
+  else if(on.length&&sum>12){t='נכנס, אבל נשארו '+(cap-sum)+' ימי מרווח. מה קורה אם משהו נתקע?';c='warn';}
+  else if(on.length&&!extra.length){t='ערב שעובד, ושלושה ימי מרווח.';c='ok';}
+  msg.textContent=t;msg.className='bgmsg '+c;why.textContent=last?last.querySelector('b').textContent+': '+last.dataset.why:'';
+  if(c==='ok'&&!won&&window.__burst)window.__burst(msg,30);won=c==='ok';}
+ items.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd(b);});});
+ g.querySelector('.bgr').addEventListener('click',function(){items.forEach(function(b){b.setAttribute('aria-pressed','false')});upd();});});})();

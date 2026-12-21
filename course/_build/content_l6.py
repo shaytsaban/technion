@@ -1,22 +1,23 @@
-# Meeting 6 (DRAFT, 21.12.2026). Part 1 re-teaches transactions: meeting 5 part 6 did not land with the class (Shay, 21.12.2026).
+# Meeting 6 (DRAFT, 21.12.2026). Rebuilt as a business story after Shay's note (boring and repetitive). Part 1 closes transactions: meeting 5 part 6 did not land with the class (Shay, 21.12.2026).
 # Order of the re-teach, one idea at a time: the problem (every command is saved at once), the idea (a private draft with two buttons),
 # the three words (BEGIN, COMMIT, ROLLBACK), who sees what in four scenarios (tables computed on a real database with two connections),
-# who decides, practice. The rest of the meeting (from the screen to a work plan) is not built yet.
+# who decides, practice. Part 2 is one story: 15 working days, 43 days of requests.
 import sqlite3 as _sq3, tempfile as _tf
-LMETA = dict(date='', draft=True, title='שלם או כלום, בשלושה צעדים',
-             h1=('שלם או כלום,', 'בשלושה צעדים'),
-             sub='חוזרים לאט על עסקאות, כי זה הנושא שעוד לא ברור. קודם הבעיה, אחר כך תמונה של טיוטה פרטית עם שני כפתורים, ורק אחר כך שלוש המילים: BEGIN, COMMIT ו-ROLLBACK. ארבעה תרחישים בטבלאות מראים מי רואה מה, ובסוף מתרגלים.',
-             cover='חזרה על עסקאות: מה קורה כשכל פקודה נשמרת מיד, טיוטה פרטית עם שני כפתורים, BEGIN, COMMIT ו-ROLLBACK, ארבעה תרחישים של מי רואה מה, ומי מחליט.',
-             next_h='מדרישה לתוכנית עבודה',
-             next_t='המסך של אולאף מתפרק למשימות: מה נכנס לגרסה הראשונה ומה מחכה, סדר עבודה ותלויות, ובדיקות קבלה.')
-LMETA['cover_meta'] = 'כל ההגדרות והדוגמאות, ארבעת התרחישים בטבלאות, הפעילויות עם התשובות, ומילון המושגים.'
-SUMMARY_FIGS = {'t-draft': 'הטיוטה של דנה: ההזמנה נשארת בטיוטה עד שהיא נשלחת למטבח, כולה ביחד.', 't-sC': 'הטעות: COMMIT אחרי כישלון שומר חצי הזמנה.'}
+LMETA = dict(date='', draft=True, title='חמישה עשר ימים',
+             h1=('חמישה עשר ימים,', 'וארבעים ושלושה ימי בקשות'),
+             sub='לאולאף יש ערב גדול בעוד 15 ימי עבודה, ורשימת בקשות של 43. מה נכנס, מה מחכה, באיזה סדר, איך יודעים שזה עובד, ומה עושים כשזה לא.',
+             cover='מבקשה לתוכנית עבודה: גרסה ראשונה, משימות ותלויות, המסלול הקריטי, שינוי באמצע, בדיקות קבלה, החלטת עלייה לאוויר ותוכנית חזרה.',
+             next_h='ממסד בענן למוצר שעובד',
+             next_t='מהתרשים למסד נתונים חי בענן, ומסך הזמנה שנבנה בעזרת עוזר AI ועולה לאוויר.')
+LMETA['cover_meta'] = 'כל ההגדרות והדוגמאות, הסיפור עם הטבלאות, הפעילויות עם התשובות, ומילון המושגים.'
+SUMMARY_FIGS = {'t-draft': 'הטיוטה של דנה: ההזמנה נשארת בטיוטה עד שהיא נשלחת למטבח, כולה ביחד.'}
+THREAD_L = ['חוב קטן: שלם או כלום', 'חמישה עשר ימים']
 exec(R('content_bistro.py'))
 exec(R('content_g2.py'))
 exec(R('content_g4.py'))
 exec(R('content_g5.py'))
 exec(R('content_g6.py'))
-GL_LESSON = ['autocommit', 'begin', 'tx', 'commit', 'rollback']
+GL_LESSON = ['autocommit', 'begin', 'tx', 'commit', 'rollback', 'mvp', 'task', 'dep', 'critical', 'buffer', 'creep', 'accept', 'acctest', 'trace', 'gonogo', 'fallback']
 W = WEEK()
 _OK = lambda t: f'<div class="dmsg">✔ {TX(t)}</div>'
 
@@ -26,4 +27,5 @@ def SS(sid, h, body, kick=None, cls=''):
 
 
 exec(R('content_l6a.py'))
+exec(R('content_l6b.py'))
 exec(R('ltrfix.py'))
