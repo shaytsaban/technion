@@ -4,7 +4,7 @@
 # (user story, acceptance test, traceability); all or nothing (transactions). Parts 5 and 6 pulled forward from meeting 6 (15.12.2026).
 # Every slide that moved keeps its id; activations are track H in the lab (acts_l5.py).
 import sqlite3 as _sq3
-LMETA = dict(date='', draft=True, title='לקבץ, לחבר, לבדוק ולהפוך למסך',
+LMETA = dict(date='21.12.2026', draft=False, title='לקבץ, לחבר, לבדוק ולהפוך למסך',
              h1=('לקבץ, לחבר ולבדוק,', 'ולהפוך למסך'),
              sub='ממשיכים מאיפה שמפגש 4 נעצר: מקבצים שורות לערימות, מחברים טבלאות לפי המסלולים בתרשים, בודקים שהמספר שלם, ומחליטים. אחר כך הלוח של אולאף הופך למסך: סיפור משתמש, תנאי קבלה, בדיקת קבלה ועקיבות. ובסוף: הזמנה נשמרת כולה, או לא נשמרת בכלל.',
              cover='קיבוץ, סינון קבוצות ושאילתה בתוך שאילתה; צירוף טבלאות לפי המסלול בתרשים; צירוף ששומר שורות, שורות שמוכפלות, סכום בקרה ושני מקרים מהעולם; שיעור המנות שחזרו והמשפט למנהל; סיפור משתמש, תנאי קבלה בהינתן, כאשר, אז, בדיקת קבלה וטבלת עקיבות; עסקה עם BEGIN, COMMIT ו-ROLLBACK.',

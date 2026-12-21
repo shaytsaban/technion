@@ -4,11 +4,11 @@ import os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 exec(open(os.path.join(H, 'plan.py'), encoding='utf8').read())
 n = lambda s: f'<span class="n">{s}</span>'
-DK = {i: open(os.path.join(H, '..', 'lectures', f'lecture-{i}', 'presentation.html'), encoding='utf8').read().count('<section class="slide') for i in (1, 2, 3, 4, 5)}
-AK = {i: len(__import__('json').load(open(os.path.join(H, 'tests', f'manifest-{i}.json'), encoding='utf8'))) for i in (1, 2, 3, 4, 5)}
+DK = {i: open(os.path.join(H, '..', 'lectures', f'lecture-{i}', 'presentation.html'), encoding='utf8').read().count('<section class="slide') for i in (1, 2, 3, 4, 5, 6)}
+AK = {i: len(__import__('json').load(open(os.path.join(H, 'tests', f'manifest-{i}.json'), encoding='utf8'))) for i in (1, 2, 3, 4, 5, 6)}
 NS, NA = DK[1], AK[1]
-BUILT = {1, 2, 3, 4, 5}
-DRAFT = {5}   # built, not yet taught: marked as a draft
+BUILT = {1, 2, 3, 4, 5, 6}
+DRAFT = {6}   # built, not yet taught: marked as a draft
 REC = {1: 'ArdtFDfc7O8', 2: 'GZYMzYwv_EY'}     # meeting -> YouTube id
 css = open(os.path.join(H, 'shell', 'hub.css'), encoding='utf8').read() + '''
 .hero h1{font-size:clamp(38px,7vw,64px)}.hero .h1s{font-size:clamp(20px,3vw,28px);font-weight:700;color:#7fe3d6;margin-top:6px;line-height:1.25}
@@ -216,14 +216,14 @@ html = f"""<!doctype html>
 </ol></div>
 </article>
 <article class="lec" id="lesson-5">
-<div class="lec-head"><div class="lec-n">5</div><div><h3>לקבץ, לחבר, לבדוק ולהפוך למסך <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(5)} · {n(5)} שעות · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
+<div class="lec-head"><div class="lec-n">5</div><div><h3>לקבץ, לחבר, לבדוק ולהפוך למסך</h3><div class="sub">מפגש {n(5)} · {n(5)} שעות · 21.12.2026</div></div></div>
 <div class="lec-body">
 <div><h4>מה עושים במפגש</h4><ul class="learn">
 <li>ממשיכים מנקודת העצירה של מפגש {n(4)}: הלוח של אולאף, שבע שאלות שנענו ושלוש פתוחות</li>
 <li>חלק {n(1)}, לקבץ: GROUP BY ו-HAVING, שגיאה שקטה ושגיאה רועשת, ושאילתה בתוך שאילתה</li>
 <li>חלק {n(2)}, לחבר טבלאות לפי המסלולים בתרשים: JOIN, החשבונית של כל שולחן, שלוש טבלאות וכינוי לטבלה</li>
 <li>חלק {n(3)}, לבדוק: LEFT JOIN, שורות שמוכפלות בשקט, סכום בקרה ורשימת בדיקה לכל שאילתה</li>
-<li>חלק {n(4)}, להחליט: באיזו משמרת חוזרות יותר מנות, ובדיקה של שאילתה שכתב עוזר AI</li>
+<li>חלק {n(4)}, להחליט: באיזו משמרת חוזרות יותר מנות, ושאלה עמומה: ממוצע של מה?</li>
 <li>התוצר: הלוח של אולאף מלא, עשר שאלות עם תשובות בדוקות</li>
 <li>חלק {n(5)}, מהלוח למסך: סיפור משתמש, תנאי קבלה בתבנית בהינתן, כאשר, אז, בדיקת קבלה וטבלת עקיבות</li>
 <li>חלק {n(6)}, שלם או כלום: הזמנה שנשמרה חצי, ועסקה עם BEGIN, COMMIT ו-ROLLBACK</li>
@@ -232,10 +232,10 @@ html = f"""<!doctype html>
 </div>
 <div><h4>חומרי המפגש</h4>
 <div class="grp"><h5>1. במפגש</h5><div class="links">
-<a class="lk p" href="lectures/lecture-5/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[5])} שקפים ו-{n(AK[5])} פעילויות בשישה חלקים: כל שאילתה רצה באמת, תמונות שזזות קליק אחר קליק, סקר ידיים לפני כל הרצה, שלושה מקרים אמיתיים מהעולם, והפעלה קצרה במסד אחרי כל נושא.</span></span></a>
-<a class="lk p" href="lab/?m=H1" target="_blank" rel="noopener"><span class="e">⚡</span><span><b>הפעלות במסד: מסלול ״הפעלות מפגש 5״</b><span class="d">תשע הפעלות קצרות, לפי הסדר של המצגת: קיבוץ, צירופים, החשבונית, השאילתה של עוזר ה-AI, ובדיקת קבלה לאריח. בכיתה, המרצה מכריז על מספר ההפעלה.</span></span></a>
+<a class="lk p" href="lectures/lecture-5/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש</b><span class="d">{n(DK[5])} שקפים ו-{n(AK[5])} פעילויות בשישה חלקים: כל שאילתה רצה באמת, תמונות שזזות קליק אחר קליק, סקר ידיים לפני כל הרצה, שלושה מקרים אמיתיים מהעולם, והפעלה קצרה במסד אחרי כל נושא.</span></span></a>
+<a class="lk p" href="lab/?m=H1" target="_blank" rel="noopener"><span class="e">⚡</span><span><b>הפעלות במסד: מסלול ״הפעלות מפגש 5״</b><span class="d">תשע הפעלות קצרות, לפי הסדר של המצגת: קיבוץ, צירופים, החשבונית, ממוצע לשורה או לחשבון, ובדיקת קבלה לאריח. בכיתה, המרצה מכריז על מספר ההפעלה.</span></span></a>
 <a class="lk p" href="lab/?m=F7" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>מעבדת SQL: מסלול ״השאלות של אולאף״</b><span class="d">F7 עד F12: הסיכומים, הצירופים והבדיקות, על אותו שבוע של הזמנות.</span></span></a>
-<a class="lk s" href="lectures/lecture-5/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד: הגדרות, כל שאילתה עם התוצאה שלה, ההפעלות, הפעילויות עם התשובות, ומילון מושגים.</span></span></a>
+<a class="lk s" href="lectures/lecture-5/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד: הגדרות, כל שאילתה עם התוצאה שלה, ההפעלות, הפעילויות עם התשובות, ומילון מושגים.</span></span></a>
 </div></div>
 <div class="grp"><h5>2. תרגול</h5><div class="links">
 <a class="lk p" href="lectures/lecture-5/presentation.html#q-open"><span class="e">✍️</span><span><b>תרגילים מסכמים, בתוך המצגת</b><span class="d">תשע משימות על המסד של עמותת ״יד שנייה״, מהקל אל הקשה, עם הסבר לכל תשובה.</span></span></a>
@@ -243,6 +243,25 @@ html = f"""<!doctype html>
 </div>
 </div>
 </article>
+<article class="lec" id="lesson-6">
+<div class="lec-head"><div class="lec-n">6</div><div><h3>שלם או כלום, בשלושה צעדים <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(6)} · טיוטה: הפתיחה בלבד, שאר המפגש עוד לא נבנה</div></div></div>
+<div class="lec-body">
+<div><h4>מה עושים במפגש</h4><ul class="learn">
+<li>חוזרים לאט על עסקאות, כי זה הנושא שעוד לא היה ברור במפגש {n(5)}</li>
+<li>קודם הבעיה: בלי עסקה, כל פקודה נשמרת מיד, והמטבח מקבל חצי הזמנה</li>
+<li>אחר כך הרעיון בלי שום פקודה: טיוטה פרטית ושני כפתורים, לשלוח או למחוק</li>
+<li>ורק אז השמות: BEGIN, COMMIT ו-ROLLBACK, כל אחד ככפתור</li>
+<li>ארבעה תרחישים בטבלאות, שרצו על מסד אמיתי: מי רואה מה אחרי כל פקודה</li>
+<li>מי מחליט איזו פקודה לשלוח, ותרגול: חוזים, גוררים, מסדרים</li>
+</ul></div>
+<div><h4>חומרי המפגש</h4>
+<div class="grp"><h5>1. במפגש</h5><div class="links">
+<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[6])} שקפים ו-{n(AK[6])} פעילויות: שלם או כלום, בשלושה צעדים.</span></span></a>
+</div></div>
+</div>
+</div>
+</article>
+
 {ups}
 </section>
 <footer>ד״ר שי צבאן · הטכניון, היחידה ללימודי חוץ · פניות במייל: <a href="mailto:shay.tsaban@gmail.com">shay.tsaban@gmail.com</a>, עם שם המוסד ושם הקורס</footer>

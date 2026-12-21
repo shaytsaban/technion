@@ -1,0 +1,180 @@
+/* ===== activities: sorter, order, pick, compose, hands-on timer, text checker ===== */
+const say=(fb,ok,html)=>{fb.classList.remove('good','wrong','half');if(ok===true)fb.classList.add('good');else if(ok===false)fb.classList.add('wrong');else if(ok==='half')fb.classList.add('half');fb.innerHTML=html;};
+const plainT=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent;};
+
+/* sorter: each row has one right answer */
+$$('.sorter').forEach(b=>{const rows=$$('.srow',b),fb=$('.fbbar',b),sc=$('.score',b);
+ const upd=()=>{const d=rows.filter(r=>r.classList.contains('solved')).length;sc.textContent=d+' / '+rows.length;if(d===rows.length){b.classList.add('solved');say(fb,true,'כל השורות נכונות. '+fb.innerHTML);}};
+ rows.forEach(r=>{const a=+r.dataset.a;$$('.so',r).forEach(o=>o.addEventListener('click',()=>{if(r.classList.contains('solved'))return;const i=+o.dataset.i;
+  if(i===a){o.classList.add('ok');r.classList.add('solved');$$('.so',r).forEach(x=>x.classList.remove('bad'));say(fb,true,'<b>נכון.</b> '+r.dataset.w);upd();}
+  else{o.classList.add('bad');say(fb,false,'<b>לא.</b> קראו שוב את השורה, ונסו אפשרות אחרת.');}}));});
+ $('.rst',b).addEventListener('click',()=>{rows.forEach(r=>{r.classList.remove('solved');$$('.so',r).forEach(x=>x.classList.remove('ok','bad'));});b.classList.remove('solved');say(fb,null,'בחרו תשובה בכל שורה.');sc.textContent='0 / '+rows.length;});});
+
+/* order: click the steps in the right order */
+$$('.order').forEach(b=>{const pool=$('.opool',b),track=$('.otrack',b),fb=$('.fbbar',b),sc=$('.score',b);const chips=$$('.oc',pool);const n=chips.length;let k=0;const home=chips.slice();
+ chips.forEach(c=>c.addEventListener('click',()=>{if(c.classList.contains('placed'))return;if(+c.dataset.i===k){c.classList.add('placed');c.classList.remove('bad');const li=document.createElement('li');li.innerHTML='<b>'+c.innerHTML+'</b><span>'+c.dataset.w+'</span>';track.appendChild(li);k++;sc.textContent=k+' / '+n;
+   if(k===n){b.classList.add('solved');say(fb,true,'<b>הסדר נכון.</b> קראו את הנימוק שליד כל שלב.');}else say(fb,true,'<b>נכון.</b> '+c.dataset.w+' מה השלב הבא?');}
+  else{c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),700);say(fb,false,'<b>עדיין לא.</b> '+b.dataset.hint);}}));
+ $('.rst',b).addEventListener('click',()=>{k=0;track.innerHTML='';home.forEach(c=>c.classList.remove('placed','bad'));b.classList.remove('solved');sc.textContent='0 / '+n;say(fb,null,'לחצו על השלב שבא ראשון.');});});
+
+/* pick: find every right item */
+$$('.pick').forEach(b=>{const items=$$('.pk',b),fb=$('.fbbar',b),sc=$('.score',b);const nr=items.filter(x=>x.dataset.ok==='1').length;
+ const upd=()=>{const d=items.filter(x=>x.classList.contains('ok')).length;sc.textContent=d+' / '+nr;if(d===nr){b.classList.add('solved');say(fb,true,'<b>מצאתם את כולם.</b> '+fb.innerHTML.replace(/^<b>נכון\.<\/b> /,''));}};
+ items.forEach(x=>x.addEventListener('click',()=>{if(x.classList.contains('ok')||x.classList.contains('bad'))return;if(x.dataset.ok==='1'){x.classList.add('ok');say(fb,true,'<b>נכון.</b> '+x.dataset.w);upd();}else{x.classList.add('bad');say(fb,false,'<b>לא מתאים.</b> '+x.dataset.w);}}));
+ $('.rst',b).addEventListener('click',()=>{items.forEach(x=>x.classList.remove('ok','bad'));b.classList.remove('solved');sc.textContent='0 / '+nr;say(fb,null,'לחצו על כל פריט שלדעתכם מתאים.');});});
+
+/* compose: one option per row, the text is assembled, with a quality meter */
+$$('.compose').forEach(b=>{const rows=$$('.crow',b),fb=$('.fbbar',b),sc=$('.score',b),out=$('.ctext',b),bar=$('.meter i',b),ml=$('.mlab',b);
+ const upd=()=>{const ch=rows.map(r=>$('.co.on',r));const txt=ch.filter(Boolean).map(c=>c.textContent.trim()).join(' ');out.textContent=txt||'בחרו ניסוח בכל שורה, והטקסט ייבנה כאן.';
+  const tot=ch.reduce((s,c)=>s+(c?+c.dataset.s:0),0),best=ch.filter(c=>c&&c.dataset.s==='2').length;const p=Math.round(tot/(rows.length*2)*100);bar.style.width=p+'%';bar.style.background=p<50?'#e5484d':p<100?'#e8960c':'#25a65f';
+  ml.textContent=ch.some(Boolean)?('איכות: '+p+'%'+(p===100?' · ניסוח מלא':'')):'איכות: טרם נבחר';sc.textContent=best+' / '+rows.length;b.classList.toggle('solved',best===rows.length);return best===rows.length;};
+ rows.forEach(r=>$$('.co',r).forEach(c=>c.addEventListener('click',()=>{$$('.co',r).forEach(x=>x.classList.remove('on','s0','s1','s2'));c.classList.add('on','s'+c.dataset.s);const all=upd();
+  const s=+c.dataset.s;say(fb,s===2?true:s===1?'half':false,(s===2?'<b>ניסוח טוב.</b> ':s===1?'<b>חלקי.</b> ':'<b>חלש.</b> ')+c.dataset.w+(all?' <b>כל החלקים במיטבם.</b>':''));})));
+ $('.rst',b).addEventListener('click',()=>{$$('.co',b).forEach(x=>x.classList.remove('on','s0','s1','s2'));upd();say(fb,null,'בחרו ניסוח אחד בכל שורה. אפשר להחליף בחירה.');});});
+
+/* hands-on countdown */
+$$('.tmr').forEach(t=>{const clock=t.parentElement.querySelector('.tclock');let left=0,h=null;const m=+t.dataset.m;const draw=()=>{const a=Math.floor(left/60),s=left%60;clock.textContent=String(a).padStart(2,'0')+':'+String(s).padStart(2,'0');clock.classList.toggle('end',left===0&&h===null&&t.dataset.ran==='1');};
+ t.addEventListener('click',()=>{if(h){clearInterval(h);h=null;t.textContent='⏱ התחילו '+m+' דקות';left=m*60;t.dataset.ran='';draw();return;}left=m*60;t.dataset.ran='1';t.textContent='⏹ עצירה ואיפוס';draw();h=setInterval(()=>{left--;if(left<=0){left=0;clearInterval(h);h=null;t.textContent='⏱ התחילו '+m+' דקות';toast('הזמן הסתיים');}draw();},1000);});});
+
+/* text checker: rule based feedback on a requirement, a user story or a prompt */
+const VAGUE=['מהיר','מהירה','ידידותי','ידידותית','נוח','נוחה','יעיל','יעילה','קל','קלה','טוב','טובה','פשוט','פשוטה','מודרני','מודרנית','גמיש','גמישה','איכותי','איכותית','חכם','חכמה','מתקדם','מתקדמת','בהקדם','בערך','וכו'];
+const has=(t,arr)=>arr.some(w=>t.includes(w));
+const RULES={
+ req:[['מי המשתמש','כתוב מי משתמש או מי אחראי',t=>has(t,['המשתמש','הלקוח','המלצר','המנהל','העובד','הנציג','המערכת','המזמין','השף','הטבח','המוקדן','הרכז','המתנדב','התורם','הסטודנט','המרצה','בעל ','בעלת ','מנהל','לקוח','עובד'])],
+      ['מה הפעולה','יש פועל ברור: מה המערכת עושה',t=>has(t,['תציג','תשלח','תשמור','תחשב','תאפשר','תתריע','תעדכן','תרשום','תפיק','תבדוק','תסמן','יקבל','תקבל','יוכל','תוכל','יראה','תראה','מציג','שולח','שומר','מחשב','מאפשר','מתריע','מעדכן'])],
+      ['מספר שאפשר למדוד','יש מספר: זמן, כמות או אחוז',t=>/\d/.test(t)],
+      ['בלי מילים עמומות','אין מילים כמו מהיר, נוח, ידידותי',t=>!VAGUE.some(w=>new RegExp('(^|[\\s,.])'+w+'([\\s,.]|$)').test(t))],
+      ['באיזה מצב','כתוב מתי או באיזה תנאי',t=>has(t,['כאשר','כש','אם ','בעת','לאחר','אחרי','לפני','בתוך','עד ','בכל '])]],
+ story:[['בתור מי','פותח בתפקיד: בתור ...',t=>/(^|\s)(בתור|כ[א-ת]{3,})/.test(t)],
+      ['מה רוצים','כתוב מה המשתמש רוצה לעשות',t=>has(t,['אני רוצה','ברצוני','אני צריך','אני צריכה','אני מבקש','אני מבקשת'])],
+      ['בשביל מה','כתובה התועלת: כדי ש...',t=>has(t,['כדי ','על מנת','כך ש'])],
+      ['תועלת, לא פתרון','לא נקוב כפתור, מסך או טכנולוגיה',t=>!has(t,['כפתור','מסך','טבלה','אפליקציה','SQL','דאטהבייס','בסיס נתונים','אקסל','Excel'])]],
+ prompt:[['הקשר','מי אנחנו ומה המצב (הקשר)',t=>has(t,['אני ','אנחנו','הארגון','העסק','החברה','העמותה','המסעדה','אצלנו','רקע','הקשר'])&&t.length>60],
+      ['משימה','פועל ברור: מה מבקשים שייעשה',t=>has(t,['כתוב','נסח','סכם','הצע','בנה','צור','השווה','בדוק','מיין','דרג','הפק','תכנן','זהה','פרט','הסבר'])],
+      ['אילוצים','מה אסור, מה חובה, על מה להתבסס',t=>has(t,['אל ','בלי ','ללא ','רק ','לכל היותר','לא יותר','חובה','אסור','אם אינך','אם חסר','אל תמציא','התבסס'])],
+      ['פורמט','איך התשובה צריכה להיראות',t=>has(t,['טבלה','רשימה','סעיפים','שורות','עמודות','פסקה','משפטים','נקודות','כותרת','בעברית','פורמט'])],
+      ['בקשה לשאלות הבהרה','מזמינים את העוזר לשאול לפני שהוא עונה',t=>has(t,['שאל אותי','שאלות הבהרה','שאל שאלות','אם חסר'])]]};
+$$('.checker').forEach(b=>{const R=RULES[b.dataset.kind],ta=$('.ckin',b),list=$('.cklist',b),bar=$('.meter i',b),ml=$('.mlab',b);
+ list.innerHTML=R.map(r=>'<li><i>○</i><span><b>'+r[0]+'</b>'+r[1]+'</span></li>').join('');
+ const run=()=>{const t=ta.value.trim();if(t.length<8){ml.textContent='כתבו לפחות משפט אחד, ואז לחצו על ״בדקו״';return -1;}let ok=0;$$('li',list).forEach((li,i)=>{const g=!!R[i][2](t);li.className=g?'g':'b';$('i',li).textContent=g?'✔':'✘';if(g)ok++;});
+  const p=Math.round(ok/R.length*100);bar.style.width=p+'%';bar.style.background=p<50?'#e5484d':p<100?'#e8960c':'#25a65f';ml.textContent=ok===R.length?'כל הרכיבים נמצאו. עכשיו בדקו בעצמכם: האם התוכן נכון?':('נמצאו '+ok+' מתוך '+R.length+'. השלימו את מה שמסומן ב-✘ ובדקו שוב.');b.classList.toggle('solved',ok===R.length);return ok;};
+ b.__run=run;$('.chk',b).addEventListener('click',run);$('.exb',b).addEventListener('click',e=>{ta.value=e.currentTarget.dataset.ex;run();});
+ $('.rst',b).addEventListener('click',()=>{ta.value='';$$('li',list).forEach(li=>{li.className='';$('i',li).textContent='○';});bar.style.width='0';ml.textContent='כתבו ניסוח ולחצו על ״בדקו״';b.classList.remove('solved');});});
+
+
+/* query visualiser: the tables react to the step that was just revealed. One table takes the effects of the walk;
+   several tables (or a database tool, class multi) each carry their own. Effects: cols, rows, order, warn, set, cw, cg, show, showc, pc; hide, hidec. */
+$$('.qviz').forEach(v=>{const steps=$$('.qstep',v);const own=v.classList.contains('multi');
+ const T=$$('.qtab',v).map((q,qi)=>{const eff=JSON.parse((own?q.dataset.eff:(qi?'{}':v.dataset.eff))||'{}');const tds=$$('tbody td',q);tds.forEach(t=>t.dataset.o=t.innerHTML);return{q,eff,tb:$('tbody',q),rows:$$('tbody tr',q),tds};});
+ const dbl=$$('.dbl',v);
+ const syncT=(t,k)=>{const q=t.q,eff=t.eff,tb=t.tb,rows=t.rows;const hid=eff.hide||[],hidc=eff.hidec||[];const cell=(r,c)=>q.querySelector('tbody tr[data-r="'+r+'"] td[data-c="'+c+'"]');
+  let cols=null,keep=null,order=null,warn=null,sets=[],cw=[],cg=[],shw=[],shc=[],pc=[];
+  for(let i=1;i<=k;i++){const e=eff[i];if(!e)continue;if(e.cols)cols=e.cols;if(e.rows)keep=e.rows;if(e.order)order=e.order;warn=e.warn||null;cw=e.cw||[];if(e.cg)cg=e.cg;if(e.set)sets=sets.concat(e.set);if(e.show)shw=shw.concat(e.show);if(e.showc)shc=shc.concat(e.showc);if(e.pc)pc=pc.concat(e.pc);}
+  t.tds.forEach(x=>{if(x.innerHTML!==x.dataset.o)x.innerHTML=x.dataset.o;x.classList.remove('cset','cwarn','cgood');});
+  sets.forEach(s=>{const e=cell(s[0],s[1]);if(e){e.innerHTML=s[2];e.classList.add('cset');}});cw.forEach(s=>{const e=cell(s[0],s[1]);if(e)e.classList.add('cwarn');});cg.forEach(s=>{const e=cell(s[0],s[1]);if(e)e.classList.add('cgood');});
+  rows.forEach(r=>r.classList.toggle('rhid',hid.includes(+r.dataset.r)&&!shw.includes(+r.dataset.r)));
+  $$('[data-c]',q).forEach(c=>{const ci=+c.dataset.c;c.classList.toggle('chl',!!cols&&cols.includes(ci));c.classList.toggle('cdim',!!cols&&!cols.includes(ci));c.classList.toggle('chid',hidc.includes(ci)&&!shc.includes(ci));
+   c.classList.remove('p1','p2','p3','p4');const pp=pc.filter(x=>x[0]===ci).pop();if(pp)c.classList.add(pp[1]);});
+  rows.forEach(r=>{r.classList.toggle('rout',!!keep&&!keep.includes(+r.dataset.r));r.classList.toggle('rwarn',!!warn&&warn.includes(+r.dataset.r));});const want=(order||rows.map((_,i)=>i)).map(i=>rows[i]);if(want.some((r,i)=>tb.children[i]!==r))want.forEach(r=>tb.appendChild(r));};
+ const sync=()=>{const k=steps.filter(s=>s.classList.contains('show')).length;T.forEach(t=>syncT(t,k));
+  const bad=i=>T.some(t=>t.eff[i]&&(t.eff[i].warn||t.eff[i].cw)),good=i=>T.some(t=>t.eff[i]&&t.eff[i].cg);
+  steps.forEach((st,i)=>{st.classList.toggle('qbad',bad(i+1)&&i===k-1);st.classList.toggle('qok',good(i+1)&&i===k-1);st.classList.toggle('qcur',i===k-1);});
+  const cn=k?steps[k-1].dataset.n:'';dbl.forEach(l=>l.classList.toggle('cur',l.dataset.n===cn));};
+ const code=$('.qcode',v),opt={attributes:true,subtree:true,attributeFilter:['class']};const mo=new MutationObserver(()=>{mo.disconnect();sync();mo.takeRecords();mo.observe(code,opt);});mo.observe(code,opt);sync();v.__sync=sync;});
+
+
+/* static slides use the whole height: the body is enlarged until it fills the slide */
+function fitSlides(){const k=()=>stage.getBoundingClientRect().width/1280||1;document.documentElement.classList.add('mvoff');
+ slides.forEach(s=>{if(s.classList.contains('pd')||s.classList.contains('s1')||s.querySelector('.order,.checker,.memew,.mc,.qviz'))return;
+  const grows=!!s.querySelector('.act:not(.sorter),.mc');const LIM=grows?612:664;
+  const kids=[...s.children].filter(c=>!c.matches('.kick,h2,.ft,.toon,.crumb'));if(!kids.length)return;kids.forEach(c=>c.style.zoom='');
+  const bottom=()=>{const sr=s.getBoundingClientRect();return Math.max(...kids.map(c=>c.getBoundingClientRect().bottom-sr.top))/k();};
+  const top=(kids[0].getBoundingClientRect().top-s.getBoundingClientRect().top)/k();const room=LIM-top,h=bottom()-top;if(h<=0||h>room*0.95)return;
+  const wide=()=>s.scrollWidth>s.clientWidth+1||[...s.querySelectorAll('.mock .mi')].some(m=>m.scrollWidth>m.clientWidth+1);let z=Math.min(1.7,room/h);for(let i=0;i<20&&z>1.03;i++){kids.forEach(c=>c.style.zoom=z);if(bottom()<=LIM&&!wide())break;z-=0.035;}
+  if(z<=1.03||bottom()>LIM||wide())kids.forEach(c=>c.style.zoom='');});document.documentElement.classList.remove('mvoff');}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fitSlides);window.__fitSlides=fitSlides;
+
+
+/* drag: complete a statement by dragging chips into blanks; hints grow with each miss */
+$$('.drag').forEach(b=>{const slots=$$('.dslot',b),chips=$$('.dchip',b),fb=$('.fbbar',b),sc=$('.score',b),res=$('.dres',b);const cheer=(b.dataset.cheer||'').split('|');let nc=0,tries={},lvl={};
+ const act=()=>slots.find(s=>s.classList.contains('act'));
+ const setAct=s=>{slots.forEach(x=>x.classList.toggle('act',x===s));};
+ const next=()=>slots.find(s=>!s.classList.contains('ok'));
+ const left=()=>slots.filter(s=>!s.classList.contains('ok')).length;
+ const done=()=>{sc.textContent=(slots.length-left())+' / '+slots.length;if(!left()){b.classList.add('solved');res.classList.add('on');say(fb,true,'<b>🎉 כל הכבוד, הפקודה שלמה.</b>'+(res.textContent.trim()?' ראו מה המסד עשה איתה.':''));}};
+ const place=(s,c,given)=>{s.classList.add('ok');s.classList.toggle('given',!!given);s.innerHTML='<b>'+c.innerHTML+'</b>';c.classList.add('used');setAct(next());
+  if(left())say(fb,true,(given?'<b>הנה התשובה.</b> ':'<b>'+cheer[nc++%cheer.length]+'</b> ')+s.dataset.w+' <span class="dcnt">נשארו '+left()+'.</span>');done();};
+ const flash=(e)=>{e.classList.add('bad');setTimeout(()=>e.classList.toggle('bad',false),600);};
+ const tryPut=(s,c)=>{if(!s||!c||s.classList.contains('ok')||c.classList.contains('used'))return;const k=s.dataset.k;
+  if(c.dataset.v===s.dataset.a){place(s,c,false);return;}
+  tries[k]=(tries[k]||0)+1;flash(s);flash(c);
+  const t=tries[k];say(fb,false,t===1?'<b>עדיין לא, וזה בסדר.</b> '+s.dataset.h1:t===2?'<b>עוד רמז:</b> '+s.dataset.h2:'<b>כמעט.</b> '+s.dataset.h2+' אפשר גם ללחוץ ״השלימו לי״.');};
+ chips.forEach(c=>{c.addEventListener('click',()=>tryPut(act()||next(),c));
+  c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',c.dataset.v);b.__drag=c;c.classList.add('lift');});
+  c.addEventListener('dragend',()=>c.classList.toggle('lift',false));});
+ slots.forEach(s=>{s.addEventListener('click',()=>{if(!s.classList.contains('ok')){setAct(s);say(fb,null,'משבצת '+(+s.dataset.k+1)+' נבחרה. גררו אליה קובייה, או לחצו על קובייה.');}});
+  s.addEventListener('dragover',e=>{e.preventDefault();s.classList.add('over');});
+  s.addEventListener('dragleave',()=>s.classList.toggle('over',false));
+  s.addEventListener('drop',e=>{e.preventDefault();s.classList.toggle('over',false);if(!s.classList.contains('ok'))setAct(s);tryPut(s,b.__drag);});});
+ $('.dhint',b).addEventListener('click',()=>{const s=act()||next();if(!s)return;const k=s.dataset.k;lvl[k]=(lvl[k]||0)+1;say(fb,'half',lvl[k]===1?'<b>💡 רמז:</b> '+s.dataset.h1:'<b>💡 רמז נוסף:</b> '+s.dataset.h2);});
+ $('.dgive',b).addEventListener('click',()=>{const s=act()||next();if(!s)return;const c=chips.find(c=>!c.classList.contains('used')&&c.dataset.v===s.dataset.a);if(c)place(s,c,true);});
+ $('.rst',b).addEventListener('click',()=>{slots.forEach((s,i)=>{['ok','given','bad'].forEach(x=>s.classList.toggle(x,false));s.innerHTML='<i>'+(i+1)+'</i>';});chips.forEach(c=>{c.classList.toggle('used',false);});tries={};lvl={};nc=0;setAct(slots[0]);b.classList.toggle('solved',false);res.classList.toggle('on',false);sc.textContent='0 / '+slots.length;say(fb,null,'גררו קובייה אל משבצת 1, או לחצו על קובייה.');});});
+
+/* environment: the SQL lab opens over the slide, on one short activation (meeting 4 on) */
+(function(){const bs=$$('.envgo');if(!bs.length)return;let ov=null;
+ const close=()=>{if(!ov)return;ov.remove();ov=null;document.body.classList.remove('envon');};
+ const open=src=>{close();ov=document.createElement('div');ov.id='envov';
+  ov.innerHTML='<div class="envbar"><b>🧪 סביבת העבודה: מסד SQLite אמיתי, עם השבוע של הביסטרו</b><span>Esc סוגר</span><button class="abtn envx">✕ חזרה למצגת</button></div><iframe src="'+src+'" title="סביבת העבודה"></iframe>';
+  document.body.appendChild(ov);document.body.classList.add('envon');
+  ov.querySelector('.envx').addEventListener('click',close);ov.addEventListener('click',e=>e.stopPropagation());
+  setTimeout(()=>{const f=ov&&ov.querySelector('iframe');if(f)f.focus();},400);};
+ bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();open(b.dataset.src);}));
+ addEventListener('keydown',e=>{if(!ov)return;if(e.key==='Escape')close();e.stopImmediatePropagation();},true);
+ addEventListener('message',e=>{if(e.data&&e.data.envClose)close();});
+ window.__env={open,close,isOpen:()=>!!ov};})();
+
+
+/* kinetic stage (meeting 5 on): every card takes the state of the number of steps revealed so far; lines and captions show between two steps */
+$$('.kviz').forEach(v=>{const code=$('.qcode',v),steps=$$('.qstep',v),cards=$$('.kc',v),marks=$$('[data-ks]',v);
+ const S=cards.map(c=>JSON.parse(c.dataset.s));cards.forEach((c,i)=>{c.__k=(S[i][0]&&S[i][0][2])||'';});
+ const sync=()=>{const k=steps.filter(s=>s.classList.contains('show')).length;let q=0;
+  cards.forEach((c,i)=>{const a=S[i][Math.min(k,S[i].length-1)];const key=JSON.stringify(a);if(c.__p!==undefined&&c.__p!==key){c.style.setProperty('--kd',Math.min(q*60,600)+'ms');q++;}else c.style.setProperty('--kd','0ms');c.__p=key;
+   if(c.__k)c.__k.split(' ').filter(Boolean).forEach(x=>c.classList.remove(x));
+   if(!a){c.classList.add('kh');c.__k='';return;}
+   c.classList.remove('kh');c.style.transform='translate('+a[0]+'px,'+a[1]+'px) rotate('+(a[3]||0)+'deg)';c.__k=a[2]||'';
+   c.__k.split(' ').filter(Boolean).forEach(x=>c.classList.add(x));});
+  marks.forEach(m=>{const r=m.dataset.ks.split(',').map(Number);m.classList.toggle('kon',k>=r[0]&&k<r[1]);});};
+ const opt={attributes:true,subtree:true,attributeFilter:['class']};const mo=new MutationObserver(()=>{mo.disconnect();sync();mo.takeRecords();mo.observe(code,opt);});mo.observe(code,opt);sync();v.__ksync=sync;});
+
+/* motion layer (meeting 5 on): a small celebration on a right answer, numbers that count up, the route on part openers */
+(function(){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,ALL=/[?&]all/.test(location.search);
+ const COL=['#ff6a4d','#f0b429','#25a65f','#2f6fd6','#6d4df2','#d6336c','#0f9d90'];let entered=performance.now();
+ function burst(el,n){if(RM||ALL||!el||performance.now()-entered<300)return;const r=el.getBoundingClientRect();if(!r.width)return;
+  const L=document.createElement('div');L.className='mvfx';document.body.appendChild(L);const x0=r.left+r.width/2,y0=r.top+Math.min(r.height/2,40);
+  for(let i=0;i<(n||28);i++){const p=document.createElement('i'),z=6+Math.random()*7;
+   p.style.cssText='left:'+x0+'px;top:'+y0+'px;width:'+z+'px;height:'+(Math.random()<.5?z:z*1.8)+'px;background:'+COL[i%COL.length]+';border-radius:'+(Math.random()<.35?'50%':'2px');L.appendChild(p);
+   const a=(-90+(Math.random()*150-75))*Math.PI/180,v=130+Math.random()*200,dx=Math.cos(a)*v,dy=Math.sin(a)*v,rot=Math.random()*720-360;
+   p.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:'translate(calc(-50% + '+dx*.75+'px),calc(-50% + '+dy*.75+'px)) rotate('+rot*.6+'deg)',opacity:1,offset:.55},
+    {transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+(dy+160)+'px)) rotate('+rot+'deg)',opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'});}
+  setTimeout(()=>L.remove(),1900);}
+ window.__burst=burst;
+ /* numbers on the tablet count up from zero, and end on exactly the text they had */
+ function countUp(root){if(RM)return;$$('.tki b .n,.vb em,.hb b',root).forEach(e=>{if(e.children.length)return;if(e.dataset.o===undefined)e.dataset.o=e.textContent;const o=e.dataset.o;
+  const m=o.match(/^(\D*?)([\d,]*\d(?:\.\d+)?)(\D*)$/);if(!m)return;const v=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,com=m[2].includes(',');if(!v){e.textContent=o;return;}
+  const t0=performance.now()+250,D=900;cancelAnimationFrame(e.__raf);
+  const f=t=>{const x=Math.min(1,Math.max(0,(t-t0)/D)),y=1-Math.pow(1-x,3),w=v*y;let s=dec?w.toFixed(dec):String(Math.round(w));if(com)s=Number(s).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+   e.textContent=x>=1?o:m[1]+s+m[3];if(x<1)e.__raf=requestAnimationFrame(f);};e.textContent=m[1]+(dec?(0).toFixed(dec):'0')+m[3];e.__raf=requestAnimationFrame(f);});}
+ /* the route of the day on every part opener: parts done, this part, parts ahead */
+ const cr=$('.slide .crumb');const parts=cr?[...cr.children].map(x=>x.textContent):[];
+ if(parts.length)$$('.slide.pd').forEach(s=>{const n=+(($('.pd-num',s)||{}).textContent||0),pin=$('.pd-in',s);if(!n||!pin)return;const t=document.createElement('div');t.className='pdtrack';t.setAttribute('aria-hidden','true');
+  t.innerHTML=parts.map((p,j)=>'<div class="pts'+(j+1<n?' done':j+1===n?' now':'')+'" style="--i:'+j+'"><i>'+(j+1<n?'✓':j+1)+'</i><span>'+p+'</span></div>').join('');pin.insertBefore(t,pin.firstChild);});
+ $$('.flips').forEach(f=>$$('.fl',f).forEach((x,i)=>x.style.setProperty('--fi',i)));
+ /* one watcher: a slide comes on, a vote is revealed, an activity is solved, a multiple choice is right */
+ const mo=new MutationObserver(rs=>{rs.forEach(r=>{const t=r.target,was=' '+(r.oldValue||'')+' ',c=t.classList,got=k=>c.contains(k)&&!was.includes(' '+k+' ');
+  if(c.contains('slide')&&got('on')){entered=performance.now();countUp(t);}
+  else if(c.contains('tch')&&got('show'))countUp(t);
+  else if(c.contains('pv')&&got('show')){const o=t.closest('.pred')&&$('.po.ok',t.closest('.pred'));setTimeout(()=>burst(o,30),180);}
+  else if(c.contains('act')&&got('solved'))burst($('.fbbar',t)||t,$('.given',t)?12:30);
+  else if(c.contains('mc')&&got('done'))setTimeout(()=>{if(!$('.o.bad',t))burst($('.o.ok',t),22);},0);});});
+ mo.observe(stage,{attributes:true,subtree:true,attributeFilter:['class'],attributeOldValue:true});
+ const on=$('.slide.on');if(on)countUp(on);})();
