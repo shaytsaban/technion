@@ -3,7 +3,7 @@ _PIN, _POUT = 600, 80
 _MD = [('Haiku 5.5', 0.10, 0.50, 'מיון, חילוץ, ניתוב'), ('Sonnet 5.6', 2, 10, 'כתיבה, ניתוח'), ('Opus 5.6', 4, 20, 'משימות מורכבות')]
 _cost = lambda i, o, n=312: n * (_PIN * i + _POUT * o) / 1e6
 opener(5, 'מחיר ופרטיות', 'המודל טוב מספיק. אולאף שואל כמה זה עולה. דנה שואלת משהו אחר: ״ההודעה על הילד שהיה במיון, לאן היא נשלחת?״',
-       ['החשבון החודשי, בסנטים', 'מה יוצא מהביסטרו, ומה לא חייב לצאת', 'מודל בענן מול מודל אצלנו', 'וסועד אחד שכותב הוראות למודל'], 45)
+       ['החשבון החודשי, בסנטים', 'מה יוצא מהביסטרו, ומה לא חייב לצאת', 'מודל בענן מול מודל אצלנו', 'וסועד אחד שכותב הוראות למודל'], 40)
 
 _PR = [('מחירון Anthropic, נבדק ב-23.12.2026', 'https://platform.claude.com/docs/en/models/haiku-5-5/overview')]
 SS('e-cost', 'כמה עולה לקרוא 312 הודעות?',
@@ -33,14 +33,15 @@ SS('e-mask', 'לפני ואחרי: מה השרת שולח',
 PICK('e-pick', 'מה מסירים מההודעה?', 'פעילות: מה מוחקים לפני ששולחים?', 'ההודעה: ״שלום, כאן מיכל כהן, 050-0000315. הבן שלי, בן 6, אלרגי לאגוזים. חוגגים בגן דובדבן.״ סמנו מה להסיר.',
      [('מיכל כהן', 1, 'שם. לא משנה את הסוג.'), ('050-0000315', 1, 'טלפון. קל לזהות אוטומטית, לפי התבנית.'), ('אלרגי לאגוזים', 0, 'בלי זה אין מה לסווג.'), ('גן דובדבן', 1, 'שם של מקום שמזהה ילד.'), ('הבן שלי', 0, 'לא מזהה אף אחד, ועוזר להבין.'), ('בן 6', 0, 'לבד הוא לא מזהה. עם שם הגן, כבר כמעט.')], cols=3)
 
+_oc = "UPDATE labels SET quote = '(נמחק)'\nWHERE message_id IN (SELECT message_id\n  FROM messages WHERE sent_at < '2027-02-02');"
 _ob = "UPDATE messages SET body = '(נמחק)'\nWHERE sent_at < '2027-02-02';"
-_oq = 'SELECT m.message_id, l.kind, m.body\nFROM messages m JOIN labels l\n  ON l.message_id = m.message_id\nLIMIT 4;'
-_oset = MSG_T + '\n' + MSG_D + '\n' + LAB_T + '\n' + ''.join(f"INSERT INTO labels VALUES ({m['id']}, '{m['v2'][0]}', {m['v2'][1]}, '{m['text'][:12]}');" for m in MSGS[:4])
-_od = DB7(_oset); _od.executescript(_ob); _or = _od.execute(_oq).fetchall(); assert [r[2] for r in _or[:2]] == ['(נמחק)'] * 2 and _or[2][2] != '(נמחק)', _or
-DBTOOL('e-old', 'וכמה זמן שומרים?', 'מוחקים את הטקסט, שומרים את המספר', 'נקבע כלל: טקסט של הודעה נמחק חודש אחרי הביקור. הסיווג נשאר, כדי שנוכל לספור.',
-       ['מעדכנים הודעות ישנות: הטקסט מוחלף ב-״(נמחק)״.', 'קוראים את ארבע ההודעות הראשונות, עם הסיווג.', 'בשתי הראשונות: **הסוג נשאר, התוכן איננו.**'],
-       [dict(lines=_L8(1, _ob), run=1, expect='n:2', he='שתי שורות עודכנו.'), dict(lines=_L8(2, _oq), run=2, he='ארבע שורות.', rows=[[str(x) for x in r] for r in _or])],
-       'עדיין יודעים כמה הודעות בריאות היו. **כבר לא יודעים על הילד של מי.**', tables=RG(['message_id', 'kind', 'body'], _or, 2, hot=[0, 1]), setup=_oset, grid='minmax(0,1fr) minmax(0,1.15fr)', kick='במסד אמיתי')
+_oq = 'SELECT l.kind, l.quote, m.body\nFROM messages m JOIN labels l\n  ON l.message_id = m.message_id\nORDER BY m.message_id LIMIT 3;'
+_oset = MSG_T + '\n' + MSG_D + '\n' + LAB_T + '\n' + ''.join(f"INSERT INTO labels VALUES ({m['id']}, '{m['v2'][0]}', {m['v2'][1]}, '{' '.join(m['text'].split()[:3])}');" for m in MSGS[:3])
+_od = DB7(_oset); _od.executescript(_oc); _od.executescript(_ob); _or = _od.execute(_oq).fetchall(); assert [r[1:] for r in _or[:2]] == [('(נמחק)', '(נמחק)')] * 2 and '(נמחק)' not in _or[2], _or
+DBTOOL('e-old', 'וכמה זמן שומרים?', 'מוחקים את הטקסט, שומרים את המספר', 'נקבע כלל: טקסט של הודעה נמחק חודש אחרי השליחה. הסיווג נשאר, כדי שנוכל לספור.',
+       ['קודם הציטוט שבסיווג: **גם הוא מילים של הסועד.**', 'ואז הטקסט של ההודעה עצמה.', 'קוראים שלוש הודעות. בשתי הישנות: **הסוג נשאר, המילים אינן.**'],
+       [dict(lines=_L8(1, _oc), run=1, expect='n:2', he='שני ציטוטים נמחקו.'), dict(lines=_L8(2, _ob), run=2, expect='n:2', he='שתי הודעות נמחקו.'), dict(lines=_L8(3, _oq), run=3, he='שלוש שורות.', rows=[[str(x) for x in r] for r in _or])],
+       'עדיין יודעים כמה הודעות בריאות היו. **כבר לא יודעים מה נכתב בהן.**', tables=RG(['kind', 'quote', 'body'], _or, 3, hot=[0, 1]), setup=_oset, grid='minmax(0,1fr) minmax(0,1.15fr)', kick='במסד אמיתי')
 
 SS('e-sam', 'סמסונג, אפריל 2023',
    CLIP('TechCrunch', '2 במאי 2023', 'סמסונג הגבילה את השימוש בכלי AI יוצר', 'אחרי שמידע פנימי של החברה הוזן ל-ChatGPT, החברה הגבילה את השימוש בכלים כאלה במכשירים שלה.', [('TechCrunch, 2 במאי 2023', 'https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/')]) +

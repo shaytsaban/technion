@@ -66,7 +66,7 @@ const PH=(i,n,p,z,sl,b)=>'<div class="ph" data-p="'+i+'"><h3>📱 '+(M[cur].two?
 function phones(){const m=M[cur],h=$('#ph');
  if(m.spy)h.innerHTML='<div class="ph" data-p="0"><h3>🕵️ דפדפן של זר</h3><p class="dim" style="font-size:17px">הוא פתח את קוד הדף, ומצא בו את המפתח הציבורי. עכשיו הוא שולח:</p><div class="e rq"><code>GET /reservations</code></div><button class="b r go">תראו לי את כל ההזמנות</button><div class="ans">עוד לא נשלח</div></div>';
  else if(m.two)h.innerHTML='<div class="pair" style="flex:1;min-height:0">'+PH(0,'נעמה','050-0000201',7,'19:00','')+PH(1,'גיל','052-0000202',6,'19:00','')+'</div><button class="b g go" style="text-align:center">⚡ שניהם לוחצים באותה שנייה</button>';
- else h.innerHTML=PH(0,'נעמה','050-0000201',m.size===undefined?(m.twice?3:7):m.size,m.slot||'19:00',m.twice?'שמרו לי שולחן (לוחץ פעמיים)':'שמרו לי שולחן');
+ else h.innerHTML=PH(0,m.twice?'תמר':'נעמה',m.twice?'050-0000101':'050-0000201',m.size===undefined?(m.twice?3:7):m.size,m.slot||'19:00',m.twice?'שמרו לי שולחן (לוחץ פעמיים)':'שמרו לי שולחן');
  const k=m.sw;$('#sw').innerHTML=k?'<label class="sw"><input type="checkbox" id="tg" '+(on[k]?'checked':'')+'><span>'+SW[k][0]+'<small>'+SW[k][1]+'</small></span></label>':'';
  const t=$('#tg');if(t)t.onchange=()=>{on[k]=t.checked;reset(true);};
  h.querySelectorAll('.go').forEach(b=>b.onclick=()=>go(b));}

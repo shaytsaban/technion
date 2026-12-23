@@ -1,6 +1,6 @@
 # Meeting 8, part 3: from free text to a row: a fixed template, a closed list, an answer in fields, and a database that refuses what is not allowed.
 opener(3, 'מטקסט לשורה', 'המודל יודע לקרוא. אבל דנה לא צריכה פסקה, היא צריכה תור מסודר. איך הופכים טקסט חופשי לשורה בטבלה, שאפשר לסנן ולמיין?',
-       ['מה בדיוק אנחנו רוצים מכל הודעה', 'תבנית קבועה ורשימה סגורה', 'המסד בתור שומר סף', 'ציטוט: העוגן שמאפשר לבדוק', 'והתור שדנה רואה בבוקר'], 60)
+       ['מה בדיוק אנחנו רוצים מכל הודעה', 'תבנית קבועה ורשימה סגורה', 'המסד בתור שומר סף', 'ציטוט: העוגן שמאפשר לבדוק', 'והתור שדנה רואה בבוקר'], 50)
 
 SS('c-want', 'מתחילים מהסוף: מה דנה צריכה לראות',
    ROW('<small class="ttl">מה נכנס</small><div class="gap8">״הבן שלי לא נוגע בחלב. בפעם הקודמת זה נגמר במיון.״</div>',
@@ -83,17 +83,18 @@ ORDER('c-ord', 'מהודעה לתור', 'פעילות: מסדרים את המס�
       [('ההודעה נשמרת ב-`messages`', 'קודם שומרים את המקור.'), ('השרת מרכיב תבנית ושולח למודל', 'טקסט ההודעה בלבד.'), ('המודל מחזיר שלושה שדות', 'סוג, ביטחון, ציטוט.'), ('נבדק שהציטוט מופיע בהודעה', 'העוגן.'), ('הסיווג נשמר ב-`labels`', 'והמסד בודק את הרשימה.'), ('דנה רואה את ההודעה בתור', 'ממוינת לפי דחיפות.')],
       hint='מה חייב להיות שמור גם אם המודל לא יענה אף פעם?')
 
-_Lq = DB7(MSG_T, MSG_D, LAB_T); _Lq.executescript(''.join(f"INSERT INTO labels VALUES ({m['id']}, '{m['v2'][0]}', {m['v2'][1]}, '{m['text'][:12]}');" for m in MSGS[:8]))
-_QQ = "SELECT l.kind, m.body\nFROM messages m JOIN labels l\n  ON l.message_id = m.message_id\nORDER BY l.kind = 'בריאות' DESC,\n  l.kind = 'תלונה' DESC, m.sent_at\nLIMIT 4;"
-_qr = _Lq.execute(_QQ).fetchall(); assert [r[0] for r in _qr][:3] == ['בריאות', 'בריאות', 'תלונה'], _qr
-DBTOOL('c-queue', 'התור של דנה', 'התור שדנה רואה בבוקר', 'שמונה הודעות חיכו. קודם הן הופיעו לפי שעה. עכשיו:',
-       ['מחברים כל הודעה לסיווג שלה.', '**בריאות קודם,** אחר כך תלונות.', 'ובתוך כל קבוצה: לפי שעת ההגעה.', 'שתי ההודעות על בריאות **בראש,** גם זו עם האפיפן.'],
-       [dict(lines=_L8(1, '\n'.join(_QQ.split('\n')[:3])) + _L8(2, '\n'.join(_QQ.split('\n')[3:4])) + _L8(3, '\n'.join(_QQ.split('\n')[4:])), run=4, he='בריאות, בריאות, תלונה, ' + _qr[3][0] + '.', rows=[list(r) for r in _qr])],
-       'אותן הודעות. **סדר אחר, ואף אחד לא צריך לקרוא 312 כדי למצוא 18.**', tables=RG(['kind', 'body'], _qr, 4, hot=[0, 1], total=4), setup=MSG_T + '\n' + MSG_D + '\n' + LAB_T + '\n' + ''.join(f"INSERT INTO labels VALUES ({m['id']}, '{m['v2'][0]}', {m['v2'][1]}, '{m['text'][:12]}');" for m in MSGS[:8]), grid='minmax(0,1fr) minmax(0,1.15fr)', kick='במסד אמיתי')
+_QS = '\n'.join([MSG_T, MSG_D, LAB_T, 'DELETE FROM messages WHERE message_id > 8;', ''.join(f"INSERT INTO labels VALUES ({m['id']}, '{m['v2'][0]}', {m['v2'][1]}, '{' '.join(m['text'].split()[:3])}');" for m in MSGS[:7])])
+_Lq = DB7(_QS)
+_QQ = "SELECT l.kind, m.body\nFROM messages m LEFT JOIN labels l\n  ON l.message_id = m.message_id\nORDER BY l.kind IS NULL DESC,\n  l.kind = 'בריאות' DESC,\n  l.kind = 'תלונה' DESC, m.sent_at LIMIT 4;"
+_qraw = [list(r) for r in _Lq.execute(_QQ).fetchall()]; _qr = [(a or 'NULL', b) for a, b in _qraw]; assert [r[0] for r in _qr] == ['NULL', 'בריאות', 'בריאות', 'תלונה'], _qr
+DBTOOL('c-queue', 'התור של דנה', 'התור שדנה רואה בבוקר', 'שמונה הודעות חיכו. שבע סווגו, ובהודעה אחת המודל לא ענה. עכשיו:',
+       ['מחברים כל הודעה לסיווג שלה. **הודעה בלי סיווג נשארת.**', 'מי שלא סווגה **בראש,** ומיד אחריה בריאות.', 'אחר כך תלונות, ובכל קבוצה לפי שעה.', 'דנה פותחת את היום **בשלוש ההודעות** שאסור לפספס.'],
+       [dict(lines=_L8(1, '\n'.join(_QQ.split('\n')[:3])) + _L8(2, '\n'.join(_QQ.split('\n')[3:5])) + _L8(3, '\n'.join(_QQ.split('\n')[5:])), run=4, he='בלי סיווג, בריאות, בריאות, תלונה.', rows=_qraw)],
+       'אותן הודעות. **סדר אחר, ואף אחד לא צריך לקרוא 312 כדי למצוא 18.**', tables=RG(['kind', 'body'], _qr, 4, hot=[0, 1, 2], total=4), setup=_QS, grid='minmax(0,1fr) minmax(0,1.15fr)', kick='במסד אמיתי')
 
 SS('c-ba', 'לפני ואחרי, בעיניים של דנה',
-   ROW('<small class="ttl">לפני: לפי שעה</small>' + MINI(['#', 'ההודעה'], [[str(m['id']), m['text']] for m in MSGS[:6]], marks={(0, 1): 'r', (4, 1): 'r'}, cls='lg'),
-       ST(1, '<small class="ttl">אחרי: לפי דחיפות</small>' + MINI(['סוג', 'ההודעה'], [[a, b] for a, b in _qr] , marks={(0, 0): 'r', (0, 1): 'r', (1, 0): 'r', (1, 1): 'r', (2, 0): 'y'}, cls='lg')), cls='eq2 ba8') +
-   ST(2, TX('באדום: הודעות על בריאות. **קודם הן היו מפוזרות. עכשיו הן השורות הראשונות.**'), cls='band dg'), kick='התוצאה')
+   ROW('<small class="ttl">לפני: לפי שעה</small>' + MINI(['#', 'ההודעה'], [[str(m['id']), m['text']] for m in MSGS[:8]], marks={(0, 1): 'r', (4, 1): 'r', (7, 1): 'y'}, cls='lg'),
+       ST(1, '<small class="ttl">אחרי: לפי דחיפות</small>' + MINI(['סוג', 'ההודעה'], [['לא סווגה' if a == 'NULL' else a, b] for a, b in _qr], marks={(0, 0): 'y', (0, 1): 'y', (1, 0): 'r', (1, 1): 'r', (2, 0): 'r', (2, 1): 'r'}, cls='lg')), cls='eq2 ba8') +
+   ST(2, TX('באדום: הודעות על בריאות. בצהוב: הודעה שהמודל לא סיווג. **קודם הן היו מפוזרות. עכשיו הן השורות הראשונות.**'), cls='band dg'), kick='התוצאה')
 
 SS('br-c', 'הפסקה', '<div class="brk"><span>☕</span><p>' + TX('שאלה להפסקה: אם מישהו היה מסווג את המיילים שלכם, **איזו טעות אחת לא הייתם סולחים לו?**') + '</p></div>')

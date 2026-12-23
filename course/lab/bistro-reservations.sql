@@ -61,3 +61,10 @@ ALTER TABLE raw_bookings ENABLE ROW LEVEL SECURITY;
 -- WHERE table_no IN (SELECT table_no::TEXT FROM dining_tables)
 --   AND COALESCE(phone, '') <> ''
 --   AND party_size BETWEEN 1 AND 8;
+
+-- משימה 3: השורות שלא עברו. הרשימה הזאת הולכת לדנה.
+-- SELECT line, table_no, phone, party_size
+-- FROM raw_bookings
+-- WHERE table_no NOT IN (SELECT table_no::TEXT FROM dining_tables)
+--   OR COALESCE(phone, '') = ''
+--   OR party_size NOT BETWEEN 1 AND 8;
