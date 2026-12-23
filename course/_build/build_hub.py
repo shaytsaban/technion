@@ -4,11 +4,13 @@ import os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 exec(open(os.path.join(H, 'plan.py'), encoding='utf8').read())
 n = lambda s: f'<span class="n">{s}</span>'
-DK = {i: open(os.path.join(H, '..', 'lectures', f'lecture-{i}', 'presentation.html'), encoding='utf8').read().count('<section class="slide') for i in (1, 2, 3, 4, 5, 6)}
-AK = {i: len(__import__('json').load(open(os.path.join(H, 'tests', f'manifest-{i}.json'), encoding='utf8'))) for i in (1, 2, 3, 4, 5, 6)}
+DK = {i: open(os.path.join(H, '..', 'lectures', f'lecture-{i}', 'presentation.html'), encoding='utf8').read().count('<section class="slide') for i in (1, 2, 3, 4, 5, 6, 7, 8)}
+AK = {i: len(__import__('json').load(open(os.path.join(H, 'tests', f'manifest-{i}.json'), encoding='utf8'))) for i in (1, 2, 3, 4, 5, 6, 7, 8)}
+for i in (6, 7, 8):   # the same number the opening slide shows, live environments included
+    AK[i] = int(re.search(r'(\d+)(?:</\w+>)*\s*פעילויות בתוך השקפים', open(os.path.join(H, '..', 'lectures', f'lecture-{i}', 'presentation.html'), encoding='utf8').read())[1])
 NS, NA = DK[1], AK[1]
-BUILT = {1, 2, 3, 4, 5, 6}
-DRAFT = {6}   # built, not yet taught: marked as a draft
+BUILT = {1, 2, 3, 4, 5, 6, 7, 8}
+DRAFT = {6, 7, 8}   # built, not yet taught: marked as a draft
 REC = {1: 'ArdtFDfc7O8', 2: 'GZYMzYwv_EY'}     # meeting -> YouTube id
 css = open(os.path.join(H, 'shell', 'hub.css'), encoding='utf8').read() + '''
 .hero h1{font-size:clamp(38px,7vw,64px)}.hero .h1s{font-size:clamp(20px,3vw,28px);font-weight:700;color:#7fe3d6;margin-top:6px;line-height:1.25}
@@ -257,8 +259,60 @@ html = f"""<!doctype html>
 </ul></div>
 <div><h4>חומרי המפגש</h4>
 <div class="grp"><h5>1. במפגש</h5><div class="links">
-<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[6])} שקפים ו-{n(AK[6])} פעילויות, ומשחק תקציב: COMMIT ו-ROLLBACK צעד אחר צעד, ומבקשה לתוכנית עבודה בעמוד אחד.</span></span></a>
+<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[6])} שקפים ו-{n(AK[6])} פעילויות, משחק תקציב ומשחק עיכובים: COMMIT ו-ROLLBACK צעד אחר צעד, ומבקשה לתוכנית עבודה בעמוד אחד.</span></span></a>
+<a class="lk x" href="lab/tx.html" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>הטיוטה של דנה: סביבת תרגול</b><span class="d">שני מסכים ומסד אמיתי: לוחצים BEGIN, COMMIT ו-ROLLBACK, ורואים מה המטבח רואה.</span></span></a>
 <a class="lk s" href="lectures/lecture-6/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד, עם ההגדרות והתשובות.</span></span></a>
+</div></div>
+</div>
+</div>
+</article>
+
+<article class="lec" id="lesson-7">
+<div class="lec-head"><div class="lec-n">7</div><div><h3>הביסטרו סגור, וההזמנות נכנסות <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(7)} · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
+<div class="lec-body">
+<div><h4>מה עושים במפגש</h4><ul class="learn">
+<li>חלק {n(1)}, לצאת מהבר: כמה שיחות מתפספסות בלילה, למה עוברים לענן, וגיבוי שבאמת אפשר לשחזר</li>
+<li>חלק {n(2)}, מסד בענן: הטבלאות, הכללים, וקובץ של הזמנות ישנות שנטען בלי ללכלך</li>
+<li>חלק {n(3)}, מלחיצה לשורה: מה עובר מהטלפון לשרת, מהשרת למסד, ובחזרה</li>
+<li>חלק {n(4)}, השולחן האחרון: שני סועדים לוחצים יחד, וסועד אחד לוחץ פעמיים</li>
+<li>חלק {n(5)}, הדלת: מפתח גלוי, מפתח סודי, ומי רואה איזו שורה</li>
+<li>חלק {n(6)}, לאוויר: מפרט בעמוד אחד, בדיקות, פתיחה הדרגתית וניטור, ותרגול על העמותה</li>
+<li>שני מקרים אמיתיים, עם קישור למקור: GitLab ו-Moltbook</li>
+</ul></div>
+<div><h4>חומרי המפגש</h4>
+<div class="grp"><h5>1. במפגש</h5><div class="links">
+<a class="lk p" href="lectures/lecture-7/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[7])} שקפים ו-{n(AK[7])} פעילויות: ממסד בענן, דרך הלחיצה של סועדת, ועד הלילה הראשון באוויר.</span></span></a>
+<a class="lk x" href="lab/site.html" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>מהלחיצה לשורה: סביבת תרגול</b><span class="d">טלפון, שרת ומסד על מסך אחד. חמש משימות, מהזמנה פשוטה ועד אורח סקרן.</span></span></a>
+<a class="lk s" href="lectures/lecture-7/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד, עם ההגדרות והתשובות.</span></span></a>
+</div></div>
+<div class="grp"><h5>2. לבית</h5><div class="links">
+<a class="lk r" href="lab/bistro-reservations.sql" download><span class="e">🗄️</span><span><b>קובץ הטבלאות (SQL)</b><span class="d">מריצים בפרויקט ניסוי חינמי בענן. כל הנתונים בדויים.</span></span></a>
+<a class="lk r" href="lab/bookings.csv" download><span class="e">📋</span><span><b>קובץ ההזמנות (CSV)</b><span class="d">שמונה שורות מהמחברת. חלקן שגויות, בכוונה.</span></span></a>
+</div></div>
+</div>
+</div>
+</article>
+
+<article class="lec" id="lesson-8">
+<div class="lec-head"><div class="lec-n">8</div><div><h3>312 הודעות, ואחת על אפיפן <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(8)} · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
+<div class="lec-body">
+<div><h4>מה עושים במפגש</h4><ul class="learn">
+<li>חלק {n(1)}, 312 הודעות: מה מספיק לפתור בכלל או בשאילתה, ומתי צריך מודל שפה</li>
+<li>חלק {n(2)}, בתוך המודל: המילה הבאה, חלון ההקשר, אסימונים וטמפרטורה, ומה זה אומר לתכנון</li>
+<li>חלק {n(3)}, מטקסט לשורה: רשימה סגורה, ציטוט, ומסד שדוחה תשובה לא תקינה</li>
+<li>חלק {n(4)}, כמה הוא טוב: 40 הודעות מתויגות, פספוס מול אזעקת שווא, סף, והאדם שמאשר</li>
+<li>חלק {n(5)}, מחיר ופרטיות: כמה זה עולה, מה יוצא מהארגון, ענן מול מקומי, והזרקת הוראות</li>
+<li>חלק {n(6)}, לתת לו לעבוד: שבוע צל, נוהל ביקורת בעמוד אחד, ותרגול על העמותה</li>
+<li>שני מקרים אמיתיים, עם קישור למקור: Klarna וסמסונג</li>
+</ul></div>
+<div><h4>חומרי המפגש</h4>
+<div class="grp"><h5>1. במפגש</h5><div class="links">
+<a class="lk p" href="lectures/lecture-8/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[8])} שקפים ו-{n(AK[8])} פעילויות: מודל שפה שממיין הודעות של סועדים, ואנשים שקובעים מתי מאמינים לו.</span></span></a>
+<a class="lk x" href="lab/desk.html" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>שולחן הבקרה: סביבת תרגול</b><span class="d">ארבע משימות: המילה הבאה, מהודעה לשורה, קביעת סף ומחשבון עלות. תשובות המודל הוכנו מראש להדגמה.</span></span></a>
+<a class="lk s" href="lectures/lecture-8/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד, עם ההגדרות והתשובות.</span></span></a>
+</div></div>
+<div class="grp"><h5>2. לבית</h5><div class="links">
+<a class="lk r" href="lab/messages.csv" download><span class="e">📋</span><span><b>40 הודעות מסווגות (CSV)</b><span class="d">לתרגול, למי שרוצה לבדוק מודל לפני שעובדים על הפרויקט שלו. הטקסט בדוי.</span></span></a>
 </div></div>
 </div>
 </div>

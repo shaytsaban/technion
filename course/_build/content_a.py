@@ -13,7 +13,7 @@ NACT = [0]         # activities
 MAN = []           # manifest for the tests
 G = {}             # glossary
 
-NUM = re.compile(r'(?:(?<![^\s(>])[−-]|(?<![\w.,/]))(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?%?|\d+(?:\.\d+)*%?)')
+NUM = re.compile(r'(?<!\d)(?<!\d-)(?:\d{2,3}-\d{7}|\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}(?::\d{2})?)(?!\d)|(?:(?<![^\s(>])[−-]|(?<![\w.,/]))(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?%?|\d+(?:\.\d+)*%?)')
 
 
 def TX(s):
@@ -27,6 +27,7 @@ def TX(s):
 
 def S(sid, title, h, body, kick=None, cls='', kind='slide'):
     assert not any(s['id'] == sid for s in SL), 'duplicate slide id ' + sid
+    if '<' not in h: h = re.sub(r'(?<![\w:])(\d{1,2}:\d{2})(?![\w:])', r'<bdi dir="ltr">\1</bdi>', h)
     SL.append(dict(id=sid, title=title, h=h, body=body, kick=kick, cls=cls, kind=kind, part=CUR[0]))
 
 
@@ -292,12 +293,12 @@ def CHECKER(sid, title, h, story, kind, placeholder, example):
     S(sid, title, h, body, kick=KICK('מגרש משחקים'))
 
 
-def SUMMARY(sid, title, items, c3=False):
+def SUMMARY(sid, title, items, c3=False, kick='סיכום ביניים'):
     """What we learned in this part: plain cards."""
     cards = ''.join(f'<div class="lcard"><b>{TX(t)}</b><p>{TX(d)}</p></div>' for t, d in items)
     if MODE == 'pdf':
         S(sid, title, title, '<ul class="pl">' + ''.join(f'<li><b>{TX(t)}:</b> {TX(d)}</li>' for t, d in items) + '</ul>'); return
-    S(sid, title, title, f'<div class="learn{" c3" if c3 else ""}">{cards}</div>', kick=KICK('סיכום ביניים'))
+    S(sid, title, title, f'<div class="learn{" c3" if c3 else ""}">{cards}</div>', kick=KICK(kick))
 
 
 def HAVE(sid, items, done):
@@ -670,7 +671,9 @@ def DBTOOL(sid, title, h, question, steps, blocks, result, setup='', side=(), ta
            f'<div class="dbmain"><div class="dbbar"><span class="dbtab">SQL</span><span class="dbrun">▶ הרצה</span></div><div class="dbed">{ln}</div>'
            f'<div class="dblog">{lg}</div>' + (f'<div class="dbgrid">{gr}</div>' if gr else '') + '</div></div></div>')
     n = len(steps)
-    body = (f'<div class="qviz db multi" data-eff="{{}}"><div class="card qstem sm"><p>{TX(question)}</p></div>'
+    _ch = 60 if 'minmax(0,1.4fr)' in grid or 'minmax(0,1.5fr)' in grid else 48
+    big = ' dbbg' if not side and sum(len(t[2]) + 1 for t in tables) + sum(-(-max(1, len(t)) // _ch) for b in blocks for _, t in b['lines']) <= (9 if tables else 11) else ''
+    body = (f'<div class="qviz db multi{big}" data-eff="{{}}"><div class="card qstem sm"><p>{TX(question)}</p></div>'
             f'<div class="qgrid dbg" style="grid-template-columns:{grid}"><div class="qcode prose"><div class="st qhd" data-n="10">מה קורה, צעד אחר צעד:</div>{ql}'
             + ST(n + 2, f'<b>השורה התחתונה:</b> {TX(result)}', cls='band ans') + (BAND('dg', note, n + 3) if note else '') + f'</div>{win}</div></div>')
     S(sid, title, h, body, kick=KICK(kick), cls='qsl dbsl')
@@ -788,13 +791,16 @@ def PREDICT(sid, title, q, opts, ans, why, side='', kick='סקר ידיים', un
     """A class vote before the answer: the lecturer asks, hands go up for each option, a click reveals the answer and why.
     Not a test: nothing is scored. opts: the candidate answers (short). ans: the index of the right one."""
     if MODE == 'pdf':
-        S(sid, title, title, f'<p><b>חוזים לפני שמריצים:</b> {TX(q)}</p><p>' + ' · '.join(TX(o) for o in opts) + f'</p><div class="band ans"><b>התשובה: {TX(opts[ans])}.</b> {TX(why)}</div>')
+        S(sid, title, title, f'<p><b>שאלה לכיתה:</b> {TX(q)}</p><p>' + ' · '.join(TX(o) for o in opts) + f'</p><div class="band ans"><b>התשובה: {TX(opts[ans])}.</b> {TX(why)}</div>')
         return
     os = ''.join(f'<div class="po{" ok" if i == ans else ""}"><b>{TX(o)}</b>' + (f'<small>{TX(unit)}</small>' if unit else '') + '<span class="pvh">🙋</span></div>' for i, o in enumerate(opts))
-    body = (f'<div class="pred"><div class="pq"><span class="pqe">🤔</span><p>{TX(q)}</p></div>' + (f'<div class="pside">{side}</div>' if side else '') +
-            f'<div class="pos n{len(opts)}">{os}</div>' + ST(1, '🙋 מי בעד כל תשובה? מרימים ידיים, ואז חושפים.', cls='pvote') + ST(2, '', cls='pv') +
+    ln = max(len(re.sub(r'[*`]', '', o)) for o in opts)
+    size = ' xlong' if ln > 44 else ' long' if ln > 20 else ''  # long answers get smaller type (meetings 6 to 8)
+    pos = f'<div class="pos n{len(opts)}{size}">{os}</div>'
+    mid = f'<div class="ptwo"><div class="pside">{side}</div>{pos}</div>' if side else pos
+    body = (f'<div class="pred"><div class="pq"><span class="pqe">🤔</span><p>{TX(q)}</p></div>' + mid + ST(1, '🙋 מי בעד כל תשובה? מרימים ידיים, ואז חושפים.', cls='pvote') + ST(2, '', cls='pv') +
             ST(2, f'<b>התשובה: {TX(opts[ans])}.</b> {TX(why)}', cls='band ans pwhy') + '</div>')
-    S(sid, title, title, body, kick=KICK(kick + ' · לפני שמריצים'), cls='psl')
+    S(sid, title, title, body, kick=KICK(kick), cls='psl')
 
 
 def CLIP(paper, date, head, lead, src):
@@ -817,14 +823,15 @@ def FLIPS(tiles, n0=1, cols=5):
     return f'<div class="flips c{cols}">{out}</div>'
 
 
-def GRIDPICK(aid, title, h, task, rows, cols, ok, why=None, story=None, wrong='לא צריך את הטבלה הזאת לשאלה הזאת.', kick='פעילות'):
+def GRIDPICK(aid, title, h, task, rows, cols, ok, why=None, story=None, wrong='לא צריך את הטבלה הזאת לשאלה הזאת.', kick='פעילות', cells=None, hint='לחצו על כל משבצת שהשאלה צריכה.'):
     """A matrix to click: every needed cell turns green, a cell that is not needed flashes red with the reason.
-    rows, cols: labels. ok: the needed cells (r, c). why: {(r, c): text}; a needed cell without a text gets ״נכון״."""
+    rows, cols: labels. ok: the needed cells (r, c). why: {(r, c): text}; a needed cell without a text gets ״נכון״. cells: the text inside every cell, for a table with values."""
     why = why or {}
+    cv = lambda ri, ci: TX(cells[ri][ci]) if cells else ''
     if MODE == 'pdf':
         th = ''.join(f'<th>{TX(c)}</th>' for c in cols)
-        q = f'<table class="tbl2"><tr><th></th>{th}</tr>' + ''.join(f'<tr><td>{TX(r)}</td>' + '<td>☐</td>' * len(cols) + '</tr>' for r in rows) + '</table>'
-        a = f'<table class="tbl2"><tr><th></th>{th}</tr>' + ''.join(f'<tr><td>{TX(r)}</td>' + ''.join(f'<td>{"✔" if (ri, ci) in ok else ""}</td>' for ci in range(len(cols))) + '</tr>' for ri, r in enumerate(rows)) + '</table>'
+        q = f'<table class="tbl2"><tr><th></th>{th}</tr>' + ''.join(f'<tr><td>{TX(r)}</td>' + ''.join(f'<td>{cv(ri, ci) or "☐"}</td>' for ci in range(len(cols))) + '</tr>' for ri, r in enumerate(rows)) + '</table>'
+        a = f'<table class="tbl2"><tr><th></th>{th}</tr>' + ''.join(f'<tr><td>{TX(r)}</td>' + ''.join(f'<td>{cv(ri, ci)} {"✔" if (ri, ci) in ok else ""}</td>' for ci in range(len(cols))) + '</tr>' for ri, r in enumerate(rows)) + '</table>'
         st = (f'<p>{TX(story)}</p>' if story else '') + f'<p>{TX(task)}</p>'
         ex = '<ul class="pl">' + ''.join(f'<li>{TX(rows[r])}: {TX(t)}</li>' for (r, c), t in sorted(why.items()) if (r, c) in ok) + '</ul>'
         S(aid, title, h, f'<!--QV-->{st}{q}<!--/QV--><!--AV-->{st}{a}{ex}<!--/AV-->')
@@ -834,9 +841,9 @@ def GRIDPICK(aid, title, h, task, rows, cols, ok, why=None, story=None, wrong='�
     NACT[0] += 1
     th = ''.join(f'<th>{TX(c)}</th>' for c in cols)
     tb = ''.join(f'<tr><th class="gr">{TX(r)}</th>' + ''.join(
-        f'<td><button class="pk gk" data-ok="{1 if (ri, ci) in ok else 0}" data-w="{_html.escape(TX(why.get((ri, ci), "נכון." if (ri, ci) in ok else wrong)), quote=True)}" aria-label="{_html.escape(r + " · " + c, quote=True)}"></button></td>'
+        f'<td><button class="pk gk{" tx" if cells else ""}" data-ok="{1 if (ri, ci) in ok else 0}" data-w="{_html.escape(TX(why.get((ri, ci), "נכון." if (ri, ci) in ok else wrong)), quote=True)}" aria-label="{_html.escape(r + " · " + c, quote=True)}">{cv(ri, ci)}</button></td>'
         for ci, c in enumerate(cols)) + '</tr>' for ri, r in enumerate(rows))
     st = f'<div class="card qstem sm"><p>{TX(story)}</p></div>' if story else ''
-    body = (f'{st}<div class="act pick gpick" id="{aid}-w"><div class="tasktxt"><b>המשימה:</b> {TX(task)}</div><table class="gpt"><tr><th></th>{th}</tr>{tb}</table>'
-            f'<div class="fbbar">לחצו על כל משבצת שהשאלה צריכה.</div><div class="actbar">{RST}<span class="score">0 / {nr}</span></div></div>')
+    body = (f'{st}<div class="act pick gpick{" many" if len(rows) > 6 else ""}" id="{aid}-w"><div class="tasktxt"><b>המשימה:</b> {TX(task)}</div><table class="gpt"><tr><th></th>{th}</tr>{tb}</table>'
+            f'<div class="fbbar">{hint}</div><div class="actbar">{RST}<span class="score">0 / {nr}</span></div></div>')
     S(aid, title, h, body, kick=KICK(kick))

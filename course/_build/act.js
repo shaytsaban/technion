@@ -193,3 +193,17 @@ $$('.kviz').forEach(v=>{const code=$('.qcode',v),steps=$$('.qstep',v),cards=$$('
   if(c==='ok'&&!won&&window.__burst)window.__burst(msg,30);won=c==='ok';}
  items.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd(b);});});
  g.querySelector('.bgr').addEventListener('click',function(){items.forEach(function(b){b.setAttribute('aria-pressed','false')});upd();});});})();
+/* meeting 6: the delay game. A click adds a day to a task; start days, the trial, the end and the critical chain are computed again. */
+(function(){document.querySelectorAll('.delay').forEach(function(g){
+ var cap=+g.dataset.cap,R=[].slice.call(g.querySelectorAll('.dgr')),A={},won={};R.forEach(function(r){A[r.dataset.k]={r:r,b:+r.dataset.d,d:+r.dataset.d,p:r.dataset.p?r.dataset.p.split(' '):[]};});
+ function calc(){var ks=Object.keys(A);ks.forEach(function(k){var a=A[k];a.s=a.p.reduce(function(m,x){return Math.max(m,A[x].e)},0);a.e=a.s+a.d;a.c=false;});
+  var end=Math.max.apply(null,ks.map(function(k){return A[k].e}));(function mark(k){A[k].c=true;A[k].p.forEach(function(x){if(A[x].e===A[k].s)mark(x)});})('F');
+  ks.forEach(function(k){var a=A[k],i=a.r.querySelector('.dgt i');i.style.right=(a.s/18*100)+'%';i.style.width=(a.d/18*100)+'%';i.classList.toggle('cr',a.c);i.textContent=a.d>a.b?'+'+(a.d-a.b):'';});
+  var tr=A.T.s+1,buf=cap-end,o={trial:'יום '+tr,end:'יום '+end,buf:buf<0?'חסרים '+(-buf):buf};
+  g.querySelectorAll('.dgn').forEach(function(x){x.firstChild.textContent=o[x.dataset.o];x.classList.toggle('bad',x.dataset.o==='buf'&&buf<0||x.dataset.o==='trial'&&tr>10);});
+  var add=ks.filter(function(k){return A[k].d>A[k].b});
+  if(tr===11)hit('a');if(tr===10&&add.some(function(k){return A[k].d-A[k].b>=2}))hit('b');if(A.N1.c&&!A.R4.c)hit('c');}
+ function hit(q){if(won[q])return;won[q]=1;var li=g.querySelector('[data-q="'+q+'"]');li.classList.add('ok');if(window.__burst)window.__burst(li,18);}
+ R.forEach(function(r){r.querySelector('.dgb').addEventListener('click',function(){var a=A[r.dataset.k];if(calcEnd()>=18)return;a.d++;calc();});});
+ function calcEnd(){return A.F.e;}
+ g.querySelector('.bgr').addEventListener('click',function(){Object.keys(A).forEach(function(k){A[k].d=A[k].b});calc();});calc();});})();

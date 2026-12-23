@@ -26,6 +26,7 @@ def SS(sid, h, body, kick=None, cls=''):
     S(sid, h, h, body, kick=KICK(kick) if kick else None, cls=cls)
 
 
+exec(R('envlib.py'))
 exec(R('content_l6a.py'))
 exec(R('content_l6b.py'))
 exec(R('content_l6c.py'))

@@ -42,7 +42,9 @@ def TV(head, rows, n0=1):
         m = re.match(r'^([gry])\|(.*)$', c, re.S)
         return f'<td class="{m.group(1)}">{TX(m.group(2))}</td>' if m else f'<td>{TX(c)}</td>'
     b = ''.join(f'<tr class="st" data-n="{(n0 + i) * 10}">' + ''.join(cell(c) for c in r) + '</tr>' for i, r in enumerate(rows))
-    return f'<table class="tbl2 tv"><tr>{h}</tr>{b}</table>'
+    wide = sum(len(re.sub(r'<[^>]+>', '', c)) for r in rows for c in r) / max(1, len(rows))
+    few = (' midf' if len(rows) <= 6 and wide < 120 else '') if len(rows) > 4 or wide > 95 else (' few few2' if len(rows) <= 2 and wide < 80 else ' few')
+    return f'<table class="tbl2 tv{few}"><tr>{h}</tr>{b}</table>'
 
 
 def _rows(script, draft):

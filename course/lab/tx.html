@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>הטיוטה של דנה: BEGIN, COMMIT ו-ROLLBACK</title>
+<link rel="stylesheet" href="../assets/fonts.css"><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:Heebo,Rubik,Arial,sans-serif;background:#f6f2ea;color:#16213a;font-size:18px;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;cursor:pointer}bdi,.en{direction:ltr;unicode-bidi:isolate}
+.top{display:flex;gap:10px;align-items:center;padding:9px 16px;background:#fff;border-bottom:1px solid #e4dccd;flex-wrap:wrap}
+.top b.t{font-size:20px;margin-left:8px}.ms{display:flex;gap:7px;flex-wrap:wrap}
+.ms button{border:2px solid #cdd5ea;background:#fff;border-radius:11px;padding:4px 13px;font-size:16.5px;font-weight:700;color:#2a3858}.ms button.on{background:#1b2d55;border-color:#1b2d55;color:#fff}.ms button.ok::before{content:'✔ ';color:#25a65f}.ms button.on.ok::before{color:#7fe3a8}
+.task{margin:10px 16px 0;background:#fff7dd;border-right:7px solid #e8a90c;border-radius:12px;padding:9px 16px;font-size:20px;line-height:1.4}.task.good{background:#dcf5e6;border-color:#25a65f}
+.main{flex:1;min-height:0;padding:12px 16px;display:grid;gap:14px}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 0 #e4dccd;padding:12px 14px;min-height:0;overflow:auto}.card h3{margin:0 0 8px;font-size:19px}
+.b{border:0;border-radius:12px;padding:9px 14px;font-weight:800;font-size:18px;background:#e3edff;color:#1d4fa8;text-align:right}.b:hover{filter:brightness(.97)}.b:active{transform:translateY(1px)}.b:focus-visible,.ms button:focus-visible{outline:3px solid #ff9d5c;outline-offset:1px}
+.b small{display:block;font-family:Menlo,Consolas,monospace;font-weight:500;font-size:13.5px;direction:ltr;text-align:left;opacity:.85;margin-top:2px}
+.b.g{background:#25a65f;color:#fff}.b.r{background:#e0454f;color:#fff}.b.k{background:#1b2d55;color:#fff}.b.o{background:#fff;border:2px solid #cdd5ea;color:#2a3858}.b[disabled]{opacity:.45;cursor:default}
+.scr{border:9px solid #1b2d55;border-radius:24px;background:#fff;padding:10px 14px;min-height:0;overflow:auto}.scr h3{text-align:center;margin:0 0 8px;font-size:20px}
+.li{border-radius:11px;padding:7px 13px;margin-bottom:7px;font-weight:700;font-size:19px;background:#dcf5e6;color:#0d5c30;animation:pop .35s both}.li.d{background:#fff0d2;color:#8a4b00;border:2px dashed #e8960c}.li.n{background:#f1f3f9;color:#5d6a86;border:2px dashed #c9d2e6;text-align:center;font-weight:600}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+table{border-collapse:collapse;width:100%;font-size:17px}th{background:#1b2d55;color:#fff;padding:5px 9px;text-align:right;position:sticky;top:0;font-weight:700}td{padding:5px 9px;border-bottom:1px solid #ece6da}tr.new td{background:#dcf5e6;animation:pop .5s both}tr.bad td{background:#fde8e6}tr.y td{background:#fff0d2}
+.st{display:inline-block;border-radius:20px;padding:4px 16px;font-weight:800;font-size:18px;background:#eef1f8;color:#5d6a86}.st.op{background:#fff0d2;color:#8a4b00;box-shadow:0 0 0 3px rgba(232,150,12,.25)}
+.dim{color:#5d6a86;font-size:16px;line-height:1.4}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.main{grid-template-columns:300px minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}
+.cmds{grid-row:1/3;display:flex;flex-direction:column;gap:8px}.cmds h3{margin:0}
+.log{grid-column:2/4}.log td:nth-child(1){width:34px;color:#8a96b2}.log td.c{font-family:Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:15px;width:44%;line-height:1.3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scr{position:relative}.off{position:absolute;inset:0;background:#0b1020;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;border-radius:14px;text-align:center}
+</style></head><body>
+<div class="top"><b class="t">📝 הטיוטה של דנה</b><div class="ms" id="ms"></div><span class="st" id="st" style="margin-right:auto"></span></div>
+<div class="task" id="task"></div>
+<div class="main">
+<div class="card cmds"><h3>הפקודות של הטאבלט</h3>
+<button class="b k" data-c="begin">BEGIN: פותחים טיוטה</button>
+<button class="b" data-c="order">🧾 הזמנה 1217, שולחן 4<small>INSERT INTO orders ...</small></button>
+<div class="two"><button class="b" data-c="pasta">🍝 פסטה × 1</button><button class="b" data-c="salad">🥗 סלט × 1</button></div>
+<button class="b" data-c="salad0" style="background:#fde8e6;color:#a3222b">🥗 סלט × 0, כמות שגויה</button>
+<div class="two"><button class="b g" data-c="commit">COMMIT</button><button class="b r" data-c="rollback">ROLLBACK</button></div>
+<button class="b o" data-c="crash">🔌 הטאבלט נכבה</button>
+<button class="b o" data-c="reset">↺ מתחילים מחדש</button></div>
+<div class="scr" id="me"><h3>📱 הטאבלט של דנה</h3><div class="ls"></div></div>
+<div class="scr" id="kit"><h3>🍳 מסך המטבח</h3><div class="ls"></div></div>
+<div class="card log"><h3>מה קרה, פקודה אחר פקודה</h3><table><thead><tr><th>#</th><th>הפקודה</th><th>מה המסד עשה</th><th>המטבח רואה</th></tr></thead><tbody id="log"></tbody></table></div>
+</div>
+<script src="sql-wasm.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PM=+(new URLSearchParams(location.search).get('m')||1);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&parent!==window)parent.postMessage({envClose:true},'*');});
+
+const BASE="CREATE TABLE waiters (\n  waiter_id INTEGER PRIMARY KEY,\n  name VARCHAR(30) NOT NULL,\n  phone VARCHAR(15) NOT NULL,\n  active BOOLEAN NOT NULL DEFAULT TRUE\n);\nCREATE TABLE shifts (\n  shift_id INTEGER PRIMARY KEY,\n  shift_date DATE NOT NULL,\n  part VARCHAR(10) NOT NULL CHECK (part IN ('צהריים', 'ערב'))\n);\nCREATE TABLE dining_tables (\n  table_no INTEGER PRIMARY KEY,\n  floor INTEGER NOT NULL,\n  seats INTEGER NOT NULL CHECK (seats > 0)\n);\nCREATE TABLE dishes (\n  dish_id INTEGER PRIMARY KEY,\n  name VARCHAR(40) NOT NULL UNIQUE,\n  price DECIMAL(8,2) NOT NULL CHECK (price > 0),\n  available BOOLEAN NOT NULL DEFAULT TRUE\n);\nCREATE TABLE orders (\n  order_id INTEGER PRIMARY KEY,\n  table_no INTEGER NOT NULL,\n  waiter_id INTEGER NOT NULL,\n  shift_id INTEGER NOT NULL,\n  opened_at TIMESTAMP NOT NULL,\n  status VARCHAR(10) NOT NULL DEFAULT 'ממתינה',\n  FOREIGN KEY (table_no) REFERENCES dining_tables(table_no),\n  FOREIGN KEY (waiter_id) REFERENCES waiters(waiter_id),\n  FOREIGN KEY (shift_id) REFERENCES shifts(shift_id)\n);\nCREATE TABLE order_items (\n  item_id INTEGER PRIMARY KEY,\n  order_id INTEGER NOT NULL,\n  dish_id INTEGER NOT NULL,\n  quantity INTEGER NOT NULL CHECK (quantity >= 1),\n  note VARCHAR(100),\n  price_paid DECIMAL(8,2) NOT NULL,\n  returned BOOLEAN NOT NULL DEFAULT FALSE,\n  FOREIGN KEY (order_id) REFERENCES orders(order_id),\n  FOREIGN KEY (dish_id) REFERENCES dishes(dish_id)\n);\nINSERT INTO waiters (waiter_id, name, phone) VALUES (17, 'יוסי', '050-0000017'), (23, 'יוסי', '054-0000023'), (26, 'דנה', '053-0000026'), (31, 'עומר', '052-0000031');\nINSERT INTO shifts VALUES (1, '2026-11-26', 'ערב');\nINSERT INTO dining_tables VALUES (2, 0, 2), (4, 0, 4), (6, 0, 6), (9, 1, 8);\nINSERT INTO dishes (dish_id, name, price) VALUES (1, 'פסטה', 62), (2, 'סלט', 44), (3, 'דג', 96), (4, 'מרק', 38), (5, 'סטייק', 128), (6, 'קינוח', 34);\nINSERT INTO orders (order_id, table_no, waiter_id, shift_id, opened_at) VALUES (1201, 6, 17, 1, '2026-11-26 19:02'), (1202, 4, 26, 1, '2026-11-26 19:10'), (1203, 2, 17, 1, '2026-11-26 19:31'), (1204, 6, 31, 1, '2026-11-26 19:45');\nINSERT INTO order_items (item_id, order_id, dish_id, quantity, note, price_paid) VALUES (1, 1201, 1, 1, 'בלי בצל', 62), (2, 1201, 2, 2, NULL, 44), (3, 1202, 1, 2, NULL, 62), (4, 1203, 3, 1, NULL, 96), (5, 1204, 1, 1, NULL, 62), (6, 1204, 4, 1, NULL, 38);\nINSERT INTO shifts VALUES (2, '2026-11-27', 'צהריים'), (3, '2026-11-27', 'ערב');\nINSERT INTO waiters (waiter_id, name, phone) VALUES (35, 'מאיה', '058-0000035');\nINSERT INTO dishes (dish_id, name, price) VALUES (7, 'כרובית', 48);\nINSERT INTO orders (order_id, table_no, waiter_id, shift_id, opened_at) VALUES\n  (1205, 9, 26, 1, '2026-11-26 20:05'), (1206, 4, 31, 1, '2026-11-26 20:40'),\n  (1207, 2, 17, 2, '2026-11-27 12:10'), (1208, 6, 26, 2, '2026-11-27 12:25'), (1209, 9, 23, 2, '2026-11-27 13:00'), (1210, 4, 17, 2, '2026-11-27 13:20'),\n  (1211, 6, 26, 3, '2026-11-27 19:05'), (1212, 2, 17, 3, '2026-11-27 19:15'), (1213, 9, 23, 3, '2026-11-27 19:40'), (1214, 4, 26, 3, '2026-11-27 20:10'),\n  (1215, 6, 17, 3, '2026-11-27 20:30'), (1216, 9, 17, 3, '2026-11-27 21:00');\nUPDATE orders SET status = 'שולמה' WHERE order_id <> 1216;\nINSERT INTO order_items (item_id, order_id, dish_id, quantity, note, price_paid) VALUES\n  (7, 1205, 5, 2, NULL, 128), (8, 1205, 6, 1, 'בלי סוכר', 34), (9, 1206, 1, 2, NULL, 62), (10, 1206, 4, 2, NULL, 38),\n  (11, 1207, 2, 1, NULL, 44), (12, 1207, 3, 1, 'בלי שום', 96), (13, 1208, 1, 3, NULL, 62), (14, 1208, 6, 1, NULL, 34),\n  (15, 1209, 5, 1, NULL, 128), (16, 1209, 2, 2, NULL, 44), (17, 1210, 4, 1, NULL, 38),\n  (18, 1211, 3, 2, NULL, 96), (19, 1211, 1, 1, 'בלי בצל', 62), (20, 1211, 6, 2, NULL, 34), (21, 1212, 5, 2, NULL, 128),\n  (22, 1213, 1, 2, NULL, 62), (23, 1213, 2, 1, NULL, 44), (24, 1214, 3, 1, NULL, 96), (25, 1214, 4, 1, NULL, 38),\n  (26, 1215, 1, 1, NULL, 62), (27, 1215, 6, 1, NULL, 34), (28, 1216, 5, 1, NULL, 128), (29, 1216, 2, 1, NULL, 44);\nUPDATE order_items SET returned = TRUE WHERE item_id IN (4, 9, 21);",CMD={"begin": "BEGIN", "order": "INSERT INTO orders (order_id, table_no, waiter_id, shift_id, opened_at) VALUES (1217, 4, 26, 3, '2026-11-27 21:15')", "pasta": "INSERT INTO order_items (item_id, order_id, dish_id, quantity, price_paid) VALUES (30, 1217, 1, 1, 62)", "salad0": "INSERT INTO order_items (item_id, order_id, dish_id, quantity, price_paid) VALUES (31, 1217, 2, 0, 44)", "salad": "INSERT INTO order_items (item_id, order_id, dish_id, quantity, price_paid) VALUES (31, 1217, 2, 1, 44)", "commit": "COMMIT", "rollback": "ROLLBACK"};
+const NM={1:'פסטה',2:'סלט',3:'דג'};
+const M=[
+ {t:'הזמנה שלמה',q:'<b>המשימה:</b> שהמטבח יראה את ההזמנה, הפסטה והסלט <b>בבת אחת,</b> ולא אחת אחת.',ok:s=>s.kit.length===3&&s.jump>=3,g:'הכול הופיע ברגע אחד, ב-COMMIT. עד אז המטבח היה ריק.'},
+ {t:'חצי הזמנה',q:'<b>המשימה:</b> לגרום לתקלה. שהמטבח יראה הזמנה עם פסטה, <b>בלי הסלט,</b> אחרי שהסלט נדחה. יש יותר מדרך אחת.',ok:s=>s.kit.length===2&&s.kit.includes('פסטה × 1')&&s.fail,g:s=>s.everTx?'ככה: הסלט נדחה, ובכל זאת נשלח COMMIT. הטיוטה נשמרה כמו שהיא, חצי.':'ככה: בלי BEGIN כל פקודה נשמרה לבד. לא היה מה לבטל.'},
+ {t:'להתחרט',q:'<b>המשימה:</b> לפתוח טיוטה, להכניס הזמנה ופסטה, ולגרום להכול להיעלם, <b>בלי שהמטבח ראה אי פעם משהו.</b>',ok:s=>s.last==='rollback'&&s.done&&!s.kit.length&&s.max===0&&s.had>=2,g:'ROLLBACK זרק את כל הטיוטה. מבחינת המטבח, זה לא קרה.'},
+ {t:'הטאבלט נכבה',q:'<b>המשימה:</b> לכבות את הטאבלט באמצע הזמנה, כך <b>שהמטבח לא יקבל חצי הזמנה.</b> מה צריך לעשות לפני?',ok:s=>s.last==='crash'&&!s.kit.length&&s.had>=2,g:'הטיוטה לא קיבלה COMMIT, ולכן המסד ביטל אותה לבד.'},
+ {t:'חופשי',q:'<b>חופשי:</b> נסו כל סדר שתרצו. שאלה לכיתה לפני כל לחיצה: מה יראה המטבח?',ok:()=>false}];
+let SQL,me,kit,snap,tx,S,cur=PM>=1&&PM<=M.length?PM-1:0,k=0,done={};
+const see=d=>{const o=d.exec('SELECT table_no FROM orders WHERE order_id = 1217'),i=d.exec('SELECT dish_id, quantity FROM order_items WHERE order_id = 1217 ORDER BY item_id');
+ return (o.length?['הזמנה 1217, שולחן '+o[0].values[0][0]]:[]).concat(i.length?i[0].values.map(r=>NM[r[0]]+' × '+r[1]):[]);};
+const HE=e=>/CHECK/.test(e)?'נדחתה: הכמות חייבת להיות 1 לפחות':/UNIQUE/.test(e)?'נדחתה: השורה הזאת כבר קיימת':/FOREIGN/.test(e)?'נדחתה: אין עדיין הזמנה 1217':/within a transaction/.test(e)?'נדחתה: כבר יש טיוטה פתוחה':/no transaction/.test(e)?'נדחתה: אין טיוטה פתוחה, ולכן אין מה לסיים':e;
+function open(b){const d=new SQL.Database(b);d.run('PRAGMA foreign_keys = ON;');return d;}
+function reset(){[me,kit].forEach(d=>{try{d&&d.close()}catch(e){}});me=open();me.exec(BASE);snap=me.export();me.close();me=open(snap);kit=open(snap);tx=false;k=0;
+ S={kit:[],jump:0,fail:false,everTx:false,last:'',done:false,max:0,had:0,off:false};$('#log').innerHTML='';draw();}
+function run(c){if(c==='reset'){reset();return;}if(S.off){return;}
+ let msg,ok=true;const before=S.kit.length;S.last=c;S.done=true;
+ if(c==='crash'){me.close();me=open(snap);msg=tx?'החיבור נסגר בלי COMMIT. הטיוטה בוטלה':'החיבור נסגר. מה שנשמר, נשאר';tx=false;S.off=true;}
+ else{try{me.exec(CMD[c]);if(c==='begin'){tx=true;S.everTx=true;}if(c==='commit'||c==='rollback')tx=false;
+   msg=c==='begin'?'נפתחה טיוטה':c==='commit'?'כל הטיוטה נשמרה, יחד':c==='rollback'?'כל הטיוטה נזרקה, חזרה ל-BEGIN':tx?'נכנסה לטיוטה':'נשמרה מיד: אין טיוטה פתוחה';}
+  catch(e){ok=false;S.done=false;if(c==='salad0')S.fail=true;msg=HE(String(e.message||e));if(tx&&c!=='begin')msg+='. שאר הטיוטה לא נפגעה';}
+  if(!tx&&ok){snap=me.export();me.run('PRAGMA foreign_keys = ON;');kit.close();kit=open(snap);}}
+ S.kit=see(kit);S.had=Math.max(S.had,see(me).length);S.jump=S.kit.length-before;S.max=Math.max(S.max,S.kit.length);k++;
+ const tr=document.createElement('tr');tr.className=ok?'':'bad';
+ tr.innerHTML='<td>'+k+'</td><td class="c">'+esc((CMD[c]||'power off').replace(/\s*\(.*VALUES/,' ... VALUES').slice(0,64))+'</td><td>'+(ok?'✔ ':'✘ ')+msg+'</td><td>'+(S.kit.length?S.kit.join(', '):'כלום')+'</td>';
+ $('#log').prepend(tr);draw();
+ const m=M[cur];if(m.ok(S)){done[cur]=1;const t=$('#task');t.className='task good';t.innerHTML='<b>🎉 הצליח.</b> '+(typeof m.g==='function'?m.g(S):m.g)+(cur<M.length-1?' <button class="b k" id="nx" style="padding:3px 14px">למשימה הבאה ←</button>':'');const n=$('#nx');if(n)n.onclick=()=>pick(cur+1);marks();}}
+function draw(){const a=S.off?[]:see(me),b=see(kit),L=(r,d,e)=>r.length?r.map(x=>'<div class="li '+(d&&!b.includes(x)?'d':'')+'">'+x+'</div>').join(''):'<div class="li n">'+e+'</div>';
+ $('#me .ls').innerHTML=L(a,true,tx?'טיוטה ריקה':'המסך ריק')+(S.off?'<div class="off">🔌 כבוי<br><button class="b o" id="on">להדליק מחדש</button></div>':'');$('#kit .ls').innerHTML=L(b,false,'המסך ריק');
+ const o=$('#on');if(o)o.onclick=()=>{S.off=false;draw();};
+ const s=$('#st');s.className='st'+(tx?' op':'');s.textContent=tx?'✏️ טיוטה פתוחה':'אין טיוטה: כל פקודה נשמרת מיד';}
+function marks(){$('#ms').innerHTML=M.map((m,i)=>'<button data-i="'+i+'" class="'+(i===cur?'on ':'')+(done[i]?'ok':'')+'">'+(i+1)+'. '+m.t+'</button>').join('');}
+function pick(i){cur=i;$('#task').className='task';$('#task').innerHTML=M[i].q;marks();reset();}
+$('#ms').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i);};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>run(b.dataset.c));
+initSqlJs({locateFile:f=>f}).then(q=>{SQL=q;pick(cur);window.__env={run,pick,S:()=>S,done};});
+
+</script></body></html>

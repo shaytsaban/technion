@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>מהלחיצה לשורה: האתר, השרת והמסד</title>
+<link rel="stylesheet" href="../assets/fonts.css"><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:Heebo,Rubik,Arial,sans-serif;background:#f6f2ea;color:#16213a;font-size:18px;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;cursor:pointer}bdi,.en{direction:ltr;unicode-bidi:isolate}
+.top{display:flex;gap:10px;align-items:center;padding:9px 16px;background:#fff;border-bottom:1px solid #e4dccd;flex-wrap:wrap}
+.top b.t{font-size:20px;margin-left:8px}.ms{display:flex;gap:7px;flex-wrap:wrap}
+.ms button{border:2px solid #cdd5ea;background:#fff;border-radius:11px;padding:4px 13px;font-size:16.5px;font-weight:700;color:#2a3858}.ms button.on{background:#1b2d55;border-color:#1b2d55;color:#fff}.ms button.ok::before{content:'✔ ';color:#25a65f}.ms button.on.ok::before{color:#7fe3a8}
+.task{margin:10px 16px 0;background:#fff7dd;border-right:7px solid #e8a90c;border-radius:12px;padding:9px 16px;font-size:20px;line-height:1.4}.task.good{background:#dcf5e6;border-color:#25a65f}
+.main{flex:1;min-height:0;padding:12px 16px;display:grid;gap:14px}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 0 #e4dccd;padding:12px 14px;min-height:0;overflow:auto}.card h3{margin:0 0 8px;font-size:19px}
+.b{border:0;border-radius:12px;padding:9px 14px;font-weight:800;font-size:18px;background:#e3edff;color:#1d4fa8;text-align:right}.b:hover{filter:brightness(.97)}.b:active{transform:translateY(1px)}.b:focus-visible,.ms button:focus-visible{outline:3px solid #ff9d5c;outline-offset:1px}
+.b small{display:block;font-family:Menlo,Consolas,monospace;font-weight:500;font-size:13.5px;direction:ltr;text-align:left;opacity:.85;margin-top:2px}
+.b.g{background:#25a65f;color:#fff}.b.r{background:#e0454f;color:#fff}.b.k{background:#1b2d55;color:#fff}.b.o{background:#fff;border:2px solid #cdd5ea;color:#2a3858}.b[disabled]{opacity:.45;cursor:default}
+.scr{border:9px solid #1b2d55;border-radius:24px;background:#fff;padding:10px 14px;min-height:0;overflow:auto}.scr h3{text-align:center;margin:0 0 8px;font-size:20px}
+.li{border-radius:11px;padding:7px 13px;margin-bottom:7px;font-weight:700;font-size:19px;background:#dcf5e6;color:#0d5c30;animation:pop .35s both}.li.d{background:#fff0d2;color:#8a4b00;border:2px dashed #e8960c}.li.n{background:#f1f3f9;color:#5d6a86;border:2px dashed #c9d2e6;text-align:center;font-weight:600}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+table{border-collapse:collapse;width:100%;font-size:17px}th{background:#1b2d55;color:#fff;padding:5px 9px;text-align:right;position:sticky;top:0;font-weight:700}td{padding:5px 9px;border-bottom:1px solid #ece6da}tr.new td{background:#dcf5e6;animation:pop .5s both}tr.bad td{background:#fde8e6}tr.y td{background:#fff0d2}
+.st{display:inline-block;border-radius:20px;padding:4px 16px;font-weight:800;font-size:18px;background:#eef1f8;color:#5d6a86}.st.op{background:#fff0d2;color:#8a4b00;box-shadow:0 0 0 3px rgba(232,150,12,.25)}
+.dim{color:#5d6a86;font-size:16px;line-height:1.4}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.main{grid-template-columns:330px minmax(0,1.15fr) minmax(0,1fr)}
+.left{display:flex;flex-direction:column;gap:12px;min-height:0}.ph{border:10px solid #16213a;border-radius:30px;background:#fff;padding:12px 14px;flex:1;min-height:0;overflow:auto}.ph h3{margin:0 0 8px;text-align:center;font-size:19px}
+.f{display:grid;grid-template-columns:82px 1fr;gap:6px 8px;align-items:center;font-size:17px;font-weight:700}.f input,.f select{font:inherit;border:2px solid #cdd5ea;border-radius:9px;padding:4px 9px;width:100%;background:#fbfcff}
+.ph .b{width:100%;text-align:center;margin-top:9px}.ans{margin-top:9px;border-radius:12px;padding:8px 12px;font-weight:800;font-size:17.5px;line-height:1.35;background:#f1f3f9;color:#5d6a86}.ans.g{background:#dcf5e6;color:#0d5c30}.ans.r{background:#fde8e6;color:#a3222b}
+.sw{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:9px 13px;box-shadow:0 2px 0 #e4dccd;font-weight:800;font-size:17px;cursor:pointer}.sw input{width:22px;height:22px;accent-color:#25a65f}.sw small{display:block;font-weight:500;color:#5d6a86;font-size:15px}
+.e{border-radius:12px;padding:7px 12px;margin-bottom:8px;background:#f1f3f9;animation:pop .35s both;border-right:7px solid #8a96b2;font-size:17px;line-height:1.35}.e.rq{background:#e3edff;border-color:#2f6fd6}.e.db{background:#efeaff;border-color:#6d4df2}.e.g{background:#dcf5e6;border-color:#25a65f}.e.r{background:#fde8e6;border-color:#e0454f}.e b.w{display:inline-block;min-width:62px}
+.e code{display:block;direction:ltr;text-align:left;font-family:Menlo,Consolas,monospace;font-size:14.5px;margin-top:4px;white-space:pre-wrap;color:#24324f}.e .cd{font-family:Rubik,Heebo;font-weight:900;font-size:19px}
+.db2 h3{margin-top:4px}.db2 table{font-size:15.5px}.db2 td,.db2 th{padding:4px 7px;white-space:nowrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair .ph{padding:9px 9px;border-width:8px;border-radius:22px}.pair .f{grid-template-columns:1fr}.pair .f label{display:none}
+</style></head><body>
+<div class="top"><b class="t">🔎 מהלחיצה לשורה</b><div class="ms" id="ms"></div><button class="b o" id="rs" style="margin-right:auto;padding:4px 13px;font-size:16.5px">↺ מתחילים מחדש</button></div>
+<div class="task" id="task"></div>
+<div class="main"><div class="left"><div id="ph" style="display:contents"></div><div id="sw"></div></div>
+<div class="card" id="srvc"><h3>🖥️ השרת: מה הוא מקבל, ומה הוא עושה</h3><div id="srv"></div></div>
+<div class="card db2"><h3>🛢️ המסד בענן <span class="dim" id="cnt"></span></h3><div id="db"></div></div></div>
+<script src="sql-wasm.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PM=+(new URLSearchParams(location.search).get('m')||1);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&parent!==window)parent.postMessage({envClose:true},'*');});
+
+const BASE="CREATE TABLE dining_tables (\n  table_no INTEGER PRIMARY KEY,\n  floor INTEGER NOT NULL,\n  seats INTEGER NOT NULL CHECK (seats > 0)\n);\nINSERT INTO dining_tables VALUES (2, 0, 2), (4, 0, 4), (6, 0, 6), (9, 1, 8);\nCREATE TABLE guests (\n  phone VARCHAR(15) PRIMARY KEY,\n  guest_name VARCHAR(40) NOT NULL\n);\nCREATE TABLE reservations (\n  reservation_id INTEGER PRIMARY KEY,\n  table_no INTEGER NOT NULL,\n  phone VARCHAR(15) NOT NULL,\n  res_date DATE NOT NULL,\n  slot VARCHAR(5) NOT NULL CHECK (slot IN ('19:00', '21:00')),\n  party_size INTEGER NOT NULL CHECK (party_size BETWEEN 1 AND 8),\n  status VARCHAR(10) NOT NULL DEFAULT 'פעילה',\n  request_id VARCHAR(12) UNIQUE,\n  FOREIGN KEY (table_no) REFERENCES dining_tables(table_no),\n  FOREIGN KEY (phone) REFERENCES guests(phone)\n);\nINSERT INTO guests VALUES ('050-0000101', 'תמר'), ('052-0000102', 'עידו'), ('054-0000103', 'רות');\nINSERT INTO reservations (reservation_id, table_no, phone, res_date, slot, party_size) VALUES\n  (1, 2, '050-0000101', '2027-01-14', '19:00', 2),\n  (2, 4, '052-0000102', '2027-01-14', '19:00', 4),\n  (3, 6, '054-0000103', '2027-01-14', '19:00', 5);",LOCK="CREATE UNIQUE INDEX one_booking\n  ON reservations (table_no, res_date, slot)\n  WHERE status = 'פעילה';";const D='2027-01-14';
+const M=[
+ {t:'לעקוב אחרי לחיצה',q:'<b>המשימה:</b> לשלוח הזמנה אחת, ולעקוב אחריה: מהטלפון לשרת, מהשרת למסד, ובחזרה. באיזה רגע הסועד יודע?',sw:null,ok:s=>s.codes.includes(201),g:'רק אחרי COMMIT השרת ענה 201, ורק אז הטלפון הראה ״נשמר״.'},
+ {t:'נתונים שגויים',q:'<b>המשימה:</b> לשלוח הזמנה ל-0 אנשים, פעם בלי בדיקה בשרת ופעם עם. בשני המקרים היא תידחה. <b>מה ההבדל עבור הסועד?</b>',sw:'chk',size:0,ok:s=>s.codes.includes(500)&&s.codes.includes(400),g:'המסד עצר בשני המקרים, אבל רק כשהשרת בודק הסועד מבין מה לתקן.'},
+ {t:'השולחן האחרון',q:'<b>המשימה:</b> נשאר שולחן אחד ב-19:00. שני סועדים לוחצים יחד. קודם בלי הכלל במסד, ואחר כך איתו.',sw:'lock',two:1,ok:s=>s.dbl&&s.codes.includes(409),g:'שני השרתים בדקו, ושניהם ראו שולחן פנוי. רק הכלל במסד הכריע.'},
+ {t:'לחיצה כפולה',q:'<b>המשימה:</b> הסועד לא בטוח שזה נשלח, ולוחץ שוב. קודם בלי מספר בקשה, ואחר כך איתו. כמה שולחנות נתפסים?',sw:'rid',slot:'21:00',twice:1,ok:s=>s.twodup&&s.same,g:'אותו מספר בקשה פעמיים, הזמנה אחת. השרת זיהה את השנייה, והחזיר את אותה תשובה.'},
+ {t:'אורח סקרן',q:'<b>המשימה:</b> מישהו באינטרנט לא מזמין שולחן. הוא מבקש את <b>כל הרשימה,</b> עם המפתח שכתוב בדף האתר. קודם בלי הרשאות, ואחר כך איתן.',sw:'rls',spy:1,ok:s=>s.leak&&s.safe,g:'אותו מפתח, אותה בקשה. ההבדל היחיד הוא כלל ההרשאות במסד.'}];
+const SW={chk:['🛡️ השרת בודק את הנתונים','לפני שהוא פונה למסד'],lock:['🔒 כלל במסד: שולחן אחד, הזמנה אחת','UNIQUE על שולחן, תאריך ושעה'],rid:['🔁 לכל הזמנה מספר בקשה','לחיצה חוזרת שולחת אותו מספר'],rls:['👁 הרשאות לפי שורה','אורח רואה רק את מה שלו']};
+let SQL,db,cur=PM>=1&&PM<=M.length?PM-1:0,on={},S,done={},busy=false,rid=700,FAST=/fast/.test(location.search);
+const wait=ms=>new Promise(r=>setTimeout(r,FAST?0:ms));
+const q=x=>{const r=db.exec(x);return r.length?r[0].values:[]};
+const lg=(c,h,code)=>{const e=document.createElement('div');e.className='e '+c;e.innerHTML=h+(code?'<code>'+esc(code)+'</code>':'');$('#srv').appendChild(e);$('#srvc').scrollTop=1e6;};
+const CODE={200:'כבר שמור',201:'נוצר',400:'הבקשה לא תקינה',409:'התנגשות',500:'שגיאה לא צפויה בשרת'};
+function reset(keep){if(db)db.close();db=new SQL.Database();db.run('PRAGMA foreign_keys = ON;');db.exec(BASE);if(on.lock)db.exec(LOCK);if(!keep)S={codes:[]};$('#srv').innerHTML='<p class="dim">השרת מחכה לבקשה. לחצו על הכפתור בטלפון.</p>';draw();phones();}
+function draw(nw){const r=q('SELECT r.reservation_id, r.table_no, g.guest_name, r.phone, r.slot, r.party_size FROM reservations r JOIN guests g ON g.phone = r.phone ORDER BY r.reservation_id');
+ const seen={};r.forEach(x=>{const y=x[1]+x[4];seen[y]=(seen[y]||0)+1;});
+ $('#cnt').textContent='('+r.length+' הזמנות)';
+ $('#db').innerHTML='<div class="dim" style="margin-bottom:4px">reservations, יום חמישי 14.1.2027</div><table><tr><th>#</th><th>שולחן</th><th>שם</th><th>טלפון</th><th>שעה</th><th>אנשים</th></tr>'+r.map(x=>'<tr class="'+(seen[x[1]+x[4]]>1?'bad':x[0]>3?'new':'')+'">'+x.map((v,i)=>'<td>'+(i===3||i===4?'<bdi>'+v+'</bdi>':v)+'</td>').join('')+'</tr>').join('')+'</table>'
+  +(r.some(x=>seen[x[1]+x[4]]>1)?'<div class="e r" style="margin-top:9px"><b>שתי משפחות, שולחן אחד, אותה שעה.</b></div>':'')
+  +'<div class="dim" style="margin:12px 0 4px">dining_tables</div><table><tr><th>שולחן</th><th>מקומות</th></tr>'+q('SELECT table_no, seats FROM dining_tables').map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table>';}
+const PH=(i,n,p,z,sl,b)=>'<div class="ph" data-p="'+i+'"><h3>📱 '+(M[cur].two?(i?'סועדת ב':'סועד א'):'הטלפון של הסועד')+'</h3><div class="f"><label>שם</label><input class="fn" value="'+n+'"><label>טלפון</label><input class="fp" dir="ltr" value="'+p+'"><label>שעה</label><select class="fs"><option'+(sl==='19:00'?' selected':'')+'>19:00</option><option'+(sl==='21:00'?' selected':'')+'>21:00</option></select><label>אנשים</label><input class="fz" type="number" value="'+z+'"></div>'+(b?'<button class="b g go">'+b+'</button>':'')+'<div class="ans">עוד לא נשלח</div></div>';
+function phones(){const m=M[cur],h=$('#ph');
+ if(m.spy)h.innerHTML='<div class="ph" data-p="0"><h3>🕵️ דפדפן של זר</h3><p class="dim" style="font-size:17px">הוא פתח את קוד הדף, ומצא בו את המפתח הציבורי. עכשיו הוא שולח:</p><div class="e rq"><code>GET /reservations</code></div><button class="b r go">תראו לי את כל ההזמנות</button><div class="ans">עוד לא נשלח</div></div>';
+ else if(m.two)h.innerHTML='<div class="pair" style="flex:1;min-height:0">'+PH(0,'נעמה','050-0000201',7,'19:00','')+PH(1,'גיל','052-0000202',6,'19:00','')+'</div><button class="b g go" style="text-align:center">⚡ שניהם לוחצים באותה שנייה</button>';
+ else h.innerHTML=PH(0,'נעמה','050-0000201',m.size===undefined?(m.twice?3:7):m.size,m.slot||'19:00',m.twice?'שמרו לי שולחן (לוחץ פעמיים)':'שמרו לי שולחן');
+ const k=m.sw;$('#sw').innerHTML=k?'<label class="sw"><input type="checkbox" id="tg" '+(on[k]?'checked':'')+'><span>'+SW[k][0]+'<small>'+SW[k][1]+'</small></span></label>':'';
+ const t=$('#tg');if(t)t.onchange=()=>{on[k]=t.checked;reset(true);};
+ h.querySelectorAll('.go').forEach(b=>b.onclick=()=>go(b));}
+const rd=i=>{const p=$('.ph[data-p="'+i+'"]');return{i,name:$('.fn',p).value.trim(),phone:$('.fp',p).value.trim(),slot:$('.fs',p).value,n:$('.fz',p).value};};
+const ans=(i,c,t)=>{const a=$('.ph[data-p="'+i+'"] .ans');a.className='ans '+c;a.innerHTML=t;};
+const freeQ=r=>"SELECT table_no FROM dining_tables\nWHERE seats >= "+(parseInt(r.n)||0)+"\n  AND table_no NOT IN (SELECT table_no FROM reservations\n    WHERE res_date = '"+D+"' AND slot = '"+r.slot+"' AND status = 'פעילה')\nORDER BY seats LIMIT 1";
+const reply=(r,c,t)=>{S.codes.push(c);lg(c<300?'g':'r','<b class="w">תשובה</b> <span class="cd"><bdi>'+c+'</bdi></span> '+CODE[c]+(M[cur].two?' ('+esc(r.name)+')':''));ans(r.i,c<300?'g':'r',t);};
+const who=r=>M[cur].two?' ('+esc(r.name)+')':'';
+async function look(r){lg('rq','<b class="w">בקשה</b>'+who(r)+' מהאתר',"POST /reservations\n"+JSON.stringify({name:r.name,phone:r.phone,slot:r.slot,party_size:+r.n})+(r.rid?'\nrequest_id: '+r.rid:''));ans(r.i,'','נשלח, מחכים לתשובה');await wait(700);
+ if(on.chk&&(!(+r.n>=1&&+r.n<=8)||!r.name||!r.phone)){lg('','<b class="w">בדיקה</b> השרת בודק: שם, טלפון, 1 עד 8 אנשים. ✘');await wait(500);reply(r,400,'כמה אתם? אפשר להזמין ל-1 עד 8 אנשים.');return null;}
+ if(on.chk){lg('','<b class="w">בדיקה</b> השרת בודק: שם, טלפון, 1 עד 8 אנשים. ✔');await wait(400);}
+ if(r.rid){const o=q("SELECT table_no FROM reservations WHERE request_id = '"+r.rid+"'");if(o.length){lg('db','<b class="w">מסד</b> מספר הבקשה כבר קיים: שולחן '+o[0][0],"SELECT table_no FROM reservations\nWHERE request_id = '"+r.rid+"'");await wait(500);S.same=true;reply(r,200,'✔ נשמר לכם שולחן '+o[0][0]);return null;}}
+ const f=q(freeQ(r));lg('db','<b class="w">מסד</b>'+who(r)+' יש שולחן פנוי? '+(f.length?'<b>שולחן '+f[0][0]+'</b>':'<b>אין</b>'),freeQ(r));await wait(700);
+ if(!f.length){reply(r,409,'אין שולחן פנוי בשעה הזאת.');return null;}return f[0][0];}
+async function write(r,t){const Q=x=>String(x).replace(/'/g,"''"),z=String(r.n).trim()===''?'NULL':(+r.n);
+ const a="INSERT INTO guests VALUES ('"+Q(r.phone)+"', '"+Q(r.name)+"')\n  ON CONFLICT (phone) DO NOTHING",b="INSERT INTO reservations (table_no, phone, res_date, slot, party_size, request_id)\nVALUES ("+t+", '"+Q(r.phone)+"', '"+D+"', '"+r.slot+"', "+z+", "+(r.rid?"'"+r.rid+"'":'NULL')+")";
+ try{db.exec('BEGIN');db.exec(a);db.exec(b);db.exec('COMMIT');lg('db','<b class="w">מסד</b>'+who(r)+' הסועד וההזמנה נשמרו, יחד','BEGIN;\n'+a+';\n'+b+';\nCOMMIT;');draw();await wait(600);reply(r,201,'✔ נשמר לכם שולחן '+t+', בשעה <bdi>'+r.slot+'</bdi>');return true;}
+ catch(e){try{db.exec('ROLLBACK');}catch(_){}
+  const m=String(e.message||e),u=/UNIQUE/.test(m);lg('db','<b class="w">מסד</b>'+who(r)+' ✘ סירב. <b>ROLLBACK</b>: גם הסועד לא נשמר','BEGIN; ... ROLLBACK;\nError: '+m);await wait(600);
+  if(u)reply(r,409,'השולחן נתפס ממש עכשיו. רוצים <bdi>21:00</bdi>?');else reply(r,500,'משהו השתבש. נסו שוב מאוחר יותר.');return false;}}
+async function go(btn){if(busy)return;busy=true;btn.disabled=true;const m=M[cur];const p=$('#srv p');if(p)p.remove();
+ if(m.spy){lg('rq','<b class="w">בקשה</b> עם המפתח הציבורי','GET /reservations');await wait(700);const r=q('SELECT g.guest_name, r.phone, r.slot FROM reservations r JOIN guests g ON g.phone = r.phone');
+  if(on.rls){lg('db','<b class="w">מסד</b> כלל ההרשאות: אורח לא מזוהה רואה <b>0 שורות</b>');await wait(500);lg('g','<b class="w">תשובה</b> <span class="cd"><bdi>200</bdi></span> רשימה ריקה','[]');ans(0,'g','רשימה ריקה. אין מה לראות.');S.safe=true;}
+  else{lg('db','<b class="w">מסד</b> אין כלל הרשאות: מחזיר את כל הטבלה');await wait(500);lg('r','<b class="w">תשובה</b> <span class="cd"><bdi>200</bdi></span> '+r.length+' סועדים, עם טלפון',r.map(x=>JSON.stringify({name:x[0],phone:x[1],slot:x[2]})).join('\n'));ans(0,'r','קיבל '+r.length+' שמות וטלפונים.');S.leak=true;}}
+ else if(m.two){const a=rd(0),b=rd(1);const ta=await look(a),tb=await look(b);if(ta)await write(a,ta);if(tb)await write(b,tb);
+  if(q("SELECT 1 FROM reservations WHERE status = 'פעילה' GROUP BY table_no, slot HAVING COUNT(*) > 1").length)S.dbl=true;}
+ else{const n=m.twice?2:1,id=on.rid?'R-'+(++rid):'';for(let i=0;i<n;i++){const r=rd(0);if(id)r.rid=id;if(i)lg('','<b>הסועד לחץ שוב.</b>');const t=await look(r);if(t)await write(r,t);await wait(300);}
+  if(m.twice&&!on.rid&&q('SELECT COUNT(*) FROM reservations')[0][0]>=5)S.twodup=true;}
+ busy=false;btn.disabled=false;
+ if(m.ok(S)&&!done[cur]){done[cur]=1;const t=$('#task');t.className='task good';t.innerHTML='<b>🎉 ראינו את זה.</b> '+m.g+(cur<M.length-1?' <button class="b k" id="nx" style="padding:3px 14px">למשימה הבאה ←</button>':'');const n=$('#nx');if(n)n.onclick=()=>pick(cur+1);marks();}
+ else if(m.sw&&!done[cur]&&!on[m.sw]){$('#sw .sw').style.boxShadow='0 0 0 4px #ff9d5c';}}
+function marks(){$('#ms').innerHTML=M.map((m,i)=>'<button data-i="'+i+'" class="'+(i===cur?'on ':'')+(done[i]?'ok':'')+'">'+(i+1)+'. '+m.t+'</button>').join('');}
+function pick(i){if(busy)return;cur=i;on={};$('#task').className='task';$('#task').innerHTML=M[i].q;marks();reset();}
+$('#ms').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i);};$('#rs').onclick=()=>{if(!busy){done[cur]=0;const o=on;pick(cur);on=o;reset();}};
+initSqlJs({locateFile:f=>f}).then(x=>{SQL=x;pick(cur);window.__env={pick,go,S:()=>S,on,done,q,setOn:(k,v)=>{const t=$('#tg');t.checked=v;t.onchange();}};});
+
+</script></body></html>

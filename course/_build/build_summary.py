@@ -111,6 +111,14 @@ table.perm td,table.perm th{text-align:center}.dneed{font-size:10.2pt}
 .tocx{color:var(--mut);margin-top:1mm}.ka{margin:.4mm 0}.kw{background:#eef2ff;border-radius:1.2mm;padding:.8mm 2mm}
 '''
 if LESSON >= 2: CSS += CSS2   # lesson 1 keeps its print styles as taught
+if LESSON >= 6: CSS += '''
+.txc,.nc{margin:.8mm 0}.txc>*,.dn>*,.wlsum>*,.wlsum>div>*{margin-left:2mm}.txc>b,.dn>b{color:var(--navy)}.nc>small{font-weight:700;color:var(--navy);margin-left:2mm}.nc>.ico{display:none}.nc>p{display:inline}
+.dec{margin:1.5mm 0 2.5mm}.dec>i{display:block;margin-right:6mm;font-style:normal}.wlsum{display:flex;gap:3mm;align-items:baseline;margin:1.5mm 0}.wlsum i{font-style:normal}.wlsum b{font-size:14pt;color:var(--navy)}
+.tline>.tlp,.tlp{display:inline-block;margin-left:5mm}.tlp>b,.tlp>span{margin-left:1.4mm}.phm{margin:.6mm 0}.phm small{margin-right:2mm;color:var(--mut)}
+.fm{direction:ltr;text-align:left;border:.25mm solid var(--line);border-radius:1.4mm;padding:1.4mm 3mm}.fm label{display:block;font-size:9.6pt;color:var(--mut)}.fm u{display:block;text-decoration:none;font-weight:700;margin-bottom:.8mm}
+.fbtn{display:inline-block;border:.25mm solid var(--navy);border-radius:1mm;padding:0 2mm;font-size:10pt;font-weight:700;color:var(--navy);margin:.6mm 0}
+code.dcode{display:block;direction:ltr;text-align:left;font-size:9.6pt;line-height:1.5}
+'''
 import base64, io, subprocess, tempfile
 from PIL import Image
 AV = lambda b: re.sub(r'<!--QV-->.*?<!--/QV-->', '', b, flags=re.S).replace('<!--AV-->', '').replace('<!--/AV-->', '')
