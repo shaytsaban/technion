@@ -6,6 +6,7 @@ import json, os, re
 H = os.path.dirname(os.path.abspath(__file__))
 R = lambda f: open(os.path.join(H, f), encoding='utf8').read()
 exec(R('content_bistro.py'))
+SQL_D = {k: v.replace('דנה', 'לידיה') for k, v in SQL_D.items()}  # from meeting 6 on the waitress is לידיה
 exec(R('data_l7.py'))
 exec(R('data_l8.py'))
 
@@ -59,7 +60,7 @@ TX_CSS = '''
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .scr{position:relative}.off{position:absolute;inset:0;background:#0b1020;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;border-radius:14px;text-align:center}
 '''
-TX_BODY = '''<div class="top"><b class="t">📝 הטיוטה של דנה</b><div class="ms" id="ms"></div><span class="st" id="st" style="margin-right:auto"></span></div>
+TX_BODY = '''<div class="top"><b class="t">📝 הטיוטה של לידיה</b><div class="ms" id="ms"></div><span class="st" id="st" style="margin-right:auto"></span></div>
 <div class="task" id="task"></div>
 <div class="main">
 <div class="card cmds"><h3>הפקודות של הטאבלט</h3>
@@ -70,7 +71,7 @@ TX_BODY = '''<div class="top"><b class="t">📝 הטיוטה של דנה</b><div
 <div class="two"><button class="b g" data-c="commit">COMMIT</button><button class="b r" data-c="rollback">ROLLBACK</button></div>
 <button class="b o" data-c="crash">🔌 הטאבלט נכבה</button>
 <button class="b o" data-c="reset">↺ מתחילים מחדש</button></div>
-<div class="scr" id="me"><h3>📱 הטאבלט של דנה</h3><div class="ls"></div></div>
+<div class="scr" id="me"><h3>📱 הטאבלט של לידיה</h3><div class="ls"></div></div>
 <div class="scr" id="kit"><h3>🍳 מסך המטבח</h3><div class="ls"></div></div>
 <div class="card log"><h3>מה קרה, פקודה אחר פקודה</h3><table><thead><tr><th>#</th><th>הפקודה</th><th>מה המסד עשה</th><th>המטבח רואה</th></tr></thead><tbody id="log"></tbody></table></div>
 </div>'''
@@ -115,7 +116,7 @@ initSqlJs({locateFile:f=>f}).then(q=>{SQL=q;pick(cur);window.__env={run,pick,S:(
 _IO = "INSERT INTO orders (order_id, table_no, waiter_id, shift_id, opened_at) VALUES (1217, 4, 26, 3, '2026-11-27 21:15')"
 _II = lambda i, d, q, p: f"INSERT INTO order_items (item_id, order_id, dish_id, quantity, price_paid) VALUES ({i}, 1217, {d}, {q}, {p})"
 _CM = {'begin': 'BEGIN', 'order': _IO, 'pasta': _II(30, 1, 1, 62), 'salad0': _II(31, 2, 0, 44), 'salad': _II(31, 2, 1, 44), 'commit': 'COMMIT', 'rollback': 'ROLLBACK'}
-page('tx.html', 'הטיוטה של דנה: BEGIN, COMMIT ו-ROLLBACK', TX_CSS, TX_BODY,
+page('tx.html', 'הטיוטה של לידיה: BEGIN, COMMIT ו-ROLLBACK', TX_CSS, TX_BODY,
      TX_JS.replace('__BASE__', json.dumps(WEEK(), ensure_ascii=False)).replace('__CMD__', json.dumps(_CM, ensure_ascii=False)))
 
 
@@ -257,7 +258,7 @@ ALTER TABLE raw_bookings ENABLE ROW LEVEL SECURITY;
 --   AND COALESCE(phone, '') <> ''
 --   AND party_size BETWEEN 1 AND 8;
 
--- משימה 3: השורות שלא עברו. הרשימה הזאת הולכת לדנה.
+-- משימה 3: השורות שלא עברו. הרשימה הזאת הולכת ללידיה.
 -- SELECT line, table_no, phone, party_size
 -- FROM raw_bookings
 -- WHERE table_no NOT IN (SELECT table_no::TEXT FROM dining_tables)
@@ -296,7 +297,7 @@ const MS=__MS__,LAB=__LAB__,KD=__KD__,PR=__PR__,G=__G__;
 const M=[
  {t:'המילה הבאה',p:'הסיכויים הוכנו מראש להדגמה. ההגרלה אמיתית.',q:'<b>המשימה:</b> לייצר עשרה משפטים בטמפרטורה 0, ואחר כך עשרה בטמפרטורה 2. <b>כמה משפטים שונים קיבלתם בכל פעם?</b>',g:s=>'בטמפרטורה 0: משפט אחד, עשר פעמים. בגבוהה: '+s.hot+' משפטים שונים. ואף אחד מהם לא נבדק מול המסד.'},
  {t:'מהודעה לשורה',p:'תשובות המודל הוכנו מראש להדגמה. המסד אמיתי.',q:'<b>המשימה:</b> להעביר את כל שמונה ההודעות. מה שהמסד או הבדיקה דוחים, <b>אתם מסווגים ביד.</b>',g:'שש נכנסו לבד, שתיים דרך אדם. אף הודעה לא נעלמה.'},
- {t:'קובעים סף',p:'תשובות המודל הוכנו מראש להדגמה.',q:'<b>המשימה:</b> שאף הודעה על בריאות לא תפוספס, <b>ושדנה תקרא פחות מ-8 הודעות.</b> יש שתי דרכים.',g:s=>s.v==='v1'?'הסף תפס את שני הפספוסים, כי בשניהם המודל היסס. ומה קורה בגרסה 2 בלי סף?':'ההוראות החדשות מצאו את כולן. המחיר: אזעקות שווא. ומה קורה בגרסה 1 עם סף?'},
+ {t:'קובעים סף',p:'תשובות המודל הוכנו מראש להדגמה.',q:'<b>המשימה:</b> שאף הודעה על בריאות לא תפוספס, <b>ושלידיה תקרא פחות מ-8 הודעות.</b> יש שתי דרכים.',g:s=>s.v==='v1'?'הסף תפס את שני הפספוסים, כי בשניהם המודל היסס. ומה קורה בגרסה 2 בלי סף?':'ההוראות החדשות מצאו את כולן. המחיר: אזעקות שווא. ומה קורה בגרסה 1 עם סף?'},
  {t:'כמה זה עולה',p:'מחירון Anthropic, 23.12.2026. אורך ההודעה והתשובה: הערכה.',q:'<b>המשימה:</b> הביסטרו הפך לרשת של 40 סניפים, 12,480 הודעות בחודש. <b>הגיעו לפחות מדולר אחד בחודש.</b>',g:'מודל קטן והוראות קצרות. שני הדברים בשליטתנו, ואת שניהם בודקים מול האוסף המתויג.'}];
 let SQL,db,cur=PM>=1&&PM<=M.length?PM-1:0,done={},S={};
 const main=$('#main');
@@ -333,8 +334,8 @@ function m3(){S={v:'v1',t:0,moved:0};main.innerHTML='<div class="g2 w3"><div cla
  $$('.vs .b').forEach(b=>b.onclick=()=>{S.v=b.dataset.v;S.moved=1;d3();});$('#th').oninput=e=>{S.t=+e.target.value;S.moved=1;d3();};d3();}
 function d3(){$$('.vs .b').forEach(b=>b.classList.toggle('on',b.dataset.v===S.v));$('#tho').textContent=S.t;let hu=0,w=0,m=0,al=0;
  const c=MS.map(x=>{const [k,s]=x[S.v],h=s<S.t,bad=k!==x.truth,mi=!h&&x.truth===KD[0]&&k!==KD[0];if(h)hu++;else{if(bad)w++;if(mi)m++;if(k===KD[0]&&bad)al++;}return[x,k,s,h?'hu':mi?'m':bad?'w':''];});
- S.hu=hu;S.miss=m;$('#nums').innerHTML='<div class="'+(m?'r':'g')+'"><b>'+m+'</b>הודעות בריאות שפוספסו</div><div class="h"><b>'+hu+'</b>עוברות לדנה</div><div class="'+(al?'y':'g')+'"><b>'+al+'</b>אזעקות שווא שעברו</div><div class="'+(w?'y':'g')+'"><b>'+w+'</b>טעויות שנשארו, בסך הכול</div>';
- const o={m:0,w:1,hu:2,'':3};$('#tl').innerHTML=c.sort((a,b)=>o[a[3]]-o[b[3]]||a[2]-b[2]).map(([x,k,s,z])=>'<div class="'+z+'">'+esc(x.text)+'<small>'+(z==='hu'?'👩 דנה מחליטה · המודל: '+k+', '+s:(z?'✘ ':'✔ ')+k+', '+s+(z?' · נכון: '+x.truth:''))+'</small></div>').join('');
+ S.hu=hu;S.miss=m;$('#nums').innerHTML='<div class="'+(m?'r':'g')+'"><b>'+m+'</b>הודעות בריאות שפוספסו</div><div class="h"><b>'+hu+'</b>עוברות ללידיה</div><div class="'+(al?'y':'g')+'"><b>'+al+'</b>אזעקות שווא שעברו</div><div class="'+(w?'y':'g')+'"><b>'+w+'</b>טעויות שנשארו, בסך הכול</div>';
+ const o={m:0,w:1,hu:2,'':3};$('#tl').innerHTML=c.sort((a,b)=>o[a[3]]-o[b[3]]||a[2]-b[2]).map(([x,k,s,z])=>'<div class="'+z+'">'+esc(x.text)+'<small>'+(z==='hu'?'👩 לידיה מחליטה · המודל: '+k+', '+s:(z?'✘ ':'✔ ')+k+', '+s+(z?' · נכון: '+x.truth:''))+'</small></div>').join('');
  if(S.moved&&!m&&hu<8)win();}
 /* ---- 4 */
 const PM4=[['Haiku 5.5',.1,.5],['Sonnet 5.6',2,10],['Opus 5.6',4,20]],usd=x=>x<1?(x*100<10?(x*100).toFixed(1):Math.round(x*100))+' סנט':x.toFixed(2)+' דולר';
