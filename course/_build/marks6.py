@@ -20,13 +20,13 @@ PEN('s-who', 6, ('und', '"תגלו את הדרישה שלו ביום העליי�
 PEN('s-answers', 1, ('box', '"שלוש יכולות, לא עשר"', 'g'))
 PEN('s-answers', 3, ('und', '"מחליט אחד"', 'b'))
 PEN('s-answers', 4, ('box', '"המועד קשיח, ההיקף גמיש"', 'r'))
-PEN('s-answers', 5, ('und', '"מה שנשאר לשנות הוא ההיקף."', 'r'), ('at', 1180, 652, 'היקף = מה נכנס, ומה לא', 28, 'b'))
+PEN('s-answers', 5, ('und', '"מה שנשאר לשנות הוא ההיקף."', 'r'), ('at', 1180, 648, 'היקף = מה נכנס, ומה לא', 24, 'b'))
 
 PEN('s-hershey', 2, ('ring', '"100"', 'r'))
-PEN('s-hershey', 3, ('ring', '"8%"', 'r'), ('at', 345, 412, 'ביום אחד', 28, 'r'))
+PEN('s-hershey', 3, ('ring', '"מ-8%"', 'r'), ('at', 330, 484, 'ביום אחד', 28, 'r'))
 PEN('s-hershey', 4, ('und', '"בדיוק בערב"', 'r'))
 
-PEN('s-night0', 2, ('box', '"הזמנה נשמרת חצי"', 'r'), ('note', '"הזמנה נשמרת חצי"', 'left', 'חסר ROLLBACK', 24, 'b'))
+PEN('s-night0', 2, ('box', '"נשמרת רק חצי מההזמנה"', 'r'), ('note', '"נשמרת רק חצי מההזמנה"', 'left', 'חסר ROLLBACK', 24, 'b'))
 PEN('s-night0', 4, ('ring', '"21,600"', 'r'))
 PEN('s-night0', 5, ('und', '"החלטות שהתקבלו קודם."', 'g'))
 
@@ -36,15 +36,15 @@ PEN('s-ask', 2, ('und', '"לא עכשיו."', 'o'))
 PEN('s-ask', 3, ('und', '"לגרסה הבאה."', 'b'))
 PEN('s-ask', 4, ('und', '"הדבר הקטן ביותר"', 'r'))
 
-PEN('s-v1', 1, ('ring', '"4"', 'g'))
-PEN('s-v1', 2, ('ring', '"3"', 'g'))
-PEN('s-v1', 3, ('ring', '"2"#2', 'g'))
-PEN('s-v1', 4, ('ring', '"3"#2', 'g'))
+PEN('s-v1', 1, ('ring', '"(4)"', 'g'))
+PEN('s-v1', 2, ('ring', '"(3)"', 'g'))
+PEN('s-v1', 3, ('ring', '"(2)"', 'g'))
+PEN('s-v1', 4, ('ring', '"(3)"#2', 'g'))
 PEN('s-v1', 5, ('note', '.wlsum .b', 'right', '4 + 3 + 2 + 3', 18, 'g'))
 PEN('s-v1', 6, ('und', '"לאולאף אומרים מראש גם את העמודה השלישית."', 'r'))
 
 PEN('s-half', 1, ('und', '"לפעמים"', 'r'))
-PEN('s-half', 4, ('und', '"אף אחד לא עובד בערב."', 'r'))
+PEN('s-half', 4, ('und', '"ואף אחד מהם לא עובד בערב."', 'r'))
 PEN('s-half', 5, ('und', '"שלמה"', 'g'))
 PEN('s-half', 8, ('und', '"כולם עובדים."', 'g'))
 
@@ -77,7 +77,7 @@ PEN('s-est1', 3, ('note', '"פסימי"', 'left', 'P', 30, 'r'))
 PEN('s-est1', 4, ('und', '"את האופטימי."', 'r'))
 
 PEN('s-pert', 3, ('ring', '"7"', 'r'))
-PEN('s-pert', 4, ('note', '"(2"', 'below', 'O', 18, 'g'), ('note', '"4×3"', 'below', '4 × M', 18, 'b'), ('note', '"7)"', 'below', 'P', 18, 'r'), ('note', '.wlsum .b', 'right', '1 + 4 + 1 = 6', 24, 'k'), ('ring', '"3.5"', 'r'))
+PEN('s-pert', 4, ('note', '"(2"', 'below', 'O', 18, 'g'), ('note', '"4×3"', 'below', '4 × M', 18, 'b'), ('note', '"7)"', 'below', 'P', 18, 'r'), ('at', 1224, 481, '1 + 4 + 1 = 6', 24, 'k'), ('ring', '"3.5"', 'r'))
 PEN('s-pert', 5, ('und', '"הסביר נספר ארבע פעמים"', 'b'))
 
 PEN('s-pest', 0, ('ring', '"1"', 'g'), ('ring', '"2"', 'b'), ('ring', '"3"#2', 'r'))
@@ -85,11 +85,11 @@ PEN('s-pest', 2, ('und', '"האומדן שווה לסביר."', 'g'))
 
 PEN('s-aiest', 1, ('ring', '"הרבה"', 'g'))
 PEN('s-aiest', 5, ('ring', '"לא"#4', 'r'), ('ring', '"לא"#5', 'r'))
-PEN('s-aiest', 6, ('und', '"צוואר הבקבוק עובר להחלטות ולבדיקות."', 'r'), ('at', 1180, 648, 'הכתיבה התקצרה. ההחלטות לא', 28, 'b'))
+PEN('s-aiest', 6, ('und', '"צוואר הבקבוק עובר להחלטות ולבדיקות."', 'r'), ('at', 1180, 646, 'הכתיבה התקצרה. ההחלטות לא', 24, 'b'))
 
 PEN('s-dep', 0, ('hl', '"מה אני צריכה כדי להתחיל?"'))
 PEN('s-dep', 5, ('ring', '"10"', 'r'))
-PEN('s-dep', 6, ('und', '"אי אפשר לקצר בהוספת אנשים:"', 'r'), ('at', 1180, 652, 'חוליה אחת מאחרת, כל מה שאחריה זז', 28, 'b'))
+PEN('s-dep', 6, ('und', '"אי אפשר לקצר בהוספת אנשים:"', 'r'), ('at', 1180, 648, 'חוליה אחת מאחרת, כל מה שאחריה זז', 24, 'b'))
 
 PEN('s-paths', 1, ('ring', '"12"', 'r'))
 PEN('s-paths', 2, ('ring', '"6"', 'g'))
@@ -126,7 +126,7 @@ PEN('s-90', 5, ('und', '"גמורה או לא גמורה."', 'g'))
 PEN('s-daily', 3, ('box', '"מה חוסם?"', 'r'))
 PEN('s-daily', 4, ('und', '"ביום שבו היא נוצרה."', 'g'), ('at', 1180, 540, 'עשר דקות, לא שעה', 30, 'b'))
 
-PEN('s-burn', 1, ('at', 640, 258, 'מאחור', 28, 'r'), ('at', 345, 340, 'סגרנו', 28, 'g'), ('und', '"כשרואים את זה ביום"', 'r'))
+PEN('s-burn', 1, ('at', 640, 258, 'מאחור', 28, 'r'), ('at', 345, 340, 'סגרנו', 28, 'g'), ('und', '"כשרואים את זה ביום 3,"', 'r'))
 
 PEN('s-ontime', 2, ('und', '"תנאי קבלה שעבר"', 'g'), ('und', '"המסלול הקריטי:"', 'r'))
 
@@ -135,8 +135,8 @@ PEN('s-twist', 0, ('und', '"הזמנות באתר."', 'b'), ('und', '"זה בט�
 PEN('s-twist', 1, ('ring', '"8"', 'r'))
 PEN('s-twist', 2, ('note', 'r3c2', 'left', '9 - 6 = 3', 22, 'b'), ('note', 'r4c2', 'left', 'אין מקום', 24, 'r'))
 
-PEN('s-cost', 1, ('ring', '"14"', 'r'), ('note', '"9"', 'left', '6 + 8 = 14', 20, 'b'))
-PEN('s-cost', 2, ('ring', '"12"', 'r'), ('note', '"9"#2', 'left', '6 - 2 + 8 = 12', 20, 'b'))
+PEN('s-cost', 1, ('ring', '"14"', 'r'), ('note', '"14"', 'below', '6 + 8 = 14', 20, 'b'))
+PEN('s-cost', 2, ('ring', '"12"', 'r'), ('note', '"12"', 'below', '6 - 2 + 8 = 12', 20, 'b'))
 PEN('s-cost', 3, ('tick', '"אחרי הערב"'))
 PEN('s-cost', 4, ('und', '"כמה ימים, מה יוצא במקומה, ומי מחליט."', 'r'))
 
@@ -146,7 +146,7 @@ PEN('s-form', 5, ('note', '": לאחרי הערב"', 'left', 'שם ותאריך'
 PEN('s-form', 6, ('und', '"להחלטה כתובה."', 'g'))
 
 PEN('s-allergy', 0, ('und', '"חצי יום"', 'b'), ('ring', '"3"', 'b'))
-PEN('s-allergy', 2, ('ring', '"2.5"', 'r'), ('und', '"וכותבים בקשת שינוי."', 'g'))
+PEN('s-allergy', 2, ('ring', '"ל-2.5"', 'r'), ('und', '"וכותבים בקשת שינוי."', 'g'))
 
 PEN('s-creep2', 2, ('note', '"2.5"', 'left', '3 - 0.5', 22, 'b'))
 PEN('s-creep2', 3, ('note', '"2"#2', 'left', '2.5 - 0.5', 22, 'b'))
@@ -165,7 +165,7 @@ PEN('s-catch', 2, ('und', '"ROLLBACK"', 'g'), ('ring', '"כלום"#2', 'g'), ('r
 PEN('s-catch', 3, ('und', '"רק בבדיקה של כישלון,"', 'r'))
 
 PEN('s-edge', 1, ('und', '"פעמיים"', 'r'), ('note', '"נשמרת הזמנה אחת"', 'left', 'מזהה ייחודי', 24, 'b'))
-PEN('s-edge', 5, ('note', '"ההזמנה לא נשמרת חצי"', 'left', 'ROLLBACK', 24, 'g'))
+PEN('s-edge', 5, ('note', '"לא נשמרת חצי הזמנה"', 'left', 'ROLLBACK', 24, 'g'))
 PEN('s-edge', 6, ('und', '"״נדיר״ קורה."', 'r'))
 
 PEN('s-double', 1, ('ring', '"1"#5', 'b'))
@@ -175,14 +175,14 @@ PEN('s-double', 3, ('und', '"המזהה הייחודי הציל אותנו,"', '
 PEN('s-trial', 1, ('und', '"הגופן קטן מדי."', 'r'))
 PEN('s-trial', 2, ('und', '"לא נשלחה,"', 'r'))
 PEN('s-trial', 4, ('und', '"נשמרה הזמנה אחת."', 'g'))
-PEN('s-trial', 5, ('hl', '"הוא נועד למצוא."'), ('at', 1180, 655, 'שתי תקלות נמצאו בזמן', 28, 'g'))
+PEN('s-trial', 5, ('hl', '"הוא נועד למצוא."'), ('note', '"15"', 'left', 'שתי תקלות נמצאו בזמן', 22, 'g'))
 
 PEN('s-fix', 1, ('und', '"והמסך לא אמר כלום."', 'r'))
 PEN('s-fix', 2, ('note', '"נקודת רשת נוספת בפינה"', 'left', 'פחות סיכוי', 22, 'g'))
 PEN('s-fix', 3, ('note', '"לנסות שוב"', 'left', 'פחות נזק', 22, 'b'), ('und', '"מקטין את הסיכוי"', 'g'), ('und', '"מקטין את הנזק."', 'b'))
 
-PEN('s-knight', 2, ('ring', '"212"', 'b'), ('ring', '"4"', 'r'))
-PEN('s-knight', 3, ('ring', '"460"', 'r'), ('at', 345, 440, 'בפחות משעה', 28, 'r'))
+PEN('s-knight', 2, ('ring', '"212"', 'b'), ('ring', '"מ-4"', 'r'))
+PEN('s-knight', 3, ('ring', '"מ-460"', 'r'), ('at', 345, 494, 'בפחות משעה', 26, 'r'))
 PEN('s-knight', 4, ('und', '"ואיך חוזרים אחורה."', 'g'))
 
 PEN('s-2rb', 1, ('box', '"טיוטה אחת"', 'b'), ('box', '"כל הקוד של המערכת"', 'o'))
@@ -196,8 +196,8 @@ PEN('s-fall', 3, ('und', '"תנאי מדויק"', 'r'), ('und', '"בלי לחש�
 PEN('s-go', 2, ('und', '"המלצרים תרגלו פתקים"', 'r'), ('ring', '"✘"', 'r'), ('und', '"שעה, לא שבוע."', 'g'))
 
 PEN('s-night', 2, ('und', '"כמו שתרגלו בבוקר."', 'g'))
-PEN('s-night', 3, ('note', '"כולה או כלום."', 'below', 'COMMIT', 22, 'g'))
-PEN('s-night', 4, ('und', '"יש לי מספר ימים."', 'b'))
+PEN('s-night', 3, ('note', '"הכול או כלום."', 'below', 'COMMIT', 22, 'g'))
+PEN('s-night', 4, ('und', '"כבר חישבתי: 8 ימים."', 'b'))
 PEN('s-night', 5, ('und', '"התוכנית הייתה."', 'r'))
 
 # ---------------------------------------------------------------- part 6: the product
@@ -215,7 +215,7 @@ PEN('s-am4', 2, ('und', '"נכשלת בדיוק כשהחשש מתממש."', 'g')
 
 PEN('s-back', 1, ('und', '"BEGIN"#2', 'g'), ('und', '"COMMIT"#2', 'g'), ('note', '"COMMIT"#2', 'left', 'הכול יחד', 26, 'g'))
 PEN('s-back', 2, ('box', '"ROLLBACK"', 'r'), ('note', '"ROLLBACK"', 'left', 'כאילו לא היה', 26, 'r'))
-PEN('s-back', 5, ('und', '"טכניקה אחת מהבוקר הגנה על ערב שלם."', 'g'))
+PEN('s-back', 5, ('und', '"טכניקה אחת מחלק 1 הגנה על ערב שלם."', 'g'))
 
 PEN('s-sum', 0, ('und', '"מול הימים שיש."', 'r'), ('und', '"אם זה חסר"', 'o'), ('und', '"השרשרת הארוכה"', 'b'), ('und', '"ומי מחליט."', 'r'), ('und', '"שיכולה להיכשל,"', 'g'), ('und', '"ומתורגלת"', 'g'))
 
@@ -231,6 +231,23 @@ SIDE('s-go', 'rocket', 0, 352)
 
 # the drawings that open the parts and the breaks
 for _i, _k in enumerate(('lonely', 'op2', 'op3', 'op4', 'op5', 'op6'), 1): OP(f'p-{_i}', _k, 424)
-for _b in ('br-1', 'br-2'):
-    _s = _find(_b); assert '<span>☕</span>' in _s['body'], _b
-    if MODE != 'pdf' and 'brk' in T6: _s['body'] = _s['body'].replace('<span>☕</span>', TN('brk', 560))
+def ART6(sid, pat, keys, w):
+    """Original comics instead of the big emoji: the k-th match of pat on slide sid becomes the k-th drawing."""
+    if MODE == 'pdf': return
+    s = _find(sid); f = re.findall(pat, s['body']); assert len(f) == len(keys), (sid, f)
+    for a, k in zip(f, keys):
+        if k in T6: s['body'] = s['body'].replace(a, TN(k, w, 'c6'), 1)
+
+
+for _b, _k in (('br-1', 'brk'), ('br-2', 'brk2'), ('br-3', 'brk3')): ART6(_b, '<span>☕</span>', [_k], 560)
+ART6('s-night', r'<span class="ico">.*?</span>', ['night1', 'night2', 'night3', 'night4'], 206)
+ART6('s-trial', r'<span class="ico">.*?</span>', ['trial1', 'trial2', 'trial3', 'trial4'], 206)
+ART6('s-hershey', r'<span class="pic-e">.*?</span>', ['her1', 'her2', 'her3'], 210)
+ART6('s-knight', r'<span class="pic-e">.*?</span>', ['kni1', 'kni2', 'kni3'], 210)
+for _s, _k in (('k-s0', 'so1'), ('k-s2', 'so2'), ('k-s1', 'so2'), ('t-s2', 'so1'), ('t-myths', 'so2'), ('s-buckets', 'so4'), ('s-resp', 'so3'), ('s-chg', 'so4'), ('s-tests', 'so3'), ('s-am', 'so4')):
+    ART6(_s, r'<span class="emo">🗂️</span>', [_k], 196)
+
+# a card headed by a tick is green, by a cross red
+for _s in SL:
+    if _s.get('body'):
+        for _c, _k in (('✔', 'ok6'), ('✘', 'no6')): _s['body'] = _s['body'].replace(f'<b class="ct">{_c}', f'<b class="ct {_k}">{_c}').replace(f'<div class="kfk"><b>{_c}', f'<div class="kfk"><b class="{_k}">{_c}')

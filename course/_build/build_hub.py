@@ -10,7 +10,7 @@ for i in (6, 7, 8):   # the same number the opening slide shows, live environmen
     AK[i] = int(re.search(r'(\d+)(?:</\w+>)*\s*פעילויות בתוך השקפים', open(os.path.join(H, '..', 'lectures', f'lecture-{i}', 'presentation.html'), encoding='utf8').read())[1])
 NS, NA = DK[1], AK[1]
 BUILT = {1, 2, 3, 4, 5, 6, 7, 8}
-DRAFT = {6, 7, 8}   # built, not yet taught: marked as a draft
+DRAFT = {7, 8}   # built, not yet taught: marked as a draft
 REC = {1: 'ArdtFDfc7O8', 2: 'GZYMzYwv_EY', 3: '-vAvILnFfag', 5: '_EwWDeCV7qs'}     # meeting -> YouTube id
 css = open(os.path.join(H, 'shell', 'hub.css'), encoding='utf8').read() + '''
 .hero h1{font-size:clamp(38px,7vw,64px)}.hero .h1s{font-size:clamp(20px,3vw,28px);font-weight:700;color:#7fe3d6;margin-top:6px;line-height:1.25}
@@ -246,22 +246,22 @@ html = f"""<!doctype html>
 </div>
 </article>
 <article class="lec" id="lesson-6">
-<div class="lec-head"><div class="lec-n">6</div><div><h3>חמישה עשר ימים <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(6)} · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
+<div class="lec-head"><div class="lec-n">6</div><div><h3>חמישה עשר ימים</h3><div class="sub">מפגש {n(6)} · {n(5)} שעות · 28.12.2026</div></div></div>
 <div class="lec-body">
 <div><h4>מה עושים במפגש</h4><ul class="learn">
 <li>חלק {n(1)}, COMMIT ו-ROLLBACK לאט: קודם בלי מחשב, ואחר כך פקודה אחת בכל שקף, על שני מסכים</li>
 <li>חלק {n(2)}, לבחור: לאולאף ערב גדול בעוד 15 ימי עבודה, ורשימת בקשות של 43. מה נכנס ומה מחכה</li>
 <li>חלק {n(3)}, לתכנן: משימות, אומדן, המסלול הקריטי, סיכונים ומעקב</li>
 <li>חלק {n(4)}, שינוי באמצע: כמה הוא עולה, מי מחליט, ואיך עונים</li>
-<li>חלק {n(5)}, להוכיח ולעלות: בדיקות, מקרי קצה, ערב ניסוי, תוכנית חזרה והחלטה</li>
+<li>חלק {n(5)}, להוכיח ולעלות: בדיקות, מקרי קצה, ערב ניסוי, תוכנית גיבוי והחלטה</li>
 <li>חלק {n(6)}, התוצר: תוכנית עבודה בעמוד אחד, ותרגול על העמותה</li>
 <li>שני מקרים אמיתיים, עם קישור למקור: Hershey ו-Knight Capital</li>
 </ul></div>
 <div><h4>חומרי המפגש</h4>
 <div class="grp"><h5>1. במפגש</h5><div class="links">
-<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[6])} שקפים ו-{n(AK[6])} פעילויות, משחק תקציב ומשחק עיכובים: COMMIT ו-ROLLBACK צעד אחר צעד, ומבקשה לתוכנית עבודה בעמוד אחד.</span></span></a>
-<a class="lk x" href="lab/tx.html" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>הטיוטה של דנה: סביבת תרגול</b><span class="d">שני מסכים ומסד אמיתי: לוחצים BEGIN, COMMIT ו-ROLLBACK, ורואים מה המטבח רואה.</span></span></a>
-<a class="lk s" href="lectures/lecture-6/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד, עם ההגדרות והתשובות.</span></span></a>
+<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש</b><span class="d">{n(DK[6])} שקפים ו-{n(AK[6])} פעילויות, משחק תקציב ומשחק עיכובים: COMMIT ו-ROLLBACK צעד אחר צעד, ומבקשה לתוכנית עבודה בעמוד אחד.</span></span></a>
+<a class="lk x" href="lab/tx.html" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>הטיוטה של לידיה: סביבת תרגול</b><span class="d">שני מסכים ומסד אמיתי: לוחצים BEGIN, COMMIT ו-ROLLBACK, ורואים מה המטבח רואה.</span></span></a>
+<a class="lk s" href="lectures/lecture-6/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד, עם ההגדרות והתשובות.</span></span></a>
 </div></div>
 </div>
 </div>

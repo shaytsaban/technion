@@ -3,7 +3,7 @@
 exec(R('hand6.py'))
 _TNS = {}
 exec(R('toons6.py'), _TNS)
-T6 = _TNS['T6']
+T6 = _TNS['T6']; T6['begin'] = T6['begin'][:2] + (T6['begin'][2].replace('עוד לא כלום.', 'עוד לא גמור.'),)
 _MARKED = {}
 
 

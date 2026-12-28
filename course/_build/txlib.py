@@ -4,7 +4,7 @@ _IO6 = "INSERT INTO orders (order_id, table_no, waiter_id, shift_id, opened_at) 
 _II6 = lambda i, d, q, p: f"INSERT INTO order_items (item_id, order_id, dish_id, quantity, price_paid) VALUES ({i}, 1217, {d}, {q}, {p})"
 _CMD = {'begin': 'BEGIN', 'order': _IO6, 'pasta': _II6(30, 1, 1, 62), 'salad0': _II6(31, 2, 0, 44), 'salad': _II6(31, 2, 1, 44), 'fish': _II6(32, 3, 1, 96), 'commit': 'COMMIT', 'rollback': 'ROLLBACK'}
 _LBL = {'begin': '`BEGIN`', 'order': 'הזמנה 1217', 'pasta': 'פסטה × 1', 'salad0': 'סלט × 0', 'salad': 'סלט × 1', 'fish': 'דג × 1', 'commit': '`COMMIT`', 'rollback': '`ROLLBACK`', 'crash': 'הטאבלט נכבה', 'skip': 'דג × 1'}
-_STT = {'begin': '✔ נפתחה עסקה', 'commit': '✔ נשמר', 'rollback': '✔ בוטל', 'crash': '⚡ החיבור נפסק', 'skip': 'לא נשלחה: הטאבלט נתקע'}
+_STT = {'begin': '✔ נפתחה עסקה', 'commit': '✔ נשמר', 'rollback': '✔ בוטל', 'crash': '⚡ החיבור נפסק', 'skip': 'לא נשלחה: התוכנית נעצרה אחרי השגיאה'}
 _CNT = {0: 'הזמנה בלי מנות', 1: 'הזמנה ומנה אחת', 2: 'הזמנה ושתי מנות', 3: 'הזמנה ושלוש מנות'}
 
 
