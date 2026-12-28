@@ -27,9 +27,9 @@ CREATE TABLE reservations (
   FOREIGN KEY (phone) REFERENCES guests(phone)
 );
 INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES
-  (2, '050-0000101', '2027-01-14', '19:00', 2),
-  (4, '052-0000102', '2027-01-14', '19:00', 4),
-  (6, '054-0000103', '2027-01-14', '19:00', 5);
+  (2, '050-0000101', '2027-01-21', '19:00', 2),
+  (4, '052-0000102', '2027-01-21', '19:00', 4),
+  (6, '054-0000103', '2027-01-21', '19:00', 5);
 
 -- שולחן אחד, תאריך אחד, שעה אחת: הזמנה פעילה אחת.
 CREATE UNIQUE INDEX one_booking
@@ -49,10 +49,10 @@ CREATE TABLE raw_bookings (
 ALTER TABLE raw_bookings ENABLE ROW LEVEL SECURITY;
 
 -- משימה 1: ארבעה ניסיונות לשבור. מריצים אחד אחד, בלי שני המקפים שבתחילת השורה.
--- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (4, '050-0000101', '2027-01-21', '19:00', 0);
--- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (5, '050-0000101', '2027-01-21', '19:00', 3);
--- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (4, '050-0000101', '2027-01-21', '20:30', 3);
--- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (4, '050-0000101', '2027-01-21', '19:00', 3);
+-- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (4, '050-0000101', '2027-01-28', '19:00', 0);
+-- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (5, '050-0000101', '2027-01-28', '19:00', 3);
+-- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (4, '050-0000101', '2027-01-28', '20:30', 3);
+-- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (4, '050-0000101', '2027-01-28', '19:00', 3);
 
 -- משימה 2: מעבירים מטבלת הקליטה רק שורות תקינות. ::INTEGER ו-::DATE הופכים טקסט למספר ולתאריך.
 -- INSERT INTO reservations (table_no, phone, res_date, slot, party_size)

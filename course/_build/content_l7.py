@@ -1,16 +1,16 @@
 # Meeting 7 (28.12.2026, Shay: triggers, procedures and a load balancer, as practical as possible, in the spirit of meeting 6; hand drawn comics, biting and relevant humour, no repeated exercises).
-# One evening, one fish. Every SQL statement on a slide runs on a real PostgreSQL (pgcheck.py builds the list, pgcheck.mjs runs it). The first draft (a database in the cloud) is kept in parked/cloud.
+# One evening, one fish. Every SQL statement on a slide runs on a real PostgreSQL (pgcheck.py builds the list, pgcheck.mjs runs it). The first draft (a database in the cloud) is now meeting 8.
 LMETA = dict(date='', draft=True, title='נשאר דג אחד, ושלושה לחצו ״שלח״',
              h1=('נשאר דג אחד,', 'ושלושה לחצו ״שלח״'),
              sub='יום חמישי, 20:47. לידיה, האתר וחברת המשלוחים מזמינים את אותו דג באותה שנייה. מי מעדכן את המלאי, מי עוצר את השלישי, ומה קורה כשאלף איש נכנסים יחד.',
              cover='טריגר, כלל, פרוצדורה ומאזן עומסים: מה כל אחד עושה, איך קוראים אותו, איך בודקים שהוא עובד, ואיך מבקשים אותו ממפתח או מעוזר AI.',
-             next_h='312 הודעות נכנסו. אחת לא יכולה לחכות.',
-             next_t='בינה מלאכותית בתוך המערכת: מודל שפה שקורא את ההודעות של הסועדים, מסמן מה דחוף, ואנשים שמחליטים מתי להאמין לו.')
+             next_h='אולאף מכבה את האור. והאתר?',
+             next_t='ארבעה שרתים דולקים, והמסד במחשב שמתחת לבר. במפגש 8 הוא עובר לענן, מקבל גיבוי שנבדק והרשאות, ואפשר לשמור שולחן גם כשהביסטרו סגור.')
 LMETA['cover_meta'] = 'כל ההגדרות והדוגמאות, הקוד שורה אחר שורה, הפעילויות עם התשובות, כרטיסי האפיון, ומילון המושגים.'
 SUMMARY_FIGS = {}
 THREAD_L = ['טריגר', 'הדג האחרון', 'פרוצדורה', 'מאזן עומסים', 'הערב כולו', 'התוצר']
 exec(R('content_bistro.py'))
-for _f in ('content_g2.py', 'content_g4.py', 'content_g5.py', 'content_g6.py', 'content_g7.py', 'content_g7b.py'): exec(R(_f))
+for _f in ('content_g2.py', 'content_g4.py', 'content_g5.py', 'content_g6.py', 'content_g8.py', 'content_g7b.py'): exec(R(_f))
 GL_LESSON = ['postgres', 'supabase', 'trigger', 'event', 'neww', 'oldd', 'plfunc', 'auditlog', 'race', 'constraint', 'rollback', 'procedure', 'param', 'callx', 'sqlfunc', 'migration', 'definer', 'rpc', 'server', 'loadb', 'scaleout', 'rrobin', 'leastc', 'health', 'sticky', 'stateless', 'nplus', 'rolling', 'replica', 'webhook']
 exec(R('weblib.py'))
 exec(R('txlib.py'))
@@ -18,6 +18,7 @@ exec(R('data_rush.py'))
 exec(R('envlib.py'))
 exec(R('pen6.py'))
 exec(R('toons7.py'), _TNS)
+exec(R('toons8.py'), _TNS)
 SQLKW |= set('TRIGGER AFTER BEFORE EACH ROW FOR EXECUTE FUNCTION PROCEDURE CALL RETURNS LANGUAGE CONSTRAINT RETURN BEGIN END GRANT TO IF THEN'.split())
 
 _LTR7 = 'dir="ltr" style="display:block;direction:ltr;unicode-bidi:isolate;text-align:left;white-space:pre-wrap"'

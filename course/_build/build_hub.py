@@ -4,13 +4,13 @@ import os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 exec(open(os.path.join(H, 'plan.py'), encoding='utf8').read())
 n = lambda s: f'<span class="n">{s}</span>'
-DK = {i: open(os.path.join(H, '..', 'lectures', f'lecture-{i}', 'presentation.html'), encoding='utf8').read().count('<section class="slide') for i in (1, 2, 3, 4, 5, 6, 7, 8)}
-AK = {i: len(__import__('json').load(open(os.path.join(H, 'tests', f'manifest-{i}.json'), encoding='utf8'))) for i in (1, 2, 3, 4, 5, 6, 7, 8)}
+DK = {i: open(os.path.join(H, '..', 'lectures', f'lecture-{i}', 'presentation.html'), encoding='utf8').read().count('<section class="slide') for i in (1, 2, 3, 4, 5, 6, 7, 8, 9)}
+AK = {i: len(__import__('json').load(open(os.path.join(H, 'tests', f'manifest-{i}.json'), encoding='utf8'))) for i in (1, 2, 3, 4, 5, 6, 7, 8, 9)}
 for i in (6, 7, 8):   # the same number the opening slide shows, live environments included
     AK[i] = int(re.search(r'(\d+)(?:</\w+>)*\s*פעילויות בתוך השקפים', open(os.path.join(H, '..', 'lectures', f'lecture-{i}', 'presentation.html'), encoding='utf8').read())[1])
 NS, NA = DK[1], AK[1]
-BUILT = {1, 2, 3, 4, 5, 6, 7, 8}
-DRAFT = {7, 8}   # built, not yet taught: marked as a draft
+BUILT = {1, 2, 3, 4, 5, 6, 7, 8, 9}
+DRAFT = {7, 8, 9}   # built, not yet taught: marked as a draft
 REC = {1: 'ArdtFDfc7O8', 2: 'GZYMzYwv_EY', 3: '-vAvILnFfag', 5: '_EwWDeCV7qs'}     # meeting -> YouTube id
 css = open(os.path.join(H, 'shell', 'hub.css'), encoding='utf8').read() + '''
 .hero h1{font-size:clamp(38px,7vw,64px)}.hero .h1s{font-size:clamp(20px,3vw,28px);font-weight:700;color:#7fe3d6;margin-top:6px;line-height:1.25}
@@ -44,7 +44,7 @@ css = open(os.path.join(H, 'shell', 'hub.css'), encoding='utf8').read() + '''
 @media (max-width:560px){.plan{grid-template-columns:1fr}.pc{min-height:0}.facts{grid-template-columns:1fr;margin-top:-22px}}
 '''
 lk = lambda k, href, e, b, d: f'<a class="lk {k}" href="{href}" target="_blank" rel="noopener"><span class="e">{e}</span><span><b>{b}</b><span class="d">{d}</span></span></a>'
-plan = ''.join(f'<a class="pc {k}{" on" if i in BUILT else ""}" href="#lesson-{i}"><span class="pn">{n(i)}</span><b>{t}</b><small>התוצר: {p}</small><em>{"טיוטה" if i in DRAFT else ("באתר" if i in BUILT else "בקרוב")}</em></a>' for i, t, d, k, p in PLAN)
+plan = ''.join(f'<a class="pc {k}{" on" if i in BUILT else ""}" href="#lesson-{i}"><span class="pn">{n(i)}</span><b>{t}</b><small>התוצר: {p}</small><em>{("טיוטה ראשונית" if i == 8 else "טיוטה") if i in DRAFT else ("באתר" if i in BUILT else "בקרוב")}</em></a>' for i, t, d, k, p in PLAN)
 FUN = ['תהליך עסקי', 'החלטה', 'דרישות', 'נתונים', 'שאילתות', 'מערכת', 'לוח מחוונים', 'בקרה ותקשורת']
 funnel = '<i>←</i>'.join(f'<span class="{"now" if j < 5 else ""}">{x}</span>' for j, x in enumerate(FUN))
 
@@ -89,7 +89,7 @@ html = f"""<!doctype html>
 <h2 class="sec">תוכנית המפגשים</h2>
 <div class="funnel">{funnel}</div>
 <p class="cnote">שלוש התחנות הראשונות נלמדו במפגש {n(1)}. תחנת הנתונים נלמדה במפגשים {n(2)} עד {n(4)}. תחנת השאילתות התחילה במפגש {n(4)}, ומפגש {n(5)} משלים אותה.</p>
-<div class="halves"><span class="a">מפגש {n(1)}: להבין לפני שבונים</span><span class="b">מפגשים {n(2)} עד {n(5)}: נתונים ושאילתות</span><span class="c">מפגשים {n(6)} עד {n(8)}: מערכת ובינה מלאכותית</span><span class="d">מפגשים {n(9)} עד {n(12)}: לראות, לבקר, להציג</span></div>
+<div class="halves"><span class="a">מפגש {n(1)}: להבין לפני שבונים</span><span class="b">מפגשים {n(2)} עד {n(5)}: נתונים ושאילתות</span><span class="c">מפגשים {n(6)} עד {n(9)}: מערכת ובינה מלאכותית</span><span class="d">מפגשים {n(10)} עד {n(13)}: לראות, לבקר, להציג</span></div>
 <div class="plan">{plan}</div>
 <p class="cnote">ייתכנו שינויים בסדר הנושאים, במספר המפגשים ובקצב ההתקדמות. החומרים של כל מפגש עולים לאתר לקראת המפגש.</p>
 </section>
@@ -295,7 +295,33 @@ html = f"""<!doctype html>
 </article>
 
 <article class="lec" id="lesson-8">
-<div class="lec-head"><div class="lec-n">8</div><div><h3>312 הודעות, ואחת על אפיפן <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(8)} · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
+<div class="lec-head"><div class="lec-n">8</div><div><h3>האתר ער, והמסד הלך לישון <span class="draft">טיוטה ראשונית</span></h3><div class="sub">מפגש {n(8)} · טיוטה ראשונית, תשתנה לפני המפגש</div></div></div>
+<div class="lec-body">
+<div><h4>מה עושים במפגש</h4><ul class="learn">
+<li>חלק {n(1)}, לצאת מהבר: כמה שיחות מתפספסות בלילה, למה המסד עובר לענן, וגיבוי שבאמת אפשר לשחזר</li>
+<li>חלק {n(2)}, מסד בענן: הטבלאות, הכללים, וקובץ של הזמנות ישנות שנטען בלי ללכלך</li>
+<li>חלק {n(3)}, מלחיצה לשורה: מה עובר מהטלפון לשרת, מהשרת למסד, ובחזרה</li>
+<li>חלק {n(4)}, השולחן האחרון: במה שולחן שונה מדג, ומה קורה כשסועדת לוחצת פעמיים</li>
+<li>חלק {n(5)}, הדלת: מפתח גלוי, מפתח סודי, ומי רואה איזו שורה</li>
+<li>חלק {n(6)}, לאוויר: מפרט בעמוד אחד, בדיקות, פתיחה הדרגתית וניטור, ותרגול על העמותה</li>
+<li>שני מקרים אמיתיים, עם קישור למקור: GitLab ו-Moltbook</li>
+</ul></div>
+<div><h4>חומרי המפגש</h4>
+<div class="grp"><h5>1. במפגש</h5><div class="links">
+<a class="lk p" href="lectures/lecture-8/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה ראשונית)</b><span class="d">{n(DK[8])} שקפים ו-{n(AK[8])} פעילויות: ממסד בענן, דרך הלחיצה של סועדת, ועד הלילה הראשון באוויר.</span></span></a>
+<a class="lk x" href="lab/site.html" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>מהלחיצה לשורה: סביבת תרגול</b><span class="d">טלפון, שרת ומסד על מסך אחד. חמש משימות, מהזמנה פשוטה ועד אורח סקרן.</span></span></a>
+<a class="lk s" href="lectures/lecture-8/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה ראשונית)</b><span class="d">כל תוכן המצגת במסמך אחד, עם ההגדרות והתשובות.</span></span></a>
+</div></div>
+<div class="grp"><h5>2. לבית</h5><div class="links">
+<a class="lk r" href="lab/bistro-reservations.sql" download><span class="e">🗄️</span><span><b>קובץ הטבלאות (SQL)</b><span class="d">מריצים בפרויקט ניסוי חינמי בענן. כל הנתונים בדויים.</span></span></a>
+<a class="lk r" href="lab/bookings.csv" download><span class="e">📋</span><span><b>קובץ ההזמנות (CSV)</b><span class="d">שמונה שורות מהמחברת. חלקן שגויות, בכוונה.</span></span></a>
+</div></div>
+</div>
+</div>
+</article>
+
+<article class="lec" id="lesson-9">
+<div class="lec-head"><div class="lec-n">9</div><div><h3>312 הודעות, ואחת על אפיפן <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(9)} · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
 <div class="lec-body">
 <div><h4>מה עושים במפגש</h4><ul class="learn">
 <li>חלק {n(1)}, 312 הודעות: מה מספיק לפתור בכלל או בשאילתה, ומתי צריך מודל שפה</li>
@@ -308,9 +334,9 @@ html = f"""<!doctype html>
 </ul></div>
 <div><h4>חומרי המפגש</h4>
 <div class="grp"><h5>1. במפגש</h5><div class="links">
-<a class="lk p" href="lectures/lecture-8/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[8])} שקפים ו-{n(AK[8])} פעילויות: מודל שפה שממיין הודעות של סועדים, ואנשים שקובעים מתי מאמינים לו.</span></span></a>
+<a class="lk p" href="lectures/lecture-9/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[9])} שקפים ו-{n(AK[9])} פעילויות: מודל שפה שממיין הודעות של סועדים, ואנשים שקובעים מתי מאמינים לו.</span></span></a>
 <a class="lk x" href="lab/desk.html" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>שולחן הבקרה: סביבת תרגול</b><span class="d">ארבע משימות: המילה הבאה, מהודעה לשורה, קביעת סף ומחשבון עלות. תשובות המודל הוכנו מראש להדגמה.</span></span></a>
-<a class="lk s" href="lectures/lecture-8/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד, עם ההגדרות והתשובות.</span></span></a>
+<a class="lk s" href="lectures/lecture-9/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד, עם ההגדרות והתשובות.</span></span></a>
 </div></div>
 <div class="grp"><h5>2. לבית</h5><div class="links">
 <a class="lk r" href="lab/messages.csv" download><span class="e">📋</span><span><b>40 הודעות מסווגות (CSV)</b><span class="d">לתרגול, למי שרוצה לבדוק מודל לפני שעובדים על הפרויקט שלו. הטקסט בדוי.</span></span></a>

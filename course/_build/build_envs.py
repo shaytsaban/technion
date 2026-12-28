@@ -1,14 +1,14 @@
-# Live environments that open over a slide (meetings 6 to 8). Run: python3 build_envs.py  ->  ../lab/tx.html, ../lab/site.html, ../lab/desk.html
+# Live environments that open over a slide (meetings 6, 8 and 9). Run: python3 build_envs.py  ->  ../lab/tx.html, ../lab/site.html, ../lab/desk.html
 #   tx.html    meeting 6: the draft of an order. Real SQLite: the tablet's connection, and what everybody else sees.
-#   site.html  meeting 7: a booking travels from the diner's phone to the server and to the table. Real SQLite behind it.
-#   desk.html  meeting 8: the control desk for messages sorted by a language model. The model's output was prepared in advance, and says so.
+#   site.html  meeting 8: a booking travels from the diner's phone to the server and to the table. Real SQLite behind it.
+#   desk.html  meeting 9: the control desk for messages sorted by a language model. The model's output was prepared in advance, and says so.
 import json, os, re
 H = os.path.dirname(os.path.abspath(__file__))
 R = lambda f: open(os.path.join(H, f), encoding='utf8').read()
 exec(R('content_bistro.py'))
 SQL_D = {k: v.replace('דנה', 'לידיה') for k, v in SQL_D.items()}  # from meeting 6 on the waitress is לידיה
-exec(R('data_l7.py'))
 exec(R('data_l8.py'))
+exec(R('data_l9.py'))
 
 CSS = r'''
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:Heebo,Rubik,Arial,sans-serif;background:#f6f2ea;color:#16213a;font-size:18px;display:flex;flex-direction:column;overflow:hidden}
@@ -138,7 +138,7 @@ SITE_BODY = '''<div class="top"><b class="t">🔎 מהלחיצה לשורה</b><
 <div class="card" id="srvc"><h3>🖥️ השרת: מה הוא מקבל, ומה הוא עושה</h3><div id="srv"></div></div>
 <div class="card db2"><h3>🛢️ המסד בענן <span class="dim" id="cnt"></span></h3><div id="db"></div></div></div>'''
 SITE_JS = r'''
-const BASE=__BASE__,LOCK=__LOCK__;const D='2027-01-14';
+const BASE=__BASE__,LOCK=__LOCK__;const D='2027-01-21';
 const M=[
  {t:'לעקוב אחרי לחיצה',q:'<b>המשימה:</b> לשלוח הזמנה אחת, ולעקוב אחריה: מהטלפון לשרת, מהשרת למסד, ובחזרה. באיזה רגע הסועד יודע?',sw:null,ok:s=>s.codes.includes(201),g:'רק אחרי COMMIT השרת ענה 201, ורק אז הטלפון הראה ״נשמר״.'},
  {t:'נתונים שגויים',q:'<b>המשימה:</b> לשלוח הזמנה ל-0 אנשים, פעם בלי בדיקה בשרת ופעם עם. בשני המקרים היא תידחה. <b>מה ההבדל עבור הסועד?</b>',sw:'chk',size:0,ok:s=>s.codes.includes(500)&&s.codes.includes(400),g:'המסד עצר בשני המקרים, אבל רק כשהשרת בודק הסועד מבין מה לתקן.'},
@@ -155,7 +155,7 @@ function reset(keep){if(db)db.close();db=new SQL.Database();db.run('PRAGMA forei
 function draw(nw){const r=q('SELECT r.reservation_id, r.table_no, g.guest_name, r.phone, r.slot, r.party_size FROM reservations r JOIN guests g ON g.phone = r.phone ORDER BY r.reservation_id');
  const seen={};r.forEach(x=>{const y=x[1]+x[4];seen[y]=(seen[y]||0)+1;});
  $('#cnt').textContent='('+r.length+' הזמנות)';
- $('#db').innerHTML='<div class="dim" style="margin-bottom:4px">reservations, יום חמישי 14.1.2027</div><table><tr><th>#</th><th>שולחן</th><th>שם</th><th>טלפון</th><th>שעה</th><th>אנשים</th></tr>'+r.map(x=>'<tr class="'+(seen[x[1]+x[4]]>1?'bad':x[0]>3?'new':'')+'">'+x.map((v,i)=>'<td>'+(i===3||i===4?'<bdi>'+v+'</bdi>':v)+'</td>').join('')+'</tr>').join('')+'</table>'
+ $('#db').innerHTML='<div class="dim" style="margin-bottom:4px">reservations, יום חמישי 21.1.2027</div><table><tr><th>#</th><th>שולחן</th><th>שם</th><th>טלפון</th><th>שעה</th><th>אנשים</th></tr>'+r.map(x=>'<tr class="'+(seen[x[1]+x[4]]>1?'bad':x[0]>3?'new':'')+'">'+x.map((v,i)=>'<td>'+(i===3||i===4?'<bdi>'+v+'</bdi>':v)+'</td>').join('')+'</tr>').join('')+'</table>'
   +(r.some(x=>seen[x[1]+x[4]]>1)?'<div class="e r" style="margin-top:9px"><b>שתי משפחות, שולחן אחד, אותה שעה.</b></div>':'')
   +'<div class="dim" style="margin:12px 0 4px">dining_tables</div><table><tr><th>שולחן</th><th>מקומות</th></tr>'+q('SELECT table_no, seats FROM dining_tables').map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table>';}
 const PH=(i,n,p,z,sl,b)=>'<div class="ph" data-p="'+i+'"><h3>📱 '+(M[cur].two?(i?'סועדת ב':'סועד א'):'הטלפון של הסועד')+'</h3><div class="f"><label>שם</label><input class="fn" value="'+n+'"><label>טלפון</label><input class="fp" dir="ltr" value="'+p+'"><label>שעה</label><select class="fs"><option'+(sl==='19:00'?' selected':'')+'>19:00</option><option'+(sl==='21:00'?' selected':'')+'>21:00</option></select><label>אנשים</label><input class="fz" type="number" value="'+z+'"></div>'+(b?'<button class="b g go">'+b+'</button>':'')+'<div class="ans">עוד לא נשלח</div></div>';
@@ -204,10 +204,10 @@ page('site.html', 'מהלחיצה לשורה: האתר, השרת והמסד', SI
      SITE_JS.replace('__BASE__', json.dumps(_site, ensure_ascii=False)).replace('__LOCK__', json.dumps(LOCK, ensure_ascii=False)))
 
 
-# ---------------------------------------------------------------- meeting 7, the files of the homework (Postgres)
+# ---------------------------------------------------------------- meeting 8, the files of the homework (Postgres)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lab')
-RAW7 = [('1', '4', '052-0000102', '2027-01-28', '19:00', '4'), ('2', '2', '050-0000101', '2027-01-28', '19:00', '2'), ('3', 'ליד החלון', '054-0000103', '2027-01-28', '19:00', '5'), ('4', '6', '054-0000103', '2027-01-28', '21:00', '6'),
-        ('5', '9', '052-0000102', '2027-01-29', '19:00', '12'), ('6', '4', '', '2027-01-29', '21:00', '3'), ('7', '9', '050-0000101', '2027-01-29', '21:00', '7'), ('8', '2', '054-0000103', '2027-01-30', '19:00', '2')]
+RAW7 = [('1', '4', '052-0000102', '2027-02-04', '19:00', '4'), ('2', '2', '050-0000101', '2027-02-04', '19:00', '2'), ('3', 'ליד החלון', '054-0000103', '2027-02-04', '19:00', '5'), ('4', '6', '054-0000103', '2027-02-04', '21:00', '6'),
+        ('5', '9', '052-0000102', '2027-02-05', '19:00', '12'), ('6', '4', '', '2027-02-05', '21:00', '3'), ('7', '9', '050-0000101', '2027-02-05', '21:00', '7'), ('8', '2', '054-0000103', '2027-02-06', '19:00', '2')]
 open(os.path.join(OUT, 'bookings.csv'), 'w', encoding='utf-8-sig', newline='').write('line,table_no,phone,res_date,slot,party_size\n' + ''.join(','.join(r) + '\n' for r in RAW7))
 _pk = 'reservation_id INTEGER PRIMARY KEY'
 assert RES_T.count(_pk) == 1
@@ -245,10 +245,10 @@ CREATE TABLE raw_bookings (
 ALTER TABLE raw_bookings ENABLE ROW LEVEL SECURITY;
 
 -- משימה 1: ארבעה ניסיונות לשבור. מריצים אחד אחד, בלי שני המקפים שבתחילת השורה.
--- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (4, '050-0000101', '2027-01-21', '19:00', 0);
--- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (5, '050-0000101', '2027-01-21', '19:00', 3);
--- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (4, '050-0000101', '2027-01-21', '20:30', 3);
--- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (4, '050-0000101', '2027-01-21', '19:00', 3);
+-- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (4, '050-0000101', '2027-01-28', '19:00', 0);
+-- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (5, '050-0000101', '2027-01-28', '19:00', 3);
+-- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (4, '050-0000101', '2027-01-28', '20:30', 3);
+-- INSERT INTO reservations (table_no, phone, res_date, slot, party_size) VALUES (4, '050-0000101', '2027-01-28', '19:00', 3);
 
 -- משימה 2: מעבירים מטבלת הקליטה רק שורות תקינות. ::INTEGER ו-::DATE הופכים טקסט למספר ולתאריך.
 -- INSERT INTO reservations (table_no, phone, res_date, slot, party_size)
@@ -267,7 +267,7 @@ ALTER TABLE raw_bookings ENABLE ROW LEVEL SECURITY;
 """)
 
 
-# ================================================================== desk.html (meeting 8)
+# ================================================================== desk.html (meeting 9)
 DESK_CSS = '''
 .main{display:block;min-height:0}.g2{display:grid;gap:14px;height:100%;min-height:0}
 .top{flex-wrap:nowrap}.ms{flex-wrap:nowrap}.ms button{padding:4px 11px;white-space:nowrap}.prep{background:#efeaff;color:#4a35a8;border-radius:14px;padding:3px 12px;font-size:14.5px;line-height:1.25;font-weight:700;margin-right:auto}.top #rs{white-space:nowrap}

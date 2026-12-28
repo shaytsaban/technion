@@ -1,4 +1,4 @@
-# Glossary of meeting 7 (new): triggers, the last fish, procedures, load balancer. Loaded after content_g7.py; server and race get the examples of this evening.
+# Glossary of meeting 7 (new): triggers, the last fish, procedures, load balancer. Loaded after content_g8.py; server and race get the examples of this evening.
 T('trigger', 'טריגר', 'Trigger', 'פעולה שהמסד מפעיל בעצמו, מיד כשקורה אירוע מסוים בטבלה.', 'קוד השמור במסד ומופעל אוטומטית לפני או אחרי הוספה, שינוי או מחיקה של שורות.', 'נוספה שורת הזמנה של דג, והמלאי יורד בלי שמישהו ביקש.', 'הוא רץ גם כשאף אחד לא זוכר שהוא קיים. מתעדים אותו.')
 T('event', 'אירוע', 'Event', 'מה שקרה לשורה, והטריגר מחכה לו: נוספה, השתנתה או נמחקה.', 'פעולת `INSERT`, `UPDATE` או `DELETE` על טבלה, המפעילה את הטריגר.', 'ביטול מנה הוא `DELETE` על `order_items`.', 'טריגר שמקשיב להוספה לא יודע כלום על מחיקה.')
 T('neww', 'השורה אחרי', 'NEW', 'השם שבו הטריגר קורא לשורה כפי שהיא אחרי הפעולה.', 'משתנה המכיל את השורה החדשה ב-`INSERT` וב-`UPDATE`, וריק ב-`DELETE`.', '`NEW.quantity` הוא 2: נמכרו שני דגים.', 'במחיקה אין `NEW`. הכמות נמצאת ב-`OLD`.')

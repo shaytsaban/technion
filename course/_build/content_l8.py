@@ -1,31 +1,24 @@
-# Meeting 8 (DRAFT, undated). One story: 312 messages a month that nobody reads, and one of them is about an EpiPen. A language model reads and sorts,
-# people decide. The model's outputs on these slides were prepared in advance (data_l8.py); every number is computed from them at build time.
-LMETA = dict(date='', draft=True, title='בינה מלאכותית בתוך המערכת',
-             h1=('312 הודעות,', 'ואחת על אפיפן'),
-             sub='הסועדים כותבים, ואף אחד לא מספיק לקרוא. היום מודל שפה נכנס למערכת של הביסטרו: קורא, ממיין, ומעביר לאדם הנכון. ואנחנו קובעים מתי מאמינים לו.',
-             cover='איך מודל שפה עובד, איך הופכים טקסט לשורה במסד, איך יודעים שהוא טוב מספיק, כמה זה עולה, מה יוצא מהארגון, ונוהל ביקורת בעמוד אחד.',
-             next_h='מנתוני תפעול לנתוני ניתוח',
-             next_t='המסד יודע מה קורה הערב. אולאף רוצה לדעת מה קורה ברבעון. במפגש 9 בונים טבלה אחת שממנה יוצאים כל הדוחות.')
-LMETA['cover_meta'] = 'כל ההגדרות והדוגמאות, כל שאילתה עם התוצאה שלה, הפעילויות עם התשובות, ומילון המושגים. פלטי המודל הוכנו מראש להדגמה.'
-SUMMARY_FIGS = {'b-loop': 'משפט נבנה מילה אחר מילה: בכל צעד המודל בוחר מה סביר עכשיו.', 'c-tpl': 'תבנית קבועה, והודעה אחת בכל פעם.'}
-THREAD_L = ['312 הודעות', 'בתוך המודל', 'מטקסט לשורה', 'כמה הוא טוב', 'מחיר ופרטיות', 'לתת לו לעבוד']
+# Meeting 8 (FIRST DRAFT, undated; written on 23.12.2026 as meeting 7, moved here on 29.12.2026 at the request of Shay). One story: the restaurant is closed, and the bookings keep coming. A database moves from the computer under the bar
+# to the cloud, a click on a phone becomes a row, two diners want the last table, a stranger asks for the whole list, and the site goes live.
+# Everything a database answers on these slides is computed by SQLite at build time (data_l8.py). The live page is lab/site.html (build_envs.py).
+LMETA = dict(date='', draft=True, title='האתר ער, והמסד הלך לישון',
+             h1=('האתר ער,', 'והמסד הלך לישון'),
+             sub='שבת, 23:10. ארבעה שרתים דולקים, והמסד במחשב כבוי מתחת לבר. היום הוא עובר לענן, לחיצה בטלפון של סועדת הופכת לשולחן שמור, והזמנת השולחנות עולה לאוויר.',
+             cover='מסד בענן וגיבוי שנבדק, טבלת הזמנות עם כללים, טעינת נתונים מקובץ, הדרך מהלחיצה לשורה, שני סועדים ושולחן אחד, מפתחות והרשאות, ועלייה לאוויר.',
+             next_h='312 הודעות נכנסו. אחת לא יכולה לחכות.',
+             next_t='הסועדים כותבים עכשיו הודעות חופשיות, 312 בחודש, ואף אחד לא מספיק לקרוא. במפגש 9 מודל שפה קורא, ממיין ומעביר לאדם הנכון.')
+LMETA['cover_meta'] = '**טיוטה ראשונית.** כל ההגדרות והדוגמאות, כל פקודה עם התוצאה שלה, הפעילויות עם התשובות, ומילון המושגים.'
+SUMMARY_FIGS = {'a-move': 'המסד עובר מהמחשב שמתחת לבר לענן, והאתר מקבל תשובה גם כשהביסטרו סגור.', 'c-kin': 'מהלחיצה לשורה ובחזרה: חמש תחנות.'}
+THREAD_L = ['לצאת מהבר', 'מסד בענן', 'מלחיצה לשורה', 'השולחן האחרון', 'הדלת', 'לאוויר']
 exec(R('content_bistro.py'))
-exec(R('content_g2.py')); exec(R('content_g4.py')); exec(R('content_g5.py')); exec(R('content_g6.py')); exec(R('content_g7.py')); exec(R('content_g8.py'))
+exec(R('content_g2.py')); exec(R('content_g4.py')); exec(R('content_g5.py')); exec(R('content_g6.py')); exec(R('content_g8.py')); T_8 = dict(G); exec(R('content_g7b.py')); G.update({k: T_8[k] for k in ('server', 'race')})
 exec(R('weblib.py')); exec(R('envlib.py')); exec(R('data_l8.py'))
 W = WEEK()
 exec(R('txlib.py'))
-PREP = '<div class="prep">' + TX('פלט שהוכן מראש להדגמה. לא רץ כאן מודל.') + '</div>'
-_L8 = lambda n, t: [(n, x) for x in t.split('\n')]
-
-
-def BARS(items, n0=1, cls=''):
-    """Bars from the right, one per click. items: (label, percent, colour class)."""
-    if MODE == 'pdf':
-        return TABLE(['', 'אחוז'], [[a, f'{p}%'] for a, p, c in items])
-    return f'<div class="bars8 {cls}">' + ''.join(ST(n0 + i, f'<b>{TX(a)}</b><div class="bt"><i class="{c}" style="width:{p}%"></i></div><em><bdi dir="ltr">{p}%</bdi></em>', cls='br8') for i, (a, p, c) in enumerate(items)) + '</div>'
-
-
-GL_LESSON = ['llm', 'halluc', 'token', 'ctxwin', 'temp', 'train', 'struct', 'json', 'gold', 'acc', 'recall', 'precis', 'thresh', 'hitl', 'inject', 'localm', 'shadow', 'drift', 'minim', 'audit', 'fallback', 'monitor']
+exec(R('pen6.py')); exec(R('toons7.py'), _TNS); exec(R('toons8.py'), _TNS)
+BASE7 = SETUP('dining_tables') + '\n' + RES_ALL
+GL_LESSON = ['cloud', 'backup', 'restore', 'rpo', 'rto', 'csv', 'staging', 'control', 'index', 'client', 'server', 'api', 'request', 'json', 'status', 'valid', 'race', 'idem', 'tx', 'commit', 'rollback', 'pubkey', 'secret', 'rls', 'minim', 'testenv', 'prod', 'monitor']
 for _f in 'abcdef':
     exec(R(f'content_l8{_f}.py'))
+exec(R('marks8.py'))
 exec(R('ltrfix.py'))
