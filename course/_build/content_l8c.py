@@ -31,7 +31,7 @@ PREDICT('c-other', '״מצאתי צעיף אדום על הכיסא״', 'הרשי
 SS('c-out', 'מהתשובה של המודל לשורה',
    '<div class="tri7">' + '<i>←</i>'.join(['<div class="card"><b class="ct">💬 ההודעה</b><p class="lg">״יש לי אפיפן בתיק, רק שתדעו.״</p></div>',
        ST(1, '<b class="ct">🧠 מה שהמודל החזיר</b>' + CODE('{ "kind": "בריאות",\n  "sure": 84,\n  "quote":\n    "אפיפן בתיק" }'), cls='card'), ST(2, '<b class="ct">▦ במסד</b>' + MINI(['kind', 'sure'], [['בריאות', '84']], marks={(0, 0): 'r'}, cls='lg'), cls='card')]) + '</div>' +
-   BAND('dg', '[[struct|פלט מובנה]] (Structured output): תשובה בשדות קבועים, ב-JSON שהכרנו במפגש 7. **התוכנה יכולה לשמור אותה, והמסד יכול לבדוק אותה.**', 3) + PREP, kick='מתחברים למסד')
+   BAND('dg', '[[struct|פלט מובנה]] (Structured output): תשובה בשדות קבועים, ב-[[json|JSON]]: שם שדה, נקודתיים, ערך. **התוכנה יכולה לשמור אותה, והמסד יכול לבדוק אותה.**', 3) + PREP, kick='מתחברים למסד')
 
 DRAG('c-d1', 'המסד שומר על הרשימה', 'פעילות: הרשימה הסגורה נכנסת למסד', 'גררו לכל משבצת. המסד יקבל רק את מה שביקשנו מהמודל.',
      ['CREATE TABLE labels (', '  message_id INTEGER ⟦a⟧,', '  kind VARCHAR(10) NOT NULL', "    CHECK (kind ⟦b⟧ ('בריאות', 'שינוי', 'תלונה', 'שאלה', 'תודה')),", '  sure INTEGER CHECK (sure ⟦c⟧ 0 AND 100),', '  quote VARCHAR(300) ⟦d⟧,', '  FOREIGN KEY (message_id) REFERENCES ⟦e⟧(message_id)', ');'],

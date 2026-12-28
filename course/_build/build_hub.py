@@ -268,26 +268,27 @@ html = f"""<!doctype html>
 </article>
 
 <article class="lec" id="lesson-7">
-<div class="lec-head"><div class="lec-n">7</div><div><h3>הביסטרו סגור, וההזמנות נכנסות <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(7)} · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
+<div class="lec-head"><div class="lec-n">7</div><div><h3>נשאר דג אחד, ושלושה לחצו ״שלח״ <span class="draft">טיוטה</span></h3><div class="sub">מפגש {n(7)} · טיוטה לקראת המפגש, עשויה להשתנות</div></div></div>
 <div class="lec-body">
 <div><h4>מה עושים במפגש</h4><ul class="learn">
-<li>חלק {n(1)}, לצאת מהבר: כמה שיחות מתפספסות בלילה, למה עוברים לענן, וגיבוי שבאמת אפשר לשחזר</li>
-<li>חלק {n(2)}, מסד בענן: הטבלאות, הכללים, וקובץ של הזמנות ישנות שנטען בלי ללכלך</li>
-<li>חלק {n(3)}, מלחיצה לשורה: מה עובר מהטלפון לשרת, מהשרת למסד, ובחזרה</li>
-<li>חלק {n(4)}, השולחן האחרון: שני סועדים לוחצים יחד, וסועד אחד לוחץ פעמיים</li>
-<li>חלק {n(5)}, הדלת: מפתח גלוי, מפתח סודי, ומי רואה איזו שורה</li>
-<li>חלק {n(6)}, לאוויר: מפרט בעמוד אחד, בדיקות, פתיחה הדרגתית וניטור, ותרגול על העמותה</li>
-<li>שני מקרים אמיתיים, עם קישור למקור: GitLab ו-Moltbook</li>
+<li>חלק {n(1)}, טריגר: המסד מעדכן את המלאי לבד, רושם מי שינה מחיר, ואיפה זה מסתבך</li>
+<li>חלק {n(2)}, הדג האחרון: שלושה לוחצים באותה שנייה, וכלל אחד שעוצר את השניים שאיחרו</li>
+<li>חלק {n(3)}, פרוצדורה: פקודה אחת לשלושה מסכים, ומי רשאי להפעיל אותה</li>
+<li>חלק {n(4)}, מאזן עומסים: תור שגדל, שרת שנופל, סל שנעלם, וכמה שרתים באמת צריך</li>
+<li>חלק {n(5)}, הערב כולו: חמישה ימי עבודה, מה בונים קודם ומה יכול לחכות</li>
+<li>חלק {n(6)}, התוצר: כרטיס אפיון, בקשה לעוזר AI, חמש בדיקות שרצות לבד, ותרגול על העמותה</li>
+<li>ארבעה מקרים אמיתיים, עם קישור למקור: מנו ספנות, Ticketmaster, AWS ו-Stack Overflow</li>
 </ul></div>
 <div><h4>חומרי המפגש</h4>
 <div class="grp"><h5>1. במפגש</h5><div class="links">
-<a class="lk p" href="lectures/lecture-7/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[7])} שקפים ו-{n(AK[7])} פעילויות: ממסד בענן, דרך הלחיצה של סועדת, ועד הלילה הראשון באוויר.</span></span></a>
-<a class="lk x" href="lab/site.html" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>מהלחיצה לשורה: סביבת תרגול</b><span class="d">טלפון, שרת ומסד על מסך אחד. חמש משימות, מהזמנה פשוטה ועד אורח סקרן.</span></span></a>
-<a class="lk s" href="lectures/lecture-7/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד, עם ההגדרות והתשובות.</span></span></a>
+<a class="lk p" href="lectures/lecture-7/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש (טיוטה)</b><span class="d">{n(DK[7])} שקפים ו-{n(AK[7])} פעילויות: ערב אחד בביסטרו, מהדג הראשון ועד השרת הרביעי.</span></span></a>
+<a class="lk x" href="lab/rush.html" target="_blank" rel="noopener"><span class="e">🧪</span><span><b>הערב של הדג: סביבת תרגול</b><span class="d">שש משימות על PostgreSQL אמיתי בדפדפן: טריגר, כלל, פרוצדורה, וקוד של עוזר AI שנבדק לבד.</span></span></a>
+<a class="lk x" href="lab/lb.html" target="_blank" rel="noopener"><span class="e">🚦</span><span><b>מאזן העומסים: סביבת תרגול</b><span class="d">חמש משימות: לחלק בקשות, להפיל שרת, למצוא בית לסל, ולבחור מה בונים בחמישה ימים.</span></span></a>
+<a class="lk s" href="lectures/lecture-7/summary.pdf" target="_blank" rel="noopener"><span class="e">📄</span><span><b>סיכום המפגש (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד, עם הקוד, ההגדרות והתשובות.</span></span></a>
 </div></div>
 <div class="grp"><h5>2. לבית</h5><div class="links">
-<a class="lk r" href="lab/bistro-reservations.sql" download><span class="e">🗄️</span><span><b>קובץ הטבלאות (SQL)</b><span class="d">מריצים בפרויקט ניסוי חינמי בענן. כל הנתונים בדויים.</span></span></a>
-<a class="lk r" href="lab/bookings.csv" download><span class="e">📋</span><span><b>קובץ ההזמנות (CSV)</b><span class="d">שמונה שורות מהמחברת. חלקן שגויות, בכוונה.</span></span></a>
+<a class="lk x" href="lab/rush.html?m=6" target="_blank" rel="noopener"><span class="e">✍️</span><span><b>המטלה: חבילות המזון של ״יד שנייה״</b><span class="d">כותבים בקשה, מדביקים את הקוד שחזר, וחמש בדיקות אומרות מה חסר.</span></span></a>
+<a class="lk r" href="lab/bistro-rush.sql" download><span class="e">🗄️</span><span><b>כל הקוד של הביסטרו (SQL)</b><span class="d">קובץ אחד לפרויקט ניסוי. כל הנתונים בדויים.</span></span></a>
 </div></div>
 </div>
 </div>

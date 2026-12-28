@@ -1,22 +1,46 @@
-# Meeting 7 (DRAFT, undated). One story: the restaurant is closed, and the bookings keep coming. A database moves from the computer under the bar
-# to the cloud, a click on a phone becomes a row, two diners want the last table, a stranger asks for the whole list, and the site goes live.
-# Everything a database answers on these slides is computed by SQLite at build time (data_l7.py). The live page is lab/site.html (build_envs.py).
-LMETA = dict(date='', draft=True, title='ממסד בענן למוצר שעובד',
-             h1=('הביסטרו סגור,', 'וההזמנות נכנסות'),
-             sub='הטלפון בביסטרו מצלצל, ואין מי שיענה. היום המסד עובר לענן, לחיצה בטלפון של סועדת הופכת לשורה בטבלה, ומערכת ההזמנות עולה לאוויר.',
-             cover='מסד בענן וגיבוי שנבדק, טבלת הזמנות עם כללים, טעינת נתונים מקובץ, הדרך מהלחיצה לשורה, שני סועדים ושולחן אחד, מפתחות והרשאות, ועלייה לאוויר.',
-             next_h='בינה מלאכותית בתוך המערכת',
-             next_t='הסועדים כותבים עכשיו הודעות חופשיות, 312 בחודש, ואף אחד לא מספיק לקרוא. במפגש 8 מודל שפה קורא, ממיין ומעביר לאדם הנכון.')
-LMETA['cover_meta'] = 'כל ההגדרות והדוגמאות, כל פקודה עם התוצאה שלה, הפעילויות עם התשובות, ומילון המושגים.'
-SUMMARY_FIGS = {'a-move': 'המסד עובר מהמחשב שמתחת לבר לענן, וגם הסועדת בבית מגיעה אליו.', 'c-kin': 'מהלחיצה לשורה ובחזרה: חמש תחנות.', 'd-kin': 'מרוץ: שניהם בדקו, שניהם ראו שולחן פנוי, ושניהם כתבו.'}
-THREAD_L = ['לצאת מהבר', 'מסד בענן', 'מלחיצה לשורה', 'השולחן האחרון', 'הדלת', 'לאוויר']
+# Meeting 7 (28.12.2026, Shay: triggers, procedures and a load balancer, as practical as possible, in the spirit of meeting 6; hand drawn comics, biting and relevant humour, no repeated exercises).
+# One evening, one fish. Every SQL statement on a slide runs on a real PostgreSQL (pgcheck.py builds the list, pgcheck.mjs runs it). The first draft (a database in the cloud) is kept in parked/cloud.
+LMETA = dict(date='', draft=True, title='נשאר דג אחד, ושלושה לחצו ״שלח״',
+             h1=('נשאר דג אחד,', 'ושלושה לחצו ״שלח״'),
+             sub='יום חמישי, 20:47. לידיה, האתר וחברת המשלוחים מזמינים את אותו דג באותה שנייה. מי מעדכן את המלאי, מי עוצר את השלישי, ומה קורה כשאלף איש נכנסים יחד.',
+             cover='טריגר, כלל, פרוצדורה ומאזן עומסים: מה כל אחד עושה, איך קוראים אותו, איך בודקים שהוא עובד, ואיך מבקשים אותו ממפתח או מעוזר AI.',
+             next_h='312 הודעות נכנסו. אחת לא יכולה לחכות.',
+             next_t='בינה מלאכותית בתוך המערכת: מודל שפה שקורא את ההודעות של הסועדים, מסמן מה דחוף, ואנשים שמחליטים מתי להאמין לו.')
+LMETA['cover_meta'] = 'כל ההגדרות והדוגמאות, הקוד שורה אחר שורה, הפעילויות עם התשובות, כרטיסי האפיון, ומילון המושגים.'
+SUMMARY_FIGS = {}
+THREAD_L = ['טריגר', 'הדג האחרון', 'פרוצדורה', 'מאזן עומסים', 'הערב כולו', 'התוצר']
 exec(R('content_bistro.py'))
-exec(R('content_g2.py')); exec(R('content_g4.py')); exec(R('content_g5.py')); exec(R('content_g6.py')); exec(R('content_g7.py'))
-exec(R('weblib.py')); exec(R('envlib.py')); exec(R('data_l7.py'))
-W = WEEK()
+for _f in ('content_g2.py', 'content_g4.py', 'content_g5.py', 'content_g6.py', 'content_g7.py', 'content_g7b.py'): exec(R(_f))
+GL_LESSON = ['postgres', 'supabase', 'trigger', 'event', 'neww', 'oldd', 'plfunc', 'auditlog', 'race', 'constraint', 'rollback', 'procedure', 'param', 'callx', 'sqlfunc', 'migration', 'definer', 'rpc', 'server', 'loadb', 'scaleout', 'rrobin', 'leastc', 'health', 'sticky', 'stateless', 'nplus', 'rolling', 'replica', 'webhook']
+exec(R('weblib.py'))
 exec(R('txlib.py'))
-BASE7 = SETUP('dining_tables') + '\n' + RES_ALL
-GL_LESSON = ['cloud', 'backup', 'restore', 'rpo', 'rto', 'csv', 'staging', 'control', 'index', 'client', 'server', 'api', 'request', 'json', 'status', 'valid', 'race', 'idem', 'tx', 'commit', 'rollback', 'pubkey', 'secret', 'rls', 'minim', 'testenv', 'prod', 'monitor']
-for _f in 'abcdef':
-    exec(R(f'content_l7{_f}.py'))
+exec(R('data_rush.py'))
+exec(R('envlib.py'))
+exec(R('pen6.py'))
+exec(R('toons7.py'), _TNS)
+SQLKW |= set('TRIGGER AFTER BEFORE EACH ROW FOR EXECUTE FUNCTION PROCEDURE CALL RETURNS LANGUAGE CONSTRAINT RETURN BEGIN END GRANT TO IF THEN'.split())
+
+_LTR7 = 'dir="ltr" style="display:block;direction:ltr;unicode-bidi:isolate;text-align:left;white-space:pre-wrap"'
+if MODE == 'pdf':   # the summary: code keeps its lines and its direction, a handwritten sum is one left to right line of its own
+    CODE = lambda t, cls='': f'<pre class="kc7" {_LTR7}>{_html.escape(t)}</pre>'
+    _hw7 = HW
+    HW = lambda t, *a, **k: (f'<p class="hwp" dir="ltr" style="direction:ltr;text-align:right;margin:0 0 .6mm">{_html.escape(t.replace("|", " "))}</p>' if '=' in t else _hw7(t, *a, **k))
+
+
+def KF(rows, lw=640, n0=1, cls=''):
+    """Code beside what it says. rows: (code, colour g|b|o|r|k, one handwritten word, the meaning). The code is there from the start, one meaning a click."""
+    if MODE == 'pdf': return TABLE(['הקוד', 'מה הוא אומר'], [[f'<code class="kc7" {_LTR7}>{_html.escape(c)}</code>', f'**{w}:** {t}'] for c, k, w, t in rows])
+    return f'<div class="kful k7 {cls}">' + ''.join(f'<div class="kfr c{k}" data-l="{i + 1}" style="grid-template-columns:minmax(0,1fr) {lw}px"><pre dir="ltr">{_html.escape(c)}</pre>' + ST(n0 + i, HW(w, 22, k) + '<span>' + TX(t) + '</span>', cls='kfe') + '</div>' for i, (c, k, w, t) in enumerate(rows)) + '</div>'
+
+
+def SPLIT(*cols, gr='1fr 1fr'):
+    """Columns with given widths."""
+    if MODE == 'pdf': return ''.join(cols)
+    return f'<div class="sp7" style="grid-template-columns:{gr}">' + ''.join(f'<div>{c}</div>' for c in cols) + '</div>'
+
+
+BRK = lambda sid, key, text: SS(sid, 'הפסקה', '<div class="brk brk7">' + TN(key, 600) + f'<p>{TX(text)}</p></div>')
+_LAB = 'חוזרים למצגת עם Esc.'
+for _p7 in 'abcdef': exec(R(f'content_l7{_p7}.py'))
+exec(R('marks7.py'))
 exec(R('ltrfix.py'))

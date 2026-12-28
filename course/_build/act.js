@@ -305,3 +305,15 @@ $$('.kviz').forEach(v=>{const code=$('.qcode',v),steps=$$('.qstep',v),cards=$$('
  document.addEventListener('visibilitychange',()=>{if(document.hidden)fin();});
  window.__pen={busy,fin,flush(){fin();clearTimeout(run.t);if(run.p){run.p.forEach(j=>mark(j.host,j.c));run.p=null;}P.style.opacity=0;}};
  {const S=now();setTimeout(()=>{if(S===now()&&!busy())run(free(S),0);},300);}})();
+
+/* meeting 7: design the disaster. Three people, two moves each: check, then send. The class decides who moves next. */
+$$('.race7').forEach(g=>{const P=$$('.rc7p',g),K=$('.rc7k b',g),T=$('.rc7t',g),M=$('.rc7m',g),won={};let st,ps,sent,got;
+ const nm=p=>$('b',p).textContent.trim();
+ function reset(){st=1;sent=0;got=0;ps={};P.forEach(p=>{p.className='rc7p';$('.rc7s',p).textContent='עוד לא פתחו את המסך';const b=$('.rc7b',p);b.textContent='1. בודקים: כמה נשאר?';b.disabled=false;});K.textContent='1';K.parentElement.className='rc7k';T.innerHTML='<i>סדר הלחיצות יופיע כאן, מימין לשמאל.</i>';M.textContent='כל אחד בודק, ואז שולח. מי זז עכשיו? אתם מחליטים.';}
+ function log(p,t,c){if($('i',T))T.innerHTML='';const s=document.createElement('span');s.className=c;s.textContent=nm(p)+' '+t;T.appendChild(s);}
+ P.forEach(p=>$('.rc7b',p).addEventListener('click',()=>{const w=p.dataset.w,b=$('.rc7b',p),S=$('.rc7s',p);
+  if(ps[w]===undefined){ps[w]=st;S.textContent='על המסך: נשאר '+Math.max(0,st);p.classList.add(st>0?'see':'no');log(p,'👁 '+Math.max(0,st),'c');if(st>0){b.textContent='2. שולחים הזמנה';return;}b.textContent='אזל';b.disabled=true;sent++;}
+  else{st--;got++;sent++;K.textContent=st;K.parentElement.classList.toggle('neg',st<0);p.classList.remove('see');p.classList.add('got');S.textContent='✔ ההזמנה התקבלה';b.textContent='נשלח';b.disabled=true;log(p,'✔ שלח','s');}
+  if(sent===3){if(!won[got]){won[got]=1;const li=$('[data-g="'+got+'"]',g);li.classList.add('ok');if(window.__burst)window.__burst(li,16);}
+   M.innerHTML=got===3?'<b>שלושה אישורים, דג אחד.</b> אף אחד לא שיקר, ואף אחד לא קיבל שגיאה.':got===2?'<b>שניים קיבלו.</b> השלישי בדק מאוחר מספיק כדי לראות את האמת.':'<b>רק אחד קיבל.</b> הוא בדק ושלח לפני שהאחרים הסתכלו.';}}));
+ $('.rc7x',g).addEventListener('click',reset);reset();});
