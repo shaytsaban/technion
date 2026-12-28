@@ -260,3 +260,11 @@ if MODE != 'pdf':
     _a, _b = LMETA['h1']
     LMETA['h1'] = (_a, _b + '</span></h1><div class="cv"><p><b>' + TX('21:15, שולחן 4.') + '</b></p><p>' + TX('הזמינו פסטה, סלט ודג.') + '</p><p>' + TX('לידיה הקלידה את שלושתם.') + '</p><p>' + TX('הגיעה רק הפסטה.') + '</p></div><div class="cvs">' +
                    TX('ובעוד 15 ימי עבודה: **120 סועדים.**') + '</div></div><div class="opart cvart">' + TN('cover', 640) + '</div><div hidden><h1><span>')
+
+    # the last slide: the fish arrives, and the three tools of meeting 7 (asked by Shay, 28.12.2026)
+    _nx = ''.join(f'<div class="nxa {c}"><b>{TX(h)}</b> <small dir="ltr">{e}</small><p>{TX(t)}</p></div>' for c, h, e, t in (
+        ('a', 'טריגר', 'Trigger', 'המסד פועל בעצמו: נשמרה מנה, והמלאי יורד.'),
+        ('b', 'פרוצדורה', 'Stored Procedure', 'כמה פקודות ששמורות במסד, בשם אחד.'),
+        ('c', 'מאזן עומסים', 'Load Balancer', 'מחלק את הפניות בין כמה שרתים.')))
+    LMETA['next_h'] = LMETA['next_h'] + '</span></h1><div class="nxt7">' + _nx + '</div><div class="opart cvart">' + TN('fin' if 'fin' in T6 else 'both', 640) + '</div><h1 hidden><span>'
+    LMETA['next_t'] = ''
