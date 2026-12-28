@@ -246,10 +246,10 @@ html = f"""<!doctype html>
 </div>
 </article>
 <article class="lec" id="lesson-6">
-<div class="lec-head"><div class="lec-n">6</div><div><h3>חמישה עשר ימים</h3><div class="sub">מפגש {n(6)} · {n(5)} שעות · 28.12.2026</div></div></div>
+<div class="lec-head"><div class="lec-n">6</div><div><h3>לאן נעלם הדג?</h3><div class="sub">מפגש {n(6)} · {n(5)} שעות · 28.12.2026</div></div></div>
 <div class="lec-body">
 <div><h4>מה עושים במפגש</h4><ul class="learn">
-<li>חלק {n(1)}, COMMIT ו-ROLLBACK לאט: קודם בלי מחשב, ואחר כך פקודה אחת בכל שקף, על שני מסכים</li>
+<li>חלק {n(1)}, COMMIT ו-ROLLBACK: הקוד המלא שורה אחר שורה, מה המטבח רואה בכל רגע, ומי מחליט בין שמירה לביטול</li>
 <li>חלק {n(2)}, לבחור: לאולאף ערב גדול בעוד 15 ימי עבודה, ורשימת בקשות של 43. מה נכנס ומה מחכה</li>
 <li>חלק {n(3)}, לתכנן: משימות, אומדן, המסלול הקריטי, סיכונים ומעקב</li>
 <li>חלק {n(4)}, שינוי באמצע: כמה הוא עולה, מי מחליט, ואיך עונים</li>

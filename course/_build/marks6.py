@@ -111,8 +111,8 @@ PEN('s-sick', 1, ('note', '"נשאר"', 'below', '3 - 2 = 1', 20, 'r'))
 PEN('s-sick', 2, ('note', '"נשאר"#2', 'below', '3 - 2 = 1', 20, 'r'))
 PEN('s-sick', 3, ('und', '"המרווח קיים בדיוק בשביל זה."', 'g'))
 
-for _i, _y in enumerate((217, 297, 377, 457)):
-    PEN('s-risk', _i + 1, ('at', 784, _y, '×', 22, 'b'), ('at', 604, _y, '=', 22, 'b'), *([('ring', '"6"' if _i == 0 else '"6"#2', 'r')] if _i in (0, 2) else []))
+for _i, _y in enumerate((214, 285, 357, 428)):
+    PEN('s-risk', _i + 1, ('at', 760, _y, '×', 28, 'b'), ('at', 572, _y, '=', 28, 'b'), *([('ring', '"6"' if _i == 0 else '"6"#2', 'r')] if _i in (0, 2) else []))
 PEN('s-risk', 5, ('und', '"ומטפלים קודם בציון הגבוה."', 'r'))
 
 PEN('s-board', 2, ('at', 770, 385, 'רק שתיים פתוחות', 24, 'b'))
@@ -228,6 +228,7 @@ SIDE('s-90', 'ninety', 5, 300)
 SIDE('s-creep2', 'creep', 6, 320)
 SIDE('s-double', 'press', 3, 328)
 SIDE('s-go', 'rocket', 0, 352)
+SIDE('s-back', 'both', 5, 380)
 
 # the drawings that open the parts and the breaks
 for _i, _k in enumerate(('lonely', 'op2', 'op3', 'op4', 'op5', 'op6'), 1): OP(f'p-{_i}', _k, 424)
@@ -251,3 +252,11 @@ for _s, _k in (('k-s0', 'so1'), ('k-s2', 'so2'), ('k-s1', 'so2'), ('t-s2', 'so1'
 for _s in SL:
     if _s.get('body'):
         for _c, _k in (('✔', 'ok6'), ('✘', 'no6')): _s['body'] = _s['body'].replace(f'<b class="ct">{_c}', f'<b class="ct {_k}">{_c}').replace(f'<div class="kfk"><b>{_c}', f'<div class="kfk"><b class="{_k}">{_c}')
+
+
+# ---------------------------------------------------------------- the title slide: a scene with something missing, and the stakes. No "today we will talk about". The answer comes on t-q1.
+# build_deck.py is shared with the taught decks, so the parts go in through h1.
+if MODE != 'pdf':
+    _a, _b = LMETA['h1']
+    LMETA['h1'] = (_a, _b + '</span></h1><div class="cv"><p><b>' + TX('21:15, שולחן 4.') + '</b></p><p>' + TX('הזמינו פסטה, סלט ודג.') + '</p><p>' + TX('לידיה הקלידה את שלושתם.') + '</p><p>' + TX('הגיעה רק הפסטה.') + '</p></div><div class="cvs">' +
+                   TX('ובעוד 15 ימי עבודה: **120 סועדים.**') + '</div></div><div class="opart cvart">' + TN('cover', 640) + '</div><div hidden><h1><span>')
