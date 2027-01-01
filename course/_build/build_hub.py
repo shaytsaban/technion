@@ -11,7 +11,7 @@ for i in (6, 7, 8):   # the same number the opening slide shows, live environmen
 NS, NA = DK[1], AK[1]
 BUILT = {1, 2, 3, 4, 5, 6, 7, 8, 9}
 DRAFT = {7, 8, 9}   # built, not yet taught: marked as a draft
-REC = {1: 'ArdtFDfc7O8', 2: 'GZYMzYwv_EY', 3: '-vAvILnFfag', 5: '_EwWDeCV7qs'}     # meeting -> YouTube id
+REC = {1: 'ArdtFDfc7O8', 2: 'GZYMzYwv_EY', 3: '-vAvILnFfag', 4: ['jAmf_io2EpU', 'HYdKV9iqxbc'], 5: ['_EwWDeCV7qs', 'viTpEz17ZhQ'], 6: 'oDL0IheVKrw'}     # meeting -> YouTube id, or a list of ids when the recording is in parts
 css = open(os.path.join(H, 'shell', 'hub.css'), encoding='utf8').read() + '''
 .hero h1{font-size:clamp(38px,7vw,64px)}.hero .h1s{font-size:clamp(20px,3vw,28px);font-weight:700;color:#7fe3d6;margin-top:6px;line-height:1.25}
 .cred{margin-top:18px;display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:10px 18px;font-size:16px;line-height:1.55;color:#e4ebfb}.cred b{color:#ffd37a}
@@ -51,7 +51,10 @@ funnel = '<i>←</i>'.join(f'<span class="{"now" if j < 5 else ""}">{x}</span>' 
 
 def rec(i, big=False):
     if i in REC:
-        return f'<div class="recbox"><iframe src="https://www.youtube-nocookie.com/embed/{REC[i]}" title="הקלטת מפגש {i}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+        ids = REC[i] if isinstance(REC[i], list) else [REC[i]]
+        lab = lambda j: f'<p style="font-size:15px;font-weight:700;margin:{"12px" if j else "0"} 0 6px">חלק {n(j + 1)} מתוך {n(len(ids))}</p>' if len(ids) > 1 else ''
+        part = lambda j: f', חלק {j + 1} מתוך {len(ids)}' if len(ids) > 1 else ''
+        return ''.join(f'{lab(j)}<div class="recbox"><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="הקלטת מפגש {i}{part(j)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' for j, v in enumerate(ids))
     if big:
         return f'<div class="recbig"><div class="rb-in"><span class="rb-play">&#9654;</span><b>הקלטת מפגש {n(i)}</b><span>תועלה לאחר המפגש</span></div></div>'
     return f'<div class="recsm" id="rec-{i}"><span class="play">&#9654;</span><span><b>הקלטת מפגש {n(i)}</b>תועלה לאחר המפגש</span></div>'
@@ -256,7 +259,9 @@ html = f"""<!doctype html>
 <li>חלק {n(5)}, להוכיח ולעלות: בדיקות, מקרי קצה, ערב ניסוי, תוכנית גיבוי והחלטה</li>
 <li>חלק {n(6)}, התוצר: תוכנית עבודה בעמוד אחד, ותרגול על העמותה</li>
 <li>שני מקרים אמיתיים, עם קישור למקור: Hershey ו-Knight Capital</li>
-</ul></div>
+</ul>
+<div class="rec1" id="rec-6"><h4>הקלטת המפגש</h4>{rec(6, True)}</div>
+</div>
 <div><h4>חומרי המפגש</h4>
 <div class="grp"><h5>1. במפגש</h5><div class="links">
 <a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת המפגש</b><span class="d">{n(DK[6])} שקפים ו-{n(AK[6])} פעילויות, משחק תקציב ומשחק עיכובים: COMMIT ו-ROLLBACK צעד אחר צעד, ומבקשה לתוכנית עבודה בעמוד אחד.</span></span></a>
